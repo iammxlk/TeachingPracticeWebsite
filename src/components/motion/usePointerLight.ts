@@ -61,16 +61,17 @@ export function usePointerLight<T extends HTMLElement>({
 
     const paint = () => {
       frame = 0;
+      // Read every rect before writing styles, so no write forces a recalc.
       const rect = el.getBoundingClientRect();
-      const x = lastX - rect.left;
-      const y = lastY - rect.top;
-      el.style.setProperty('--mx', `${x.toFixed(1)}px`);
-      el.style.setProperty('--my', `${y.toFixed(1)}px`);
       // Parallax is normalised across the listening surface, so a layer that
       // listens on its whole section never overshoots.
       const box = listenOn === 'section' && target ? target.getBoundingClientRect() : rect;
+      const x = lastX - rect.left;
+      const y = lastY - rect.top;
       const nx = (lastX - box.left) / box.width;
       const ny = (lastY - box.top) / box.height;
+      el.style.setProperty('--mx', `${x.toFixed(1)}px`);
+      el.style.setProperty('--my', `${y.toFixed(1)}px`);
       el.style.setProperty('--px', (nx * 2 - 1).toFixed(3));
       el.style.setProperty('--py', (ny * 2 - 1).toFixed(3));
     };

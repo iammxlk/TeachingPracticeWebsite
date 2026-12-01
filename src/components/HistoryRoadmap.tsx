@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import { milestonePositions, scrollProgress, yearDigits } from '@/lib/roadmap';
 
 interface Milestone {
@@ -21,7 +22,7 @@ function RollingYear({ year, lit }: { year: string; lit: boolean }) {
         <span key={i} className="roadmap-digit">
           <span
             className="roadmap-digit-reel"
-            style={{ '--n': lit ? d : 0, '--di': i } as CSSProperties}
+            style={{ '--d': d, '--n': lit ? d : 0, '--di': i } as CSSProperties}
           >
             {Array.from({ length: 10 }, (_, n) => (
               <span key={n}>{n}</span>
@@ -62,7 +63,8 @@ export function HistoryRoadmap({ items }: { items: readonly Milestone[] }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
-    const onPrint = () => setProgress(1);
+    // Commit before the print layout is built (beforeprint is not a React event).
+    const onPrint = () => flushSync(() => setProgress(1));
 
     setActive(true);
     measure();

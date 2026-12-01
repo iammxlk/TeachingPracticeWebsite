@@ -177,7 +177,7 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
           return (
             <div
               key={book.id}
-              className="glass-pane glass-pane-interactive relative flex flex-col justify-between rounded-3xl p-6 sm:p-8"
+              className="glass-pane glass-pane-interactive relative flex flex-col justify-between overflow-clip rounded-3xl p-6 sm:p-8"
             >
               <Reveal
                 variant="stamp"
