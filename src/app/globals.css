@@ -490,6 +490,123 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* =========================================================
+   Shell: header, nav pill, drawer, footer
+   ========================================================= */
+.site-header {
+  background: var(--pane);
+  border-color: transparent;
+  transition:
+    background-color var(--dur-base) ease,
+    border-color var(--dur-base) ease,
+    box-shadow var(--dur-base) var(--ease-expo);
+}
+
+.site-header[data-scrolled] {
+  background: var(--pane-strong);
+  border-color: var(--hairline);
+  box-shadow: 0 14px 30px -26px rgba(14, 42, 92, 0.45);
+}
+
+.dark .site-header[data-scrolled] {
+  box-shadow: 0 14px 30px -22px rgba(2, 6, 16, 0.85);
+}
+
+.nav-pill {
+  left: 0;
+  background: var(--navy);
+  box-shadow:
+    0 8px 18px -10px rgba(14, 42, 92, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-expo);
+}
+
+.dark .nav-pill {
+  background: var(--cobalt);
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawer-enter {
+  animation: drawer-in 0.35s var(--ease-expo) both;
+}
+
+@keyframes icon-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-80deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.theme-icon {
+  animation: icon-turn var(--dur-base) var(--ease-expo) both;
+}
+
+.site-footer {
+  background:
+    radial-gradient(48% 80% at 12% 100%, rgba(52, 152, 240, 0.24) 0%, transparent 72%),
+    radial-gradient(36% 70% at 92% 0%, rgba(240, 180, 41, 0.18) 0%, transparent 70%),
+    #0b1f44;
+}
+
+.dark .site-footer {
+  background:
+    radial-gradient(48% 80% at 12% 100%, rgba(52, 152, 240, 0.2) 0%, transparent 72%),
+    radial-gradient(36% 70% at 92% 0%, rgba(240, 180, 41, 0.14) 0%, transparent 70%),
+    #050d1d;
+  border-top: 1px solid var(--hairline);
+}
+
+/* A course of glass blocks capping the footer, in the school's colours */
+.footer-course {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% / 24 - 1px),
+      rgba(255, 255, 255, 0.45) calc(100% / 24 - 1px),
+      rgba(255, 255, 255, 0.45) calc(100% / 24)
+    ),
+    linear-gradient(90deg, var(--cobalt) 0%, var(--sky) 45%, var(--gold) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 3px rgba(5, 13, 29, 0.35);
+  opacity: 0.9;
+}
+
+.footer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.875rem;
+  color: #ffffff;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.footer-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* =========================================================
    Controls
    ========================================================= */
 .btn-primary,

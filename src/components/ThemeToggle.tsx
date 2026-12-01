@@ -8,6 +8,8 @@ const STORAGE_KEY = 'cdti-theme';
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
+  // Counts user toggles so the icon turns on click, not on every page load.
+  const [turns, setTurns] = useState(0);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
@@ -17,6 +19,7 @@ export function ThemeToggle() {
   function toggleTheme() {
     const nextDark = !isDark;
     setIsDark(nextDark);
+    setTurns((n) => n + 1);
     document.documentElement.classList.toggle('dark', nextDark);
     try {
       localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light');
@@ -31,17 +34,22 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? 'สลับเป็นโหมดสว่าง (Light Mode)' : 'สลับเป็นโหมดมืด (Dark Mode)'}
       title={isDark ? 'โหมดสว่าง' : 'โหมดมืด'}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0e2a5c]/14 bg-white/80 text-[#0e2a5c] shadow-sm transition-colors hover:border-[#1652b8]/35 hover:bg-[#1652b8]/10 dark:border-sky-200/20 dark:bg-[#102447]/80 dark:text-[#f0b429] dark:hover:border-sky-300/40 dark:hover:bg-[#183466]"
+      className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-pane text-navy shadow-[0_6px_14px_-10px_rgba(14,42,92,0.4)] transition-colors hover:border-hairline-strong hover:bg-pane-strong dark:text-gold"
     >
-      {mounted ? (
-        isDark ? (
-          <Sun className="h-4 w-4" aria-hidden="true" />
+      <span
+        key={turns}
+        className={`inline-flex ${turns > 0 ? 'theme-icon' : ''}`}
+      >
+        {mounted && isDark ? (
+          <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         ) : (
-          <Moon className="h-4 w-4" aria-hidden="true" />
-        )
-      ) : (
-        <Moon className="h-4 w-4 opacity-70" aria-hidden="true" />
-      )}
+          <Moon
+            className={`h-4 w-4 ${mounted ? '' : 'opacity-70'}`}
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+        )}
+      </span>
     </button>
   );
 }
