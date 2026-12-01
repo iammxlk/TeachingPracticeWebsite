@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f5f8fd;
+  --canvas-tint: #eef4fc;
+  --ink-primary: #0b1f44;
+  --ink-secondary: #334e73;
+  --ink-muted: #526c8f;
+
+  /* CDTI Institutional Palette: Royal Navy, Cobalt, Sky Blue, Chitralada Gold */
+  --cdti-navy: #0e2a5c;
+  --cdti-royal: #1652b8;
+  --cdti-sky: #3498f0;
+  --cdti-sky-soft: #bae0ff;
+  --cdti-gold: #f0b429;
+  --cdti-gold-deep: #b87e00;
+  --cdti-gold-soft: #fff2c6;
+
+  /* Architectural Glass Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.76);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-stroke: rgba(14, 42, 92, 0.11);
+  --glass-stroke-hover: rgba(22, 82, 184, 0.34);
+  --glass-shadow:
+    0 18px 40px -22px rgba(14, 42, 92, 0.22),
+    0 4px 12px -4px rgba(14, 42, 92, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-shadow-hover:
+    0 24px 48px -20px rgba(22, 82, 184, 0.28),
+    0 8px 18px -6px rgba(14, 42, 92, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
+  --color-cdti-navy: var(--cdti-navy);
+  --color-cdti-royal: var(--cdti-royal);
+  --color-cdti-sky: var(--cdti-sky);
+  --color-cdti-gold: var(--cdti-gold);
+  --color-cdti-gold-deep: var(--cdti-gold-deep);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink-primary);
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(65% 42% at 14% 0%, rgba(52, 152, 240, 0.08) 0%, transparent 72%),
+    radial-gradient(50% 36% at 88% 4%, rgba(240, 180, 41, 0.08) 0%, transparent 70%);
+  background-attachment: fixed;
+  caret-color: var(--cdti-royal);
+  text-rendering: optimizeLegibility;
+}
+
+/* Browser Surface Theming */
+::selection {
+  background-color: var(--cdti-royal);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cdti-royal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas-tint);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 42, 92, 0.22);
+  border-radius: 999px;
+  border: 2px solid var(--canvas-tint);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 82, 184, 0.45);
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Frosted Glass Panes */
+.glass-pane {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.35s var(--ease-expo),
+    box-shadow 0.35s var(--ease-expo),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.glass-pane-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-stroke);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-pane-interactive:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--glass-stroke-hover);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.glass-pane-upcoming {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(14, 42, 92, 0.08);
+  box-shadow:
+    0 10px 24px -18px rgba(14, 42, 92, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Architectural Frosted Square Glass Tile (Reference Inspiration Signature) */
+.glass-tile {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset -1.5px -1.5px 3px rgba(14, 42, 92, 0.08),
+    0 6px 16px -10px rgba(14, 42, 92, 0.14);
+}
+
+.glass-tile-clear {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+/* Luminous CDTI Hero Field (Royal Blue -> Sky -> Chitralada Gold) */
+.cdti-light-field {
+  background:
+    radial-gradient(58% 72% at 24% 88%, rgba(22, 82, 184, 0.78) 0%, rgba(52, 152, 240, 0.56) 44%, rgba(186, 224, 255, 0.14) 100%),
+    radial-gradient(48% 66% at 86% 78%, rgba(240, 180, 41, 0.76) 0%, rgba(240, 180, 41, 0.28) 52%, transparent 100%),
+    radial-gradient(50% 55% at 64% 48%, rgba(52, 152, 240, 0.44) 0%, transparent 72%),
+    linear-gradient(180deg, #f8fbff 0%, #eaf3ff 56%, #d9e9ff 100%);
+}
+
+/* Luminous Primary & Secondary Pill Actions */
+.btn-cdti-primary {
+  background-color: var(--cdti-navy);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 24px -10px rgba(14, 42, 92, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.25s var(--ease-expo),
+    background-color 0.2s ease,
+    box-shadow 0.25s var(--ease-expo);
+}
+
+.btn-cdti-primary:hover {
+  background-color: var(--cdti-royal);
+  box-shadow:
+    0 16px 28px -10px rgba(22, 82, 184, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.btn-cdti-glass {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--cdti-navy);
+  border: 1px solid rgba(14, 42, 92, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 8px 20px -12px rgba(14, 42, 92, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transition:
+    transform 0.25s var(--ease-expo),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-cdti-glass:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(22, 82, 184, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Signature Glass Light Reveal (subtle, already visible at rest) */
+@keyframes glass-settle {
+  from {
+    opacity: 0.82;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-glass-settle {
+  animation: glass-settle 0.55s var(--ease-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
