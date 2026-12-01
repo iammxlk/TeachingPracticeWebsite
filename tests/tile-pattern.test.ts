@@ -9,8 +9,15 @@ describe('buildStaircase', () => {
     expect(buildStaircase('banner', 12)).toHaveLength(3);
   });
 
-  for (const variant of ['hero', 'banner'] as const) {
-    for (const cols of [12, 6] as const) {
+  const CASES = [
+    ['hero', 12],
+    ['hero', 6],
+    ['banner', 24],
+    ['banner', 12],
+    ['banner', 6],
+  ] as const;
+
+  for (const [variant, cols] of CASES) {
       it(`${variant}/${cols}: every row has ${cols} cells and the bottom row is full`, () => {
         const grid = buildStaircase(variant, cols);
         for (const row of grid) expect(row).toHaveLength(cols);
@@ -34,7 +41,6 @@ describe('buildStaircase', () => {
           }
         }
       });
-    }
   }
 
   it('hero/12 leaves the upper-right quadrant open', () => {
@@ -63,6 +69,18 @@ describe('buildStaircase', () => {
         }),
       );
     }
+  });
+
+  it('banner/24 keeps zones proportional: gold in the right third, cobalt in cols 4-11', () => {
+    buildStaircase('banner', 24).forEach((row) =>
+      row.forEach((cell, c) => {
+        if (cell.tint === 'gold') expect(c).toBeGreaterThanOrEqual(16);
+        if (cell.tint === 'cobalt') {
+          expect(c).toBeGreaterThanOrEqual(4);
+          expect(c).toBeLessThanOrEqual(11);
+        }
+      }),
+    );
   });
 
   it('empty cells carry the clear tint', () => {
