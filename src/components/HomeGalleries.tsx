@@ -32,7 +32,7 @@ export function HomeGalleries() {
   return (
     <div className="space-y-8">
       {/* Semester 1 Showcase */}
-      <div className="glass-pane rounded-3xl p-5 sm:p-8">
+      <div className="glass-pane glass-pane--clear rounded-3xl p-5 sm:p-8">
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">

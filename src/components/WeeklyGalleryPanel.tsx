@@ -58,7 +58,7 @@ export function WeeklyGalleryPanel({
   const isLoading = activeWeekObj !== null && loadingWeek === activeWeekObj.week;
 
   return (
-    <div className="glass-pane rounded-3xl p-5 sm:p-8">
+    <div className="glass-pane glass-pane--clear rounded-3xl p-5 sm:p-8">
       {/* Header */}
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>

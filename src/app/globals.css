@@ -697,30 +697,34 @@ h1, h2, h3, h4, .font-display {
 
 /* Light and glass behind evidence zones (EvidenceField) */
 .evidence-field {
-  --course-tile: 52px;
+  --course-tile: 72px;
 }
 
 .evidence-glow {
   background:
-    radial-gradient(42% 60% at 8% 78%, rgba(52, 152, 240, 0.26) 0%, transparent 72%),
-    radial-gradient(36% 52% at 94% 22%, rgba(240, 180, 41, 0.22) 0%, transparent 70%);
+    radial-gradient(48% 70% at 10% 72%, rgba(52, 152, 240, 0.5) 0%, transparent 72%),
+    radial-gradient(40% 60% at 92% 24%, rgba(240, 180, 41, 0.42) 0%, transparent 70%),
+    radial-gradient(30% 40% at 50% 100%, rgba(22, 82, 184, 0.22) 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
 }
 
 .evidence-field[data-side="right"] .evidence-glow {
   background:
-    radial-gradient(42% 60% at 92% 78%, rgba(240, 180, 41, 0.24) 0%, transparent 72%),
-    radial-gradient(36% 52% at 6% 22%, rgba(52, 152, 240, 0.24) 0%, transparent 70%);
+    radial-gradient(48% 70% at 90% 72%, rgba(240, 180, 41, 0.48) 0%, transparent 72%),
+    radial-gradient(40% 60% at 8% 24%, rgba(52, 152, 240, 0.46) 0%, transparent 70%),
+    radial-gradient(30% 40% at 50% 100%, rgba(22, 82, 184, 0.2) 0%, transparent 70%);
 }
 
 .dark .evidence-glow {
   opacity: 0.8;
 }
 
+/* The course sits behind the panes, rising into the zone; clear panes above
+   show it as soft blocks of refracted light */
 .evidence-course {
   left: 0;
-  opacity: 0.85;
+  bottom: 6%;
 }
 
 .evidence-field[data-side="right"] .evidence-course {
@@ -730,8 +734,28 @@ h1, h2, h3, h4, .font-display {
 
 @media (max-width: 639px) {
   .evidence-field {
-    --course-tile: 36px;
+    --course-tile: 44px;
   }
+}
+
+/* Clearer frost for panes that sit over an evidence field: enough light comes
+   through to read as glass, while ink keeps well above AA on the pale field */
+.glass-pane--clear {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+}
+
+.glass-pane--clear.glass-pane-interactive:hover {
+  background: rgba(255, 255, 255, 0.74);
+}
+
+.dark .glass-pane--clear {
+  background: rgba(13, 29, 58, 0.55);
+}
+
+.dark .glass-pane--clear.glass-pane-interactive:hover {
+  background: rgba(18, 39, 76, 0.72);
 }
 
 /* =========================================================

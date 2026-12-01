@@ -88,7 +88,7 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
       {/* Individual lesson plans: one glass panel, cells divided by hairlines */}
       <div className="relative isolate">
       <EvidenceField side="left" className="inset-x-0 -bottom-10 -top-6" />
-      <div className="glass-pane grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2">
+      <div className="glass-pane glass-pane--clear grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2">
         {units.map((unit) => (
           <div
             key={unit.id}

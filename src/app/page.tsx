@@ -154,7 +154,7 @@ export default function HomePage() {
             <SpotlightCard
               href="/teaching-log"
               tone="sky"
-              className="glass-pane glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
+              className="glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
                 <div className="mb-6">
@@ -187,7 +187,7 @@ export default function HomePage() {
             <SpotlightCard
               href="/lesson-plans"
               tone="gold"
-              className="glass-pane glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
+              className="glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
                 <div className="mb-6">
@@ -218,7 +218,7 @@ export default function HomePage() {
         <div className="mt-5">
           <nav
             aria-label="หมวดหลักฐานอื่น"
-            className="glass-pane grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-5"
+            className="glass-pane glass-pane--clear grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-5"
           >
             {secondaryRoutes.map((route, idx) => {
               const Icon = route.icon;

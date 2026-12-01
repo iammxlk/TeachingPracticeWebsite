@@ -6,8 +6,8 @@ interface EvidenceFieldProps {
 
 const COURSE: Record<'left' | 'right', number[]> = {
   // column heights, counted from the bottom
-  left: [3, 2, 2, 1, 1],
-  right: [1, 1, 2, 2, 3],
+  left: [4, 4, 3, 2, 2, 1],
+  right: [1, 2, 2, 3, 4, 4],
 };
 
 /**
