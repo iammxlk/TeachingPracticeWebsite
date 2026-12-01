@@ -13,7 +13,7 @@ export function CoordRow({ items, className = '' }: CoordRowProps) {
       {items.map((item, i) => (
         <span key={item} className="inline-flex items-center gap-2.5">
           {i > 0 ? (
-            <span aria-hidden="true" className="h-px w-4 bg-current opacity-40" />
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-[1px] border border-current opacity-50" />
           ) : null}
           <span>{item}</span>
         </span>

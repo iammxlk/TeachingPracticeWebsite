@@ -607,6 +607,70 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* =========================================================
+   Home: portrait frame, spotlight panes, block row
+   ========================================================= */
+
+/* Portrait held in a bevelled glass block */
+.portrait-frame {
+  padding: 10px;
+  border-radius: 1.6rem;
+  background: var(--tile-fill), var(--pane);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--tile-border);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 4px var(--tile-shade),
+    0 28px 50px -24px rgba(14, 42, 92, 0.42);
+}
+
+.dark .portrait-frame {
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 4px var(--tile-shade),
+    0 30px 56px -22px rgba(2, 6, 18, 0.85);
+}
+
+/* Pointer-following backlight inside a pane (vars from usePointerLight) */
+.spotlight {
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 152, 240, 0.16),
+    transparent 65%
+  );
+  transition: opacity var(--dur-slow) var(--ease-expo);
+}
+
+.spotlight[data-tone="gold"]::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(240, 180, 41, 0.2),
+    transparent 65%
+  );
+}
+
+.spotlight[data-pointer="on"]::before {
+  opacity: 1;
+}
+
+/* Cells of one glass panel, divided by hairlines (outer edges cropped) */
+.block-cell {
+  box-shadow:
+    -1px 0 0 var(--hairline),
+    0 -1px 0 var(--hairline);
+}
+
+/* =========================================================
    Controls
    ========================================================= */
 .btn-primary,
@@ -740,6 +804,15 @@ html.motion-ok [data-reveal]:not([data-shown]) {
 
 [data-reveal][data-shown="instant"] {
   transition: none;
+}
+
+/* Printing a page for a supervisor's file must never drop unrevealed blocks */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
