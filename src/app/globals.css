@@ -1,78 +1,150 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* =========================================================
+   CDTI Frosted-Tile tokens
+   Hex values mirror src/lib/design-tokens.ts (contrast-tested).
+   ========================================================= */
 :root {
-  --canvas: #f5f8fd;
-  --canvas-tint: #eef4fc;
-  --ink-primary: #0b1f44;
-  --ink-secondary: #334e73;
-  --ink-muted: #526c8f;
+  /* Ground & ink */
+  --canvas: #f7f9fc;
+  --canvas-tint: #eef3fa;
+  --ink: #0b1f44;
+  --ink-2: #334e73;
+  --ink-3: #526c8f;
+  --accent: #1652b8;
+  --gold-ink: #8f6000;
 
-  /* CDTI Institutional Palette: Royal Navy, Cobalt, Sky Blue, Chitralada Gold */
-  --cdti-navy: #0e2a5c;
-  --cdti-royal: #1652b8;
-  --cdti-sky: #3498f0;
-  --cdti-sky-soft: #bae0ff;
-  --cdti-gold: #f0b429;
-  --cdti-gold-deep: #b87e00;
-  --cdti-gold-soft: #fff2c6;
+  /* Institutional palette */
+  --navy: #0e2a5c;
+  --cobalt: #1652b8;
+  --sky: #3498f0;
+  --ice: #dcebff;
+  --gold: #f0b429;
+  --gold-soft: #fff4d1;
 
-  /* Architectural Glass Surfaces (Light) */
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.58);
-  --glass-surface-inner: rgba(255, 255, 255, 0.78);
-  --glass-stroke: rgba(14, 42, 92, 0.11);
-  --glass-stroke-hover: rgba(22, 82, 184, 0.34);
-  --glass-shadow:
-    0 18px 40px -22px rgba(14, 42, 92, 0.22),
-    0 4px 12px -4px rgba(14, 42, 92, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --glass-shadow-hover:
-    0 24px 48px -20px rgba(22, 82, 184, 0.28),
-    0 8px 18px -6px rgba(14, 42, 92, 0.1),
+  /* Frosted surfaces */
+  --pane: rgba(255, 255, 255, 0.78);
+  --pane-strong: rgba(255, 255, 255, 0.92);
+  --pane-quiet: rgba(255, 255, 255, 0.56);
+  --hairline: rgba(14, 42, 92, 0.1);
+  --hairline-strong: rgba(22, 82, 184, 0.34);
+  --grid-line: rgba(14, 42, 92, 0.05);
+
+  --shadow-pane:
+    0 18px 40px -22px rgba(14, 42, 92, 0.16),
+    0 2px 6px -2px rgba(14, 42, 92, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-pane-hover:
+    0 26px 50px -22px rgba(22, 82, 184, 0.26),
+    0 6px 14px -6px rgba(14, 42, 92, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
+  --shadow-quiet:
+    0 10px 24px -18px rgba(14, 42, 92, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Glass tile anatomy */
+  --tile-fill: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.2) 55%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  --tile-border: rgba(255, 255, 255, 0.5);
+  --tile-specular: rgba(255, 255, 255, 0.68);
+  --tile-shade: rgba(14, 42, 92, 0.08);
+  --tile-drop: 0 6px 16px -10px rgba(14, 42, 92, 0.14);
+
+  /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.7s;
 }
 
 .dark {
   --canvas: #071226;
   --canvas-tint: #0c1b36;
-  --ink-primary: #f2f6fc;
-  --ink-secondary: #c2d4ee;
-  --ink-muted: #8ea7c9;
+  --ink: #f2f6fc;
+  --ink-2: #c2d4ee;
+  --ink-3: #93accd;
+  --accent: #7cc0f8;
+  --gold-ink: #f6cf68;
 
-  /* Architectural Smoked-Sapphire Glass Surfaces (Dark) */
-  --glass-bg: rgba(13, 29, 58, 0.72);
-  --glass-bg-strong: rgba(11, 25, 51, 0.88);
-  --glass-bg-subtle: rgba(13, 29, 58, 0.48);
-  --glass-surface-inner: rgba(18, 39, 76, 0.68);
-  --glass-stroke: rgba(186, 224, 255, 0.14);
-  --glass-stroke-hover: rgba(96, 178, 248, 0.42);
-  --glass-shadow:
+  --cobalt: #1e5fcc;
+  --ice: #1a3666;
+  --gold-soft: rgba(240, 180, 41, 0.16);
+
+  --pane: rgba(13, 29, 58, 0.72);
+  --pane-strong: rgba(11, 25, 51, 0.9);
+  --pane-quiet: rgba(13, 29, 58, 0.48);
+  --hairline: rgba(186, 224, 255, 0.14);
+  --hairline-strong: rgba(124, 192, 248, 0.42);
+  --grid-line: rgba(186, 224, 255, 0.05);
+
+  --shadow-pane:
     0 22px 48px -20px rgba(2, 6, 16, 0.72),
-    0 6px 16px -6px rgba(2, 8, 22, 0.45),
-    inset 0 1px 0 rgba(186, 224, 255, 0.16);
-  --glass-shadow-hover:
+    0 4px 12px -4px rgba(2, 8, 22, 0.4),
+    inset 0 1px 0 rgba(186, 224, 255, 0.14);
+  --shadow-pane-hover:
     0 26px 56px -18px rgba(14, 65, 156, 0.48),
     0 8px 20px -6px rgba(2, 8, 22, 0.55),
-    inset 0 1px 0 rgba(186, 224, 255, 0.26);
+    inset 0 1px 0 rgba(186, 224, 255, 0.24);
+  --shadow-quiet:
+    0 14px 32px -18px rgba(2, 6, 16, 0.65),
+    inset 0 1px 0 rgba(186, 224, 255, 0.1);
+
+  --tile-fill: linear-gradient(
+    145deg,
+    rgba(186, 224, 255, 0.16) 0%,
+    rgba(13, 29, 58, 0.26) 55%,
+    rgba(186, 224, 255, 0.09) 100%
+  );
+  --tile-border: rgba(186, 224, 255, 0.16);
+  --tile-specular: rgba(186, 224, 255, 0.22);
+  --tile-shade: rgba(2, 8, 22, 0.45);
+  --tile-drop: 0 8px 20px -10px rgba(2, 8, 22, 0.45);
 }
 
 @theme inline {
   --font-display: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
-  --color-cdti-navy: var(--cdti-navy);
-  --color-cdti-royal: var(--cdti-royal);
-  --color-cdti-sky: var(--cdti-sky);
-  --color-cdti-gold: var(--cdti-gold);
-  --color-cdti-gold-deep: var(--cdti-gold-deep);
+  --font-coord: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-canvas-tint: var(--canvas-tint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-gold-ink: var(--gold-ink);
+  --color-navy: var(--navy);
+  --color-cobalt: var(--cobalt);
+  --color-sky: var(--sky);
+  --color-ice: var(--ice);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-pane: var(--pane);
+  --color-pane-strong: var(--pane-strong);
+  --color-pane-quiet: var(--pane-quiet);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+  /* Legacy names kept until Phase 6 migrates every route */
+  --color-cdti-navy: var(--navy);
+  --color-cdti-royal: var(--cobalt);
+  --color-cdti-sky: var(--sky);
+  --color-cdti-gold: var(--gold);
+  --color-cdti-gold-deep: #b87e00;
 }
 
+/* =========================================================
+   Base & browser surfaces
+   ========================================================= */
 html {
   scroll-behavior: smooth;
   background-color: var(--canvas);
-  color: var(--ink-primary);
+  color: var(--ink);
   color-scheme: light;
 }
 
@@ -81,44 +153,82 @@ html.dark {
 }
 
 body {
+  isolation: isolate;
   font-family: var(--font-body);
-  color: var(--ink-primary);
+  color: var(--ink);
   background-color: var(--canvas);
   background-image:
-    radial-gradient(65% 42% at 14% 0%, rgba(52, 152, 240, 0.08) 0%, transparent 72%),
-    radial-gradient(50% 36% at 88% 4%, rgba(240, 180, 41, 0.08) 0%, transparent 70%);
+    radial-gradient(60% 40% at 12% 0%, rgba(52, 152, 240, 0.09) 0%, transparent 72%),
+    radial-gradient(46% 34% at 90% 3%, rgba(240, 180, 41, 0.08) 0%, transparent 70%);
   background-attachment: fixed;
-  caret-color: var(--cdti-royal);
+  caret-color: var(--accent);
   text-rendering: optimizeLegibility;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .dark body {
   background-image:
-    radial-gradient(62% 44% at 16% 0%, rgba(52, 152, 240, 0.14) 0%, transparent 72%),
-    radial-gradient(48% 36% at 88% 4%, rgba(240, 180, 41, 0.11) 0%, transparent 70%);
-  caret-color: var(--cdti-sky);
+    radial-gradient(60% 42% at 14% 0%, rgba(52, 152, 240, 0.15) 0%, transparent 72%),
+    radial-gradient(46% 34% at 90% 3%, rgba(240, 180, 41, 0.1) 0%, transparent 70%);
 }
 
-/* Browser Surface Theming */
+/* Architectural hairline grid: column lines aligned to the page container,
+   fading downward. 4 columns on phones, 12 from tablet up. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: calc(100% - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / 4) 100%;
+  border-right: 1px solid var(--grid-line);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+}
+
+@media (min-width: 640px) {
+  body::before {
+    width: calc(100% - 48px);
+    background-size: calc(100% / 12) 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  body::before {
+    width: min(1216px, calc(100% - 64px));
+  }
+}
+
 ::selection {
-  background-color: var(--cdti-royal);
+  background-color: var(--cobalt);
   color: #ffffff;
 }
 
 .dark ::selection {
-  background-color: var(--cdti-sky);
+  background-color: var(--sky);
   color: #06132b;
 }
 
 :focus-visible {
-  outline: 2px solid var(--cdti-royal);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 .dark :focus-visible {
-  outline-color: var(--cdti-gold);
+  outline-color: var(--gold);
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+html {
+  scrollbar-color: color-mix(in srgb, var(--ink-3) 45%, transparent) var(--canvas-tint);
 }
 
 ::-webkit-scrollbar {
@@ -131,24 +241,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 42, 92, 0.22);
+  background: color-mix(in srgb, var(--ink-3) 40%, transparent);
   border-radius: 999px;
   border: 2px solid var(--canvas-tint);
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(142, 167, 201, 0.3);
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(22, 82, 184, 0.45);
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 152, 240, 0.55);
-}
-
-/* Typography Helpers */
+/* =========================================================
+   Typography
+   ========================================================= */
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
   text-wrap: balance;
@@ -158,173 +262,194 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural Frosted Glass Panes */
+/* Architectural coordinate label: the only uppercase voice in the system,
+   used on bottom baselines for real metadata (semester, week, year). */
+.coord {
+  font-family: var(--font-coord);
+  font-stretch: 87.5%;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* =========================================================
+   Materials
+   ========================================================= */
+
+/* Frosted content pane */
 .glass-pane {
-  background: var(--glass-bg);
+  background: var(--pane);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-pane);
   transition:
-    transform 0.35s var(--ease-expo),
-    box-shadow 0.35s var(--ease-expo),
+    transform var(--dur-base) var(--ease-expo),
+    box-shadow var(--dur-base) var(--ease-expo),
     border-color 0.25s ease,
     background-color 0.25s ease;
 }
 
 .glass-pane-strong {
-  background: var(--glass-bg-strong);
+  background: var(--pane-strong);
   backdrop-filter: blur(24px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid var(--glass-stroke);
-  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-pane);
 }
 
 .glass-pane-interactive:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: var(--glass-stroke-hover);
-  box-shadow: var(--glass-shadow-hover);
+  background: var(--pane-strong);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-pane-hover);
   transform: translateY(-2px);
 }
 
-.dark .glass-pane-interactive:hover {
-  background: rgba(18, 39, 76, 0.86);
-}
-
+/* Quiet frosted state for upcoming / in-development content */
+.glass-pane-quiet,
 .glass-pane-upcoming {
-  background: var(--glass-bg-subtle);
+  background: var(--pane-quiet);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid var(--glass-stroke);
-  box-shadow:
-    0 10px 24px -18px rgba(14, 42, 92, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-quiet);
 }
 
-.dark .glass-pane-upcoming {
-  box-shadow:
-    0 14px 32px -18px rgba(2, 6, 16, 0.65),
-    inset 0 1px 0 rgba(186, 224, 255, 0.1);
-}
-
-/* Architectural Frosted Square Glass Tile (Reference Inspiration Signature) */
+/* Frosted square glass tile */
 .glass-tile {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(255, 255, 255, 0.22) 55%,
-    rgba(255, 255, 255, 0.38) 100%
-  );
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.52);
+  background: var(--tile-fill);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--tile-border);
+  border-radius: 3px;
   box-shadow:
-    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.72),
-    inset -1.5px -1.5px 3px rgba(14, 42, 92, 0.08),
-    0 6px 16px -10px rgba(14, 42, 92, 0.14);
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 4px var(--tile-shade),
+    var(--tile-drop);
 }
 
-.dark .glass-tile {
-  background: linear-gradient(
-    145deg,
-    rgba(186, 224, 255, 0.16) 0%,
-    rgba(13, 29, 58, 0.26) 55%,
-    rgba(186, 224, 255, 0.09) 100%
-  );
-  border: 1px solid rgba(186, 224, 255, 0.16);
-  box-shadow:
-    inset 1.5px 1.5px 0 rgba(186, 224, 255, 0.22),
-    inset -1.5px -1.5px 3px rgba(2, 8, 22, 0.45),
-    0 8px 20px -10px rgba(2, 8, 22, 0.45);
-}
-
-/* Luminous CDTI Hero Field (Royal Blue -> Sky -> Chitralada Gold) */
+/* Luminous field that sits BEHIND glass tiles, so colour reads as refracted */
+.backlit-field,
 .cdti-light-field {
   background:
-    radial-gradient(58% 72% at 24% 88%, rgba(22, 82, 184, 0.78) 0%, rgba(52, 152, 240, 0.56) 44%, rgba(186, 224, 255, 0.14) 100%),
-    radial-gradient(48% 66% at 86% 78%, rgba(240, 180, 41, 0.76) 0%, rgba(240, 180, 41, 0.28) 52%, transparent 100%),
-    radial-gradient(50% 55% at 64% 48%, rgba(52, 152, 240, 0.44) 0%, transparent 72%),
-    linear-gradient(180deg, #f8fbff 0%, #eaf3ff 56%, #d9e9ff 100%);
+    radial-gradient(56% 70% at 22% 92%, rgba(22, 82, 184, 0.8) 0%, rgba(52, 152, 240, 0.52) 42%, rgba(220, 235, 255, 0.12) 100%),
+    radial-gradient(44% 62% at 88% 86%, rgba(240, 180, 41, 0.74) 0%, rgba(240, 180, 41, 0.26) 50%, transparent 100%),
+    radial-gradient(46% 52% at 62% 62%, rgba(52, 152, 240, 0.42) 0%, transparent 72%),
+    linear-gradient(180deg, #fbfcfe 0%, #eef5ff 56%, #dcebff 100%);
 }
 
+.dark .backlit-field,
 .dark .cdti-light-field {
   background:
-    radial-gradient(56% 72% at 22% 88%, rgba(22, 82, 184, 0.85) 0%, rgba(52, 152, 240, 0.42) 48%, transparent 100%),
-    radial-gradient(48% 66% at 86% 78%, rgba(240, 180, 41, 0.56) 0%, rgba(240, 180, 41, 0.18) 52%, transparent 100%),
-    radial-gradient(50% 55% at 62% 45%, rgba(52, 152, 240, 0.28) 0%, transparent 72%),
+    radial-gradient(56% 70% at 22% 92%, rgba(22, 82, 184, 0.86) 0%, rgba(52, 152, 240, 0.4) 46%, transparent 100%),
+    radial-gradient(44% 62% at 88% 86%, rgba(240, 180, 41, 0.52) 0%, rgba(240, 180, 41, 0.16) 50%, transparent 100%),
+    radial-gradient(46% 52% at 62% 58%, rgba(52, 152, 240, 0.26) 0%, transparent 72%),
     linear-gradient(180deg, #091833 0%, #0d2247 58%, #102a57 100%);
 }
 
-/* Luminous Primary & Secondary Pill Actions */
+/* =========================================================
+   Controls
+   ========================================================= */
+.btn-primary,
 .btn-cdti-primary {
-  background-color: var(--cdti-navy);
+  min-height: 44px;
+  background-color: var(--navy);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
     0 12px 24px -10px rgba(14, 42, 92, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition:
-    transform 0.25s var(--ease-expo),
-    background-color 0.2s ease,
-    box-shadow 0.25s var(--ease-expo);
+    transform var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-base) var(--ease-expo);
 }
 
+.btn-primary:hover,
 .btn-cdti-primary:hover {
-  background-color: var(--cdti-royal);
+  background-color: var(--cobalt);
   box-shadow:
     0 16px 28px -10px rgba(22, 82, 184, 0.52),
     inset 0 1px 0 rgba(255, 255, 255, 0.26);
   transform: translateY(-1px);
 }
 
+.dark .btn-primary,
 .dark .btn-cdti-primary {
-  background-color: var(--cdti-royal);
+  background-color: var(--cobalt);
   border-color: rgba(186, 224, 255, 0.28);
   box-shadow:
     0 14px 28px -10px rgba(22, 82, 184, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
+.dark .btn-primary:hover,
 .dark .btn-cdti-primary:hover {
-  background-color: #2166d9;
+  background-color: #2a6fe0;
 }
 
+.btn-glass,
 .btn-cdti-glass {
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--cdti-navy);
-  border: 1px solid rgba(14, 42, 92, 0.16);
+  min-height: 44px;
+  background: var(--pane);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow:
     0 8px 20px -12px rgba(14, 42, 92, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition:
-    transform 0.25s var(--ease-expo),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+    transform var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
 }
 
+.btn-glass:hover,
 .btn-cdti-glass:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(22, 82, 184, 0.4);
+  background: var(--pane-strong);
+  border-color: var(--hairline-strong);
   transform: translateY(-1px);
 }
 
+.dark .btn-glass,
 .dark .btn-cdti-glass {
-  background: rgba(18, 39, 76, 0.72);
-  color: #edf4ff;
-  border-color: rgba(186, 224, 255, 0.2);
   box-shadow:
     0 10px 24px -12px rgba(2, 6, 16, 0.6),
     inset 0 1px 0 rgba(186, 224, 255, 0.16);
 }
 
-.dark .btn-cdti-glass:hover {
-  background: rgba(26, 54, 102, 0.9);
-  border-color: rgba(96, 178, 248, 0.48);
+/* Outline pill chip */
+.chip-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 32px;
+  padding: 0.3rem 0.875rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 9999px;
+  background: var(--pane-quiet);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* Signature Glass Light Reveal (subtle, already visible at rest) */
+.chip-outline--gold {
+  border-color: rgba(240, 180, 41, 0.55);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+
+/* =========================================================
+   Motion
+   ========================================================= */
 @keyframes glass-settle {
   from {
     opacity: 0.82;

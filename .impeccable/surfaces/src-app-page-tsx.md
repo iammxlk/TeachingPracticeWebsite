@@ -7,15 +7,23 @@ related_targets: ["src/app/school/page.tsx","src/app/teaching-log/page.tsx"]
 
 # Surface Brief — Teaching Practice Portfolio (`src/app/page.tsx`)
 
-- **Scope & Visitor Mode:** Full 8-route web portfolio (`/` primary surface + `/school`, `/schedule`, `/lesson-plans`, `/teaching-log`, `/profile`, `/evaluation`, `/research`). Mode: `experience` (home & showcases) paired with crisp `operate`/`read` precision on `/teaching-log`, `/lesson-plans`, `/schedule`, and `/evaluation`.
-- **Audience & Job:** University practicum supervisors (อาจารย์นิเทศก์ มจพ.) and mentor teacher (ครูบิว, โรงเรียนจิตรลดาวิชาชีพ) verifying teaching competency, lesson plans, evaluation PDFs, and live daily teaching logs + 48 weekly photo folders on mobile or desktop.
-- **Proof & Constraints:** All legacy Semester 1/2569 Google Drive assets preserved verbatim; live Google Sheet (`1lxNSxkAzEsFTUDt61fO7swBlIMyYe78Vrc8ltEIpap0`, tabs 1/69 & 2/69) + 48 weekly Google Drive folders (`1Mc7DgoGcVnYV7ab2NSvhY_xBNy7nNdt_`) rendered live; no kickers/eyebrows above headings; no gradient text; no one-sided accent bars on rounded boxes; no Minecraft/Voxel holdovers.
+- **Scope & Visitor Mode:** Full 8-route portfolio. `/` is Experience; `/teaching-log`, `/lesson-plans`, `/schedule`, `/evaluation` are Operate/Read and keep their working patterns; ambition there shows as precision.
+- **Audience & Job:** University supervisors (มจพ.) and mentor teacher (CDTI) verifying lesson plans, evaluations, schedule, and the live daily log with 48 weekly photo folders, on phone or laptop.
+- **Constraints:** Visual layer only. Data loaders, parsers, API route, `portfolio.ts`, copy, links, and behaviour stay unchanged. No eyebrow kickers above headings, no gradient text, no one-sided accent bars, no emoji icons. Light and dark themes both ship.
+- **Unresolved:** none.
 
 ## Direction contract
 
-- **THESIS:** An Architectural Tiled Glassmorphism portfolio framed in Chitralada Technology Institute's blue, sky, and gold — replacing generic dark-neon or boxy-card portfolios with a light daylight-lit frosted glass tile facade where real teaching artifacts lead from the first viewport.
-- **OWN-WORLD:** Crisp alabaster-ice ground (`#F6F8FC`) ruled by fine architectural gridlines (`rgba(15, 58, 138, 0.06)`), layered with beveled frosted glass tiles (`backdrop-filter: blur(18px) saturate(140%)`, specular top-left rim highlights, subtle refractive shadows) over luminous CDTI color fields (Royal Navy `#0E2A5C`, Cobalt `#1652B8`, Sky `#38A3F1`, Chitralada Gold `#F2B705`), set in geometric Thai display (`Prompt`) and calm readable body (`Sarabun`) with tabular numerals. Raised by `craft-making-glazier-colorfield-partition` (structural grid honesty: calm frosted panes at rest, soft backlit illumination on hover, saturated blue/gold flood on active selection, pale frosted translucency for upcoming placeholders) and `paper-folds-pleats-deployable-orizuru-crane-sequence` (strict chronological margin coordinates for `W01`–`W48` and CDTI historical milestones `2498 / 2547 / 2561`).
-- **STORY:** Evaluators immediately recognize institutional dignity, verify the student teacher's placement at CDTI, and navigate directly to live teaching logs, lesson plan PDFs, schedules, or evaluations without friction.
-- **FIRST VIEWPORT:** Sticky translucent glass navigation bar (`64px`), leading into an asymmetric full-bleed architectural frosted-tile light field hero: left 7 columns carry bold Thai display headline, placement metadata pill, concise purpose statement, and dual actions ("ดูบันทึกการฝึกสอน" + "เปิดแผนการสอน"); right 5 columns anchor the student's crisp 1:1 portrait inside a luminous glass-bevel frame with floating glass-tile refraction accents, while the top edge of the structured directory grid previews below the fold.
-- **FORM:** User-pinned Architectural Tiled Glassmorphism (CDTI Blue/Sky/Gold), position 1 (brief-pinned override), `seed:4f55996a0fa92b42`.
+- **THESIS:** The portfolio as a sunlit CDTI glass-block facade. Real evidence (photos, PDFs, logs) sits behind and between stepped frosted tiles backlit in the school's colours. It refuses both the uniform student-portfolio card grid and the dark neon glass cliché.
+- **OWN-WORLD:** Ice-alabaster ground `#F7F9FC` ruled by 12-column hairlines (`rgba(14,42,92,.05)`) that fade downward. Tiles have 3px corners, blur 18px / saturate 145%, a specular inset top-left and a refraction shade bottom-right. They float over radial fields of Cobalt `#1652B8`, Sky `#3498F0`, Ice `#DCEBFF`, and Chitralada Gold `#F0B429`, always behind the glass. Royal Navy `#0E2A5C` carries ink and solid actions. Type: Prompt display (leading 1.08, tracking -0.03em), Sarabun body, and Archivo semi-condensed uppercase tabular coordinates on bottom baselines. Outline pills, lucide icons at 1.75 stroke.
+- **STORY:** Within one viewport a supervisor knows whose practicum this is, where, and which year. One click reaches the teaching log or the lesson plans.
+- **FIRST VIEWPORT:**
+  - 64px frosted nav, then a full-width `rounded-3xl` facade hero.
+  - Tiles step up from the lower-left and lower-right; the upper-right stays open.
+  - Left 7 columns: an outline placement pill, the stacked Thai headline with luminance stepping from navy to cobalt, the intro at 65ch, the primary navy CTA "ดูบันทึกการฝึกสอนและสถิติ", and a glass CTA.
+  - Right 5 columns: the portrait in a glass bevel frame, seated on the lower-right steps.
+  - Bottom baseline coordinate row: `SEM 1–2 / 2569 · W01–W48 · CDTI`.
+  - Signature interaction: tiles under the pointer backlight while the light follows the cursor, with slight parallax.
+  - Motion grammar: expo-out settle, staggered reveal on scroll, count-up numerals. All of it is off under reduced motion.
+- **FORM:** Brief-pinned Architectural Frosted-Tile Glassmorphism. seed: none (pinned) "Architectural Frosted-Tile Glassmorphism visual system inspired by sunlit architectural glass blocks and Swiss editorial typography", palette translated to CDTI blue, sky, and yellow at the user's direction.
 - **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

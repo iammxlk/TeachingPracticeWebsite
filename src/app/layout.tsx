@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Prompt, Sarabun } from 'next/font/google';
+import { Archivo, Prompt, Sarabun } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -17,6 +17,13 @@ const sarabun = Sarabun({
   subsets: ['thai', 'latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-sarabun',
+  display: 'swap',
+});
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
@@ -50,7 +57,7 @@ export default function RootLayout({
     <html
       lang="th"
       suppressHydrationWarning
-      className={`${prompt.variable} ${sarabun.variable}`}
+      className={`${prompt.variable} ${sarabun.variable} ${archivo.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
