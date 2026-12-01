@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countAt, easeOutExpo } from '@/lib/motion';
+import { countAt, countBetween, easeOutExpo } from '@/lib/motion';
 
 describe('easeOutExpo', () => {
   it('starts at 0 and ends at 1', () => {
@@ -47,5 +47,21 @@ describe('countAt', () => {
 
   it('returns 0 for a zero target', () => {
     expect(countAt(0, 0.5)).toBe(0);
+  });
+});
+
+describe('countBetween', () => {
+  it('starts at from and lands on to', () => {
+    expect(countBetween(70, 36, 0)).toBe(70);
+    expect(countBetween(70, 36, 1)).toBe(36);
+  });
+
+  it('stays integer and between the two values when counting down', () => {
+    for (let i = 0; i <= 20; i++) {
+      const v = countBetween(70, 36, i / 20);
+      expect(Number.isInteger(v)).toBe(true);
+      expect(v).toBeGreaterThanOrEqual(36);
+      expect(v).toBeLessThanOrEqual(70);
+    }
   });
 });

@@ -10,3 +10,8 @@ export function countAt(target: number, t: number): number {
   if (target <= 0) return 0;
   return Math.min(target, Math.max(0, Math.round(target * easeOutExpo(t))));
 }
+
+/** Integer value of a count from `from` to `to` at progress `t` (0..1). */
+export function countBetween(from: number, to: number, t: number): number {
+  return Math.round(from + (to - from) * easeOutExpo(t));
+}
