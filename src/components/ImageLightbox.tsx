@@ -108,7 +108,7 @@ export function ImageLightbox({
               onNavigate((currentIndex - 1 + items.length) % items.length)
             }
             aria-label="ภาพก่อนหน้า"
-            className="absolute left-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-[#1652b8] sm:left-2"
+            className="absolute left-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-cobalt sm:left-2"
           >
             <ChevronLeft className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -130,7 +130,7 @@ export function ImageLightbox({
             type="button"
             onClick={() => onNavigate((currentIndex + 1) % items.length)}
             aria-label="ภาพถัดไป"
-            className="absolute right-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-[#1652b8] sm:right-2"
+            className="absolute right-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-cobalt sm:right-2"
           >
             <ChevronRight className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -148,7 +148,7 @@ export function ImageLightbox({
               aria-label={`ไปยังภาพที่ ${idx + 1}`}
               className={`h-2 rounded-full transition-all ${
                 idx === currentIndex
-                  ? 'w-7 bg-[#f0b429]'
+                  ? 'w-7 bg-gold'
                   : 'w-2 bg-white/35 hover:bg-white/65'
               }`}
             />

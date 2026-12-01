@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Reveal } from '@/components/motion/Reveal';
 import {
   Crown,
   ExternalLink,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DriveImage } from '@/components/DriveImage';
 import { GlassTileBackdrop } from '@/components/GlassTileBackdrop';
+import { CoordRow } from '@/components/ui/CoordRow';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
 export const metadata: Metadata = {
@@ -22,7 +24,7 @@ export default function SchoolPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:px-8">
       {/* Header Banner */}
-      <section className="relative overflow-hidden rounded-[2rem] border border-[#0e2a5c]/14 shadow-[0_24px_54px_-28px_rgba(14,42,92,0.26)] dark:border-sky-200/16">
+      <section className="relative overflow-hidden rounded-[2rem] border border-hairline shadow-[0_24px_54px_-28px_rgba(14,42,92,0.26)]">
         <GlassTileBackdrop variant="banner" />
 
         <div className="relative z-10 flex flex-col items-center gap-8 p-6 sm:p-10 md:flex-row lg:p-12">
@@ -39,23 +41,27 @@ export default function SchoolPage() {
           </div>
 
           <div className="text-center md:text-left">
-            <h1 className="font-display text-3xl font-extrabold text-[#0b1f44] dark:text-[#f4f8ff] sm:text-5xl">
+            <h1 className="font-display text-3xl font-extrabold leading-[1.2] tracking-[-0.015em] text-ink sm:text-5xl">
               {school.name}
             </h1>
-            <p className="mt-2 font-display text-lg font-semibold text-[#1652b8] dark:text-[#64b2f6] sm:text-2xl">
+            <p className="mt-2 font-display text-lg font-semibold text-accent sm:text-2xl">
               {school.institution}
             </p>
-            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-[#223a5e] dark:text-[#d5e3f7] sm:text-lg">
+            <p className="mt-4 max-w-[68ch] text-base leading-relaxed text-ink-2 sm:text-lg">
               {school.summary}
             </p>
+            <CoordRow
+              items={school.timeline.map((t) => t.year)}
+              className="mt-6 justify-center md:justify-start"
+            />
           </div>
         </div>
       </section>
 
       {/* Campus Building Showcase */}
-      <section className="mt-10">
+      <Reveal as="section" className="mt-10">
         <div className="glass-pane overflow-hidden rounded-3xl p-3 sm:p-4">
-          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-[#0e2a5c]/10 dark:border-sky-200/15">
+          <div className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden rounded-2xl border border-hairline">
             <DriveImage
               fileId={school.buildingId}
               alt={school.buildingCaption}
@@ -70,30 +76,30 @@ export default function SchoolPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Vision & Institutional Symbols */}
-      <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <Reveal as="section" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Philosophy / Vision */}
-        <div className="glass-pane flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-5">
+        <div className="glass-pane flex flex-col rounded-3xl p-7 sm:p-9 lg:col-span-5">
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#f0b429]/45 bg-[#f0b429]/18 text-[#8f6000] dark:text-[#f0b429]">
-                <Lightbulb className="h-5 w-5" aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/45 bg-gold-soft text-gold-ink">
+                <Lightbulb className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               </span>
-              <h2 className="font-display text-2xl font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+              <h2 className="font-display text-2xl font-bold text-ink">
                 วิสัยทัศน์และปรัชญา
               </h2>
             </div>
 
-            <div className="rounded-2xl border border-[#0e2a5c]/14 bg-[#0e2a5c] px-6 py-8 text-center shadow-inner dark:border-sky-200/20 dark:bg-[#091833]">
-              <p className="font-display text-2xl font-bold tracking-wide text-[#f0b429] sm:text-3xl">
+            <div className="rounded-2xl border border-hairline bg-navy px-6 py-10 text-center shadow-inner">
+              <p className="font-display text-2xl font-bold tracking-wide text-gold sm:text-3xl">
                 &ldquo;{school.visionQuote}&rdquo;
               </p>
             </div>
           </div>
 
-          <p className="mt-6 text-base leading-relaxed text-[#334e73] dark:text-[#c2d4ee]">
+          <p className="mt-6 text-base leading-relaxed text-ink-2">
             {school.visionDescription}
           </p>
         </div>
@@ -101,12 +107,12 @@ export default function SchoolPage() {
         {/* Institutional Symbols */}
         <div className="glass-pane rounded-3xl p-7 sm:p-9 lg:col-span-7">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+            <h2 className="font-display text-2xl font-bold text-ink">
               สัญลักษณ์ประจำสถาบัน
             </h2>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#0e2a5c]/12 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#0b1f44] dark:border-sky-200/20 dark:bg-[#12274c]/85 dark:text-[#f2f6fc]">
-              <span className="h-3 w-3 rounded-full bg-[#f0b429]" aria-hidden="true" />
-              <span className="h-3 w-3 rounded-full bg-[#3498f0]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-pane px-3.5 py-1.5 text-xs font-semibold text-ink">
+              <span className="h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
+              <span className="h-3 w-3 rounded-full bg-sky" aria-hidden="true" />
               สีเหลือง – สีฟ้า
             </span>
           </div>
@@ -117,16 +123,16 @@ export default function SchoolPage() {
               return (
                 <li
                   key={symbol.title}
-                  className="flex items-start gap-4 rounded-2xl border border-[#0e2a5c]/10 bg-white/70 p-4 dark:border-sky-200/12 dark:bg-[#102447]/65"
+                  className="flex items-start gap-4 rounded-2xl border border-hairline bg-pane p-4"
                 >
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#1652b8]/18 bg-[#1652b8]/10 text-[#1652b8] dark:border-sky-300/20 dark:bg-sky-400/15 dark:text-[#64b2f6]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline-strong bg-cobalt/10 text-accent">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="font-display text-base font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+                    <h3 className="font-display text-base font-bold text-ink">
                       {symbol.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#526c8f] dark:text-[#b4c8e4] sm:text-base">
+                    <p className="mt-1 text-sm leading-relaxed text-ink-3 sm:text-base">
                       {symbol.description}
                     </p>
                   </div>
@@ -135,33 +141,33 @@ export default function SchoolPage() {
             })}
           </ul>
         </div>
-      </section>
+      </Reveal>
 
       {/* Chronological History Timeline */}
-      <section className="mt-14">
+      <Reveal as="section" className="mt-14">
         <div className="mb-6">
-          <h2 className="font-display text-2xl font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
             ประวัติความเป็นมาสังเขป
           </h2>
         </div>
 
         <div className="glass-pane rounded-3xl p-6 sm:p-10">
-          <ol className="divide-y divide-[#0e2a5c]/10 dark:divide-sky-200/12">
+          <ol className="divide-y divide-hairline dark:divide-sky-200/12">
             {school.timeline.map((item) => (
               <li
                 key={item.year}
                 className="grid grid-cols-1 gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-12 md:items-start"
               >
                 <div className="md:col-span-3">
-                  <span className="inline-flex items-center rounded-full border border-[#1652b8]/22 bg-[#1652b8]/10 px-4 py-1.5 font-display text-lg font-bold text-[#0e2a5c] tabular-nums dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-[#bae0ff]">
+                  <span className="inline-flex items-center rounded-full border border-hairline-strong bg-cobalt/10 px-4 py-1.5 font-display text-lg font-bold text-ink tabular-nums">
                     พ.ศ. {item.year}
                   </span>
                 </div>
                 <div className="md:col-span-9">
-                  <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+                  <h3 className="font-display text-xl font-bold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-base leading-relaxed text-[#334e73] dark:text-[#c2d4ee]">
+                  <p className="mt-1.5 max-w-[65ch] text-base leading-relaxed text-ink-2">
                     {item.description}
                   </p>
                 </div>
@@ -169,23 +175,23 @@ export default function SchoolPage() {
             ))}
           </ol>
         </div>
-      </section>
+      </Reveal>
 
       {/* Location Card */}
-      <section className="mt-10">
+      <Reveal as="section" className="mt-10">
         <div className="glass-pane flex flex-col justify-between gap-6 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#1652b8]/20 bg-[#0e2a5c] text-[#f0b429] dark:bg-[#1652b8]">
-              <MapPin className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-hairline-strong bg-navy text-gold dark:bg-cobalt">
+              <MapPin className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+              <h2 className="font-display text-xl font-bold text-ink">
                 สถานที่ตั้ง
               </h2>
-              <p className="mt-1 text-base text-[#334e73] dark:text-[#c2d4ee]">
+              <p className="mt-1 text-base text-ink-2">
                 {school.addressLine1}
               </p>
-              <p className="text-sm text-[#526c8f] dark:text-[#8ea7c9] sm:text-base">
+              <p className="text-sm text-ink-3 sm:text-base">
                 {school.addressLine2}
               </p>
             </div>
@@ -195,13 +201,13 @@ export default function SchoolPage() {
             href={school.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cdti-glass inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-semibold"
+            className="btn-glass inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-sm font-semibold"
           >
             เปิดแผนที่ Google Maps
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

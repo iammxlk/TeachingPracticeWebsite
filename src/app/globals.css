@@ -129,13 +129,6 @@
   --color-pane-quiet: var(--pane-quiet);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
-
-  /* Legacy names kept until Phase 6 migrates every route */
-  --color-cdti-navy: var(--navy);
-  --color-cdti-royal: var(--cobalt);
-  --color-cdti-sky: var(--sky);
-  --color-cdti-gold: var(--gold);
-  --color-cdti-gold-deep: #b87e00;
 }
 
 /* =========================================================
@@ -310,8 +303,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* Quiet frosted state for upcoming / in-development content */
-.glass-pane-quiet,
-.glass-pane-upcoming {
+.glass-pane-quiet {
   background: var(--pane-quiet);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
@@ -333,8 +325,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* Luminous field that sits BEHIND glass tiles, so colour reads as refracted */
-.backlit-field,
-.cdti-light-field {
+.backlit-field {
   background:
     radial-gradient(56% 70% at 22% 92%, rgba(22, 82, 184, 0.8) 0%, rgba(52, 152, 240, 0.52) 42%, rgba(220, 235, 255, 0.12) 100%),
     radial-gradient(44% 62% at 88% 86%, rgba(240, 180, 41, 0.74) 0%, rgba(240, 180, 41, 0.26) 50%, transparent 100%),
@@ -342,8 +333,7 @@ h1, h2, h3, h4, .font-display {
     linear-gradient(180deg, #fbfcfe 0%, #eef5ff 56%, #dcebff 100%);
 }
 
-.dark .backlit-field,
-.dark .cdti-light-field {
+.dark .backlit-field {
   background:
     radial-gradient(56% 70% at 22% 92%, rgba(22, 82, 184, 0.86) 0%, rgba(52, 152, 240, 0.4) 46%, transparent 100%),
     radial-gradient(44% 62% at 88% 86%, rgba(240, 180, 41, 0.52) 0%, rgba(240, 180, 41, 0.16) 50%, transparent 100%),
@@ -724,8 +714,7 @@ h1, h2, h3, h4, .font-display {
 /* =========================================================
    Controls
    ========================================================= */
-.btn-primary,
-.btn-cdti-primary {
+.btn-primary {
   min-height: 44px;
   background-color: var(--navy);
   color: #ffffff;
@@ -739,8 +728,7 @@ h1, h2, h3, h4, .font-display {
     box-shadow var(--dur-base) var(--ease-expo);
 }
 
-.btn-primary:hover,
-.btn-cdti-primary:hover {
+.btn-primary:hover {
   background-color: var(--cobalt);
   box-shadow:
     0 16px 28px -10px rgba(22, 82, 184, 0.52),
@@ -748,8 +736,7 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-1px);
 }
 
-.dark .btn-primary,
-.dark .btn-cdti-primary {
+.dark .btn-primary {
   background-color: var(--cobalt);
   border-color: rgba(186, 224, 255, 0.28);
   box-shadow:
@@ -757,13 +744,11 @@ h1, h2, h3, h4, .font-display {
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
-.dark .btn-primary:hover,
-.dark .btn-cdti-primary:hover {
+.dark .btn-primary:hover {
   background-color: #2a6fe0;
 }
 
-.btn-glass,
-.btn-cdti-glass {
+.btn-glass {
   min-height: 44px;
   background: var(--pane);
   color: var(--ink);
@@ -779,15 +764,13 @@ h1, h2, h3, h4, .font-display {
     border-color var(--dur-fast) ease;
 }
 
-.btn-glass:hover,
-.btn-cdti-glass:hover {
+.btn-glass:hover {
   background: var(--pane-strong);
   border-color: var(--hairline-strong);
   transform: translateY(-1px);
 }
 
-.dark .btn-glass,
-.dark .btn-cdti-glass {
+.dark .btn-glass {
   box-shadow:
     0 10px 24px -12px rgba(2, 6, 16, 0.6),
     inset 0 1px 0 rgba(186, 224, 255, 0.16);
@@ -874,5 +857,26 @@ html.motion-ok [data-reveal]:not([data-shown]) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Centred compositions (e.g. the research placeholder) clear the middle */
+@media (min-width: 1024px) {
+  .facade--centered .facade-veil {
+    background: radial-gradient(
+      58% 72% at 50% 42%,
+      rgba(247, 249, 252, 0.92) 0%,
+      rgba(247, 249, 252, 0.72) 48%,
+      rgba(247, 249, 252, 0) 86%
+    );
+  }
+
+  .dark .facade--centered .facade-veil {
+    background: radial-gradient(
+      58% 72% at 50% 42%,
+      rgba(7, 18, 38, 0.92) 0%,
+      rgba(7, 18, 38, 0.72) 48%,
+      rgba(7, 18, 38, 0) 86%
+    );
   }
 }
