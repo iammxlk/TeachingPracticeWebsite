@@ -28,7 +28,7 @@ interface PointerLightOptions {
    * Which element receives pointer events. `parent` lets a decorative,
    * pointer-events:none layer follow the pointer over its container.
    */
-  listenOn?: 'self' | 'parent';
+  listenOn?: 'self' | 'parent' | 'section';
 }
 
 /**
@@ -47,7 +47,12 @@ export function usePointerLight<T extends HTMLElement>({
   useEffect(() => {
     const el = ref.current;
     if (!el || !allowed) return;
-    const target = listenOn === 'parent' ? el.parentElement : el;
+    const target =
+      listenOn === 'parent'
+        ? el.parentElement
+        : listenOn === 'section'
+          ? (el.closest('section') ?? el.parentElement)
+          : el;
     if (!target) return;
 
     let frame = 0;
@@ -61,8 +66,13 @@ export function usePointerLight<T extends HTMLElement>({
       const y = lastY - rect.top;
       el.style.setProperty('--mx', `${x.toFixed(1)}px`);
       el.style.setProperty('--my', `${y.toFixed(1)}px`);
-      el.style.setProperty('--px', ((x / rect.width) * 2 - 1).toFixed(3));
-      el.style.setProperty('--py', ((y / rect.height) * 2 - 1).toFixed(3));
+      // Parallax is normalised across the listening surface, so a layer that
+      // listens on its whole section never overshoots.
+      const box = listenOn === 'section' && target ? target.getBoundingClientRect() : rect;
+      const nx = (lastX - box.left) / box.width;
+      const ny = (lastY - box.top) / box.height;
+      el.style.setProperty('--px', (nx * 2 - 1).toFixed(3));
+      el.style.setProperty('--py', (ny * 2 - 1).toFixed(3));
     };
 
     const onMove = (e: PointerEvent) => {

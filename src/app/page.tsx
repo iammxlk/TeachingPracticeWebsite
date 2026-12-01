@@ -15,6 +15,7 @@ import { DriveImage } from '@/components/DriveImage';
 import { EvidenceField } from '@/components/EvidenceField';
 import { GlassTileBackdrop } from '@/components/GlassTileBackdrop';
 import { HomeGalleries } from '@/components/HomeGalleries';
+import { DepthLayer } from '@/components/motion/DepthLayer';
 import { Reveal } from '@/components/motion/Reveal';
 import { CoordRow } from '@/components/ui/CoordRow';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
@@ -67,9 +68,13 @@ export default function HomePage() {
         <div className="relative z-10 grid grid-cols-1 gap-8 p-6 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14 lg:pb-10">
           <div className="animate-glass-settle order-2 flex flex-col lg:order-1 lg:col-span-7">
             <h1 className="font-display text-[2rem] font-extrabold leading-[1.2] tracking-[-0.015em] sm:text-5xl lg:text-[3.6rem]">
-              <span className="block text-ink">รายงานผลการ</span>
-              <span className="block text-ink/80">ฝึกประสบการณ์</span>
-              <span className="block text-accent">วิชาชีพครู</span>
+              <span className="line-rise block text-ink">รายงานผลการ</span>
+              <span className="line-rise block text-ink/80" style={{ animationDelay: '110ms' }}>
+                ฝึกประสบการณ์
+              </span>
+              <span className="line-rise block text-accent" style={{ animationDelay: '220ms' }}>
+                วิชาชีพครู
+              </span>
             </h1>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
@@ -108,7 +113,8 @@ export default function HomePage() {
 
           {/* Portrait seated on the lower-right steps */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:items-end lg:justify-end">
-            <figure className="portrait-frame w-56 sm:w-72 lg:w-80">
+            <DepthLayer>
+            <figure className="portrait-frame float-soft w-56 sm:w-72 lg:w-80">
               <div className="aspect-square overflow-hidden rounded-[1.1rem]">
                 <DriveImage
                   fileId={student.portraitId}
@@ -128,6 +134,7 @@ export default function HomePage() {
                 </span>
               </figcaption>
             </figure>
+            </DepthLayer>
           </div>
 
           <CoordRow onGlass
@@ -154,7 +161,7 @@ export default function HomePage() {
             <SpotlightCard
               href="/teaching-log"
               tone="sky"
-              className="glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
+              className="tilt-3d glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
                 <div className="mb-6">
@@ -187,7 +194,7 @@ export default function HomePage() {
             <SpotlightCard
               href="/lesson-plans"
               tone="gold"
-              className="glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
+              className="tilt-3d glass-pane glass-pane--clear glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
                 <div className="mb-6">

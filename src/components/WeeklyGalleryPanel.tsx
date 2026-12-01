@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import {
   AlertCircle,
   Expand,
@@ -187,12 +187,13 @@ export function WeeklyGalleryPanel({
       ) : (
         <div
           key={activeWeekObj?.week}
-          className={`grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 ${userPick.current ? 'swap-in' : ''}`}
+          className={`grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 ${userPick.current ? 'flip-grid' : ''}`}
         >
           {currentPhotos.map((photo, idx) => (
             <button
               key={photo.id}
               type="button"
+              style={{ '--d': idx * 3 } as CSSProperties}
               onClick={() =>
                 onOpenLightbox(
                   currentPhotos,

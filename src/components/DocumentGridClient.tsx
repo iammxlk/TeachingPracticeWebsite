@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {
   BookMarked,
+  ClipboardCheck,
   Code2,
   ExternalLink,
   Eye,
@@ -11,6 +12,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { EvidenceField } from '@/components/EvidenceField';
+import { Reveal } from '@/components/motion/Reveal';
 import { PdfViewerModal } from '@/components/PdfViewerModal';
 import { getDriveViewUrl } from '@/lib/google-drive';
 import type { EvaluationBook, LessonPlanUnit } from '@/data/portfolio';
@@ -89,9 +91,11 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
       <div className="relative isolate">
       <EvidenceField side="left" className="inset-x-0 bottom-6 -top-6" />
       <div className="glass-pane glass-pane--clear grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2">
-        {units.map((unit) => (
-          <div
+        {units.map((unit, idx) => (
+          <Reveal
             key={unit.id}
+            variant="deal"
+            delay={idx * 60}
             className={`block-cell flex flex-wrap items-center gap-x-4 gap-y-3 p-5 transition-colors duration-300 hover:bg-pane-strong ${
               unit.isProject ? 'bg-gold-soft/60' : ''
             }`}
@@ -142,7 +146,7 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
                 <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
       </div>
@@ -173,8 +177,17 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
           return (
             <div
               key={book.id}
-              className="glass-pane glass-pane-interactive flex flex-col justify-between rounded-3xl p-6 sm:p-8"
+              className="glass-pane glass-pane-interactive relative flex flex-col justify-between rounded-3xl p-6 sm:p-8"
             >
+              <Reveal
+                variant="stamp"
+                delay={250 + idx * 150}
+                className="pointer-events-none absolute right-5 top-5 sm:right-7 sm:top-7"
+              >
+                <span className="eval-seal" aria-hidden="true">
+                  <ClipboardCheck className="h-6 w-6" strokeWidth={1.75} />
+                </span>
+              </Reveal>
               <div>
                 <div className="mb-5">
                   <span

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { CopyButton } from '@/components/CopyButton';
 import { DriveImage } from '@/components/DriveImage';
+import { TiltHolo } from '@/components/motion/TiltHolo';
 import { PageBanner } from '@/components/PageBanner';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { calculateThaiAge } from '@/lib/google-drive';
@@ -38,7 +39,7 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
             {/* Portrait Column */}
             <div className="flex flex-col items-center md:col-span-4">
-              <div className="w-56 rounded-3xl border border-white/85 bg-pane-strong p-2.5 shadow-[0_20px_40px_-20px_rgba(14,42,92,0.3)] backdrop-blur-md dark:border-sky-200/20 sm:w-64">
+              <TiltHolo className="w-56 rounded-3xl border border-white/85 bg-pane-strong p-2.5 shadow-[0_20px_40px_-20px_rgba(14,42,92,0.3)] backdrop-blur-md dark:border-sky-200/20 sm:w-64">
                 <div className="aspect-square overflow-hidden rounded-2xl border border-hairline">
                   <DriveImage
                     fileId={student.portraitId}
@@ -48,7 +49,7 @@ export default function ProfilePage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-              </div>
+              </TiltHolo>
 
               <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-teal-600/30 bg-teal-600/10 px-4 py-1.5 font-display text-xs font-semibold text-teal-800 dark:text-teal-200 dark:border-teal-400/35 dark:bg-teal-400/15">
                 <span className="h-2 w-2 rounded-full bg-teal-600 dark:bg-teal-400" />

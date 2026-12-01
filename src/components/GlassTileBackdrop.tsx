@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import {
   PHONE_HERO_COURSE,
   buildStaircase,
@@ -34,6 +35,8 @@ function TileGrid({
               key={`${r}-${c}`}
               className="glass-tile aspect-square"
               data-tint={cell.tint === 'clear' ? undefined : cell.tint}
+              // Columns sweep in from the left, rows rise from the ground up.
+              style={{ '--ti': `${Math.round(c * (480 / cols) + (cells.length - 1 - r) * 90)}ms` } as CSSProperties}
             />
           ) : (
             <div key={`${r}-${c}`} className="aspect-square" />
@@ -94,7 +97,12 @@ export function GlassTileBackdrop({
           {PHONE_HERO_COURSE.flatMap((row, r) =>
             row.map((tint, c) =>
               tint ? (
-                <div key={`p-${r}-${c}`} className="glass-tile aspect-square" data-tint={tint === 'clear' ? undefined : tint} />
+                <div
+                  key={`p-${r}-${c}`}
+                  className="glass-tile aspect-square"
+                  data-tint={tint === 'clear' ? undefined : tint}
+                  style={{ '--ti': `${420 + c * 60 + (1 - r) * 90}ms` } as CSSProperties}
+                />
               ) : (
                 <div key={`p-${r}-${c}`} className="aspect-square" />
               ),

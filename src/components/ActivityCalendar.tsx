@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
@@ -148,7 +148,7 @@ export function ActivityCalendar({
       {/* Day Grid */}
       <div
         key={`${yearCe}-${month}`}
-        className={`grid grid-cols-7 gap-1.5 ${userNav.current ? 'swap-in' : ''}`}
+        className={`grid grid-cols-7 gap-1.5 ${userNav.current ? 'flip-grid' : ''}`}
       >
         {cells.map((cell, idx) => {
           if (!cell) {
@@ -166,6 +166,7 @@ export function ActivityCalendar({
             <button
               key={cell.iso}
               type="button"
+              style={{ '--d': idx } as CSSProperties}
               onClick={() => hasLogs && onSelectDate(cell.iso)}
               disabled={!hasLogs}
               aria-pressed={isSelected}

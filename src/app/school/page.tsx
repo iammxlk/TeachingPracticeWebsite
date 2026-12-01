@@ -9,6 +9,7 @@ import {
   TreeDeciduous,
 } from 'lucide-react';
 import { DriveImage } from '@/components/DriveImage';
+import { HistoryRoadmap } from '@/components/HistoryRoadmap';
 import { GlassTileBackdrop } from '@/components/GlassTileBackdrop';
 import { CoordRow } from '@/components/ui/CoordRow';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -144,38 +145,15 @@ export default function SchoolPage() {
       </Reveal>
 
       {/* Chronological History Timeline */}
-      <Reveal as="section" className="mt-14">
-        <div className="mb-6">
+      <section id="history" className="mt-14 scroll-mt-24">
+        <Reveal variant="fade" className="mb-6">
           <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
             ประวัติความเป็นมาสังเขป
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="glass-pane rounded-3xl p-6 sm:p-10">
-          <ol className="divide-y divide-hairline dark:divide-sky-200/12">
-            {school.timeline.map((item) => (
-              <li
-                key={item.year}
-                className="grid grid-cols-1 gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-12 md:items-start"
-              >
-                <div className="md:col-span-3">
-                  <span className="inline-flex items-center rounded-full border border-hairline-strong bg-cobalt/10 px-4 py-1.5 font-display text-lg font-bold text-ink tabular-nums">
-                    พ.ศ. {item.year}
-                  </span>
-                </div>
-                <div className="md:col-span-9">
-                  <h3 className="font-display text-xl font-bold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-[65ch] text-base leading-relaxed text-ink-2">
-                    {item.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Reveal>
+        <HistoryRoadmap items={school.timeline} />
+      </section>
 
       {/* Location Card */}
       <Reveal as="section" className="mt-10">

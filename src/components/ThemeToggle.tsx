@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Moon, Sun } from 'lucide-react';
 
 const STORAGE_KEY = 'cdti-theme';
@@ -16,11 +16,29 @@ export function ThemeToggle() {
     setMounted(true);
   }, []);
 
-  function toggleTheme() {
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const nextDark = !isDark;
+    const root = document.documentElement;
+    const apply = () => root.classList.toggle('dark', nextDark);
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (doc.startViewTransition && !reduced) {
+      // The new theme spreads as a circle of light from the button.
+      const r = event.currentTarget.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.style.setProperty('--theme-x', `${x}px`);
+      root.style.setProperty('--theme-y', `${y}px`);
+      root.style.setProperty('--theme-r', `${Math.ceil(radius)}px`);
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
+
     setIsDark(nextDark);
     setTurns((n) => n + 1);
-    document.documentElement.classList.toggle('dark', nextDark);
     try {
       localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light');
     } catch {

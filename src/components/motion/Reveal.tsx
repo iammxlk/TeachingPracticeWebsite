@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, type CSSProperties, type ElementType, type Rea
 interface RevealProps {
   as?: ElementType;
   /** `rise` settles evidence into place; `fade` is for headings and quiet blocks. */
-  variant?: 'rise' | 'fade';
+  variant?: 'rise' | 'fade' | 'deal' | 'stamp';
   /** Stagger offset in ms (ignored on phones). */
   delay?: number;
   className?: string;
@@ -53,7 +53,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      data-reveal={variant === 'fade' ? 'fade' : ''}
+      data-reveal={variant === 'rise' ? '' : variant}
       className={className}
       style={delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
     >
