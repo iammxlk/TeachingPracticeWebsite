@@ -114,6 +114,10 @@ spacing:
   course-tile: "72px"
   course-tile-phone: "44px"
   title-min: "12rem"
+  archive-course-tile: "30px"
+  archive-course-tile-phone: "22px"
+  archive-band: "11rem"
+  archive-band-wide: "10rem"
 components:
   button-primary:
     backgroundColor: "{colors.navy}"
@@ -193,6 +197,16 @@ components:
   evidence-course-tile-phone:
     rounded: "{rounded.tile}"
     size: "{spacing.course-tile-phone}"
+  archive-field:
+    height: "{spacing.archive-band}"
+  archive-field-wide:
+    height: "{spacing.archive-band-wide}"
+  archive-course-tile:
+    rounded: "{rounded.tile}"
+    size: "{spacing.archive-course-tile}"
+  archive-course-tile-phone:
+    rounded: "{rounded.tile}"
+    size: "{spacing.archive-course-tile-phone}"
   nav-link-active:
     backgroundColor: "{colors.navy}"
     textColor: "#ffffff"
@@ -259,7 +273,7 @@ The palette is Chitralada Technology Institute's royal blue, sky, and gold, set 
 - **Photo and modal scrims.** Literal navy scrims (`#0b1f44`, `#08152e`, and `#0e2a5c` at /85) appear only over photographs (gallery and school captions, the schedule zoom badge) and behind the image lightbox and the PDF modal. They must not invert in dark mode, so they stay literal and are not themed tokens.
 - **Activity categories.** The teaching log's category colours (teaching, prep, activity, meeting `meeting-teal`, holiday, other) live in `CATEGORY_META` in `src/lib/teaching-log-parser.ts`, with paired dark variants. They are data colours for dots, pills, and bars only.
 
-**The Light-Behind-Glass Rule.** Saturated cobalt, sky, and gold appear as backlit fields, tile tints, spotlights, and small status marks. They are never large flat panels behind reading text. Reading surfaces stay frosted `pane` with `ink` text. The rule holds below the hero as well: evidence zones (the home directory, galleries, the weekly photo archive, lesson plans) sit on an `EvidenceField`, so their frosted panes always have real light behind them to frost. Those panes use Clear Frost so the light shows through.
+**The Light-Behind-Glass Rule.** Saturated cobalt, sky, and gold appear as backlit fields, tile tints, spotlights, and small status marks. They are never large flat panels behind reading text. Reading surfaces stay frosted `pane` with `ink` text. The rule holds below the hero as well: evidence zones (the home directory, galleries, the weekly photo archive, lesson plans) sit on an `EvidenceField` (the weekly archive holds one inside its own pane), so their frosted panes always have real light behind them to frost. Those panes use Clear Frost so the light shows through.
 
 **The Semantic Token Rule.** Components use the semantic tokens (`ink`, `pane`, `hairline`, `accent`, and so on) so dark mode follows automatically. The only literal hex values allowed are the documented scrims and category colours.
 
@@ -292,7 +306,7 @@ Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutt
 
 - **Hero facade (home, research):** A full-width `facade` frame on a 12-column grid. Copy takes the left 7 columns. The portrait in its bevel frame sits in the right 5, seated on the lower-right steps, and the coordinate row spans all 12 at the bottom. Phones stack the portrait first, then the headline and copy. Tile profile: 12 columns × 5 rows stepping 4-4-3-3-2-2-1-1-1-2-3-3, so the upper right stays open. Phones use 6 columns (4-3-2-1-2-3). Research uses the same facade with a centred veil.
 - **Phone hero course:** Below 640px, a 6-column × 2-row lit glass course rises from the lower right behind the portrait's lower edge (gold and clear tiles, one sky tile at the left). It has its own gold and sky light behind it. It sits *above* the veil, because it only crosses the portrait band and never crosses text. This keeps the facade visible in the phone's first viewport.
-- **Evidence zones:** The home directory, home galleries, weekly photo archive, and lesson plans each sit in a `relative isolate` section over an `EvidenceField`. The field sits at `inset-x-0` on the content column, never wider than the container. A stepped glass course rises from one side (`course-tile` blocks, `course-tile-phone` on phones) and reads through the panes above it, which use Clear Frost.
+- **Evidence zones:** The home directory, home galleries, and lesson plans each sit in a `relative isolate` section over an `EvidenceField`. The field sits at `inset-x-0` on the content column, never wider than the container, and ends at `bottom-6` inside the zone so no light reaches below the panes. A stepped glass course rises from one side (`course-tile` blocks, `course-tile-phone` on phones) and reads through the panes above it, which use Clear Frost. The teaching log's weekly photo archive is different: it holds an `archive-field` *inside* its own pane, in the header band.
 - **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
 - **Banner facade (every inner route):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. The icon plinth, `headline`, description at 65ch, and optional actions sit top-left. The coordinate row rests on the bottom edge.
 - **Evidence directory (home):** A 7/5 split of two featured spotlight panes, then one glass panel cut into five hairline-divided cells (1 column, then 2 at sm, then 5 at lg).
@@ -359,11 +373,13 @@ The facade layers, from back to front:
 A `subtle` variant for in-page panels keeps only the colour glow and an 11rem run of hairlines.
 
 ### Signature Component: Evidence Field (`EvidenceField`)
-This component carries the facade's light and glass down into the evidence zones. It is decorative (`aria-hidden`), sits at `-z-10` inside a `relative isolate` section, and is placed at `inset-x-0` on the content column. It is never wider than the container, so phones get no horizontal scroll. Vertically it runs a little past the content. It has two layers:
-1. **Glow:** Three radial lights: sky (0.5) at the lower left, gold (0.42) at the upper right, and a cobalt base (0.22) at the bottom centre. With `side="right"` it flips to gold (0.48) at the lower right, sky (0.46) at the upper left, and cobalt (0.2). It is masked to an ellipse so it fades before the section edges, and drops to 0.8 opacity in dark mode.
+This component carries the facade's light and glass down into the evidence zones. It is decorative (`aria-hidden`), sits at `-z-10` inside a `relative isolate` section, and is placed at `inset-x-0` on the content column. It is never wider than the container, so phones get no horizontal scroll. Vertically it starts a little above the panes and ends at `bottom-6` inside the zone, so the light stops before the pane edges. It has two layers:
+1. **Glow:** Three radial lights: sky (0.5) at the lower left, gold (0.42) at the upper right, and a cobalt base (0.22) at the bottom centre. With `side="right"` it flips to gold (0.48) at the lower right, sky (0.46) at the upper left, and cobalt (0.2). A tight elliptical mask (`radial-gradient(ellipse at center, #000 40%, transparent 78%)`) fades it out well before the field's edges. It drops to 0.8 opacity in dark mode.
 2. **Course:** A stepped glass course of square `glass-tile` blocks at full opacity. It is 6 columns wide and rises to 4 rows: the left profile steps 4-4-3-2-2-1 and the right steps 1-2-2-3-4-4. Tiles are `course-tile` on desktop and `course-tile-phone` on phones. The course sits at bottom 6% inside the zone. Tints run cobalt and sky on the left, sky and gold on the right.
 
 Always pair it with Clear Frost panes above. Use it wherever frosted evidence panes would otherwise frost a blank canvas.
+
+**Archive-field variant (`archive-field`).** The weekly photo archive pane on the teaching log (a clear pane that is `relative isolate overflow-hidden`) holds the field *inside* itself. The field fills only the header band (`h-44`, `sm:h-40`) and sits behind the title, chips, and Drive action. The course is smaller: `archive-course-tile` blocks, `archive-course-tile-phone` on phones. It sits at bottom 18% and right 30% (on phones, bottom 8% and right 6%). The glow is its own and unmasked: gold (0.34) near the centre-right and sky (0.3) at the upper right. The pane's `overflow-hidden` contains it. The log page has no field outside this pane.
 
 ### Signature Component: Portrait Bevel Frame
 A square photo inside a 10px bevelled glass block. The block layers the tile gradient over `pane`, uses the tile border, specular, and shade, and casts a deep navy drop. A Prompt caption row holds the academic year and a cobalt department tag.
@@ -403,6 +419,7 @@ A row of `coord` items separated by 6px outlined squares. Used on the hero, ever
 - **Don't** use gradient text, hard offset shadows (`4px 4px 0`), purple accents, or one-sided thick borders on rounded boxes.
 - **Don't** use Unicode emoji as UI icons. Use `lucide-react` icons consistently.
 - **Don't** lay saturated cobalt, sky, or gold as flat fills under body text.
+- **Don't** let an evidence glow show past a pane's bottom edge as a halo. End the field inside its zone (`bottom-6`), or contain it inside the pane as the archive field does.
 - **Don't** use Clear Frost (`glass-pane--clear`) on panes that have no `EvidenceField` behind them, and don't widen an evidence field past the container.
 - **Don't** put `filter` on reveal wrappers or other ancestors of `backdrop-filter` panes.
 - **Don't** build uniform equal-size card grids for the evidence directory. Use the featured 7/5 split and the hairline-divided block panel.
