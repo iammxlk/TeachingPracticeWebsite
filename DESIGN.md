@@ -7,11 +7,18 @@ colors:
   cerulean-sky: "#3498f0"
   chitralada-gold: "#f0b429"
   gold-ink: "#8f6000"
+  pure-white: "#ffffff"
   daylight-canvas: "#f5f8fd"
   canvas-tint: "#eef4fc"
   ink-primary: "#0b1f44"
   ink-secondary: "#334e73"
   ink-muted: "#526c8f"
+  midnight-canvas: "#071226"
+  midnight-surface: "#0c1b36"
+  midnight-pane: "#12274c"
+  midnight-ink: "#f2f6fc"
+  midnight-secondary: "#c2d4ee"
+  midnight-muted: "#8ea7c9"
   calendar-meeting: "#0d9488"
 typography:
   display:
@@ -159,7 +166,7 @@ Architectural glass planes use generous rounded geometry (`32px` hero frames, `2
 - **Border:** Full `1px solid rgba(14, 42, 92, 0.11)` shifting to `rgba(22, 82, 184, 0.34)` on interactive hover.
 
 ### Navigation
-- Sticky `64px` translucent frosted header (`bg-white/75 backdrop-blur-xl`), 8 single-row desktop pill links with active Royal Navy fill, collapsing cleanly into a full-width two-column frosted drawer below `1280px` with Escape-key dismissal.
+- Sticky `64px` translucent frosted header (`bg-white/75 backdrop-blur-xl` in Light Mode; `#09172f/80` smoked-sapphire glass in Dark Mode), anchored by the official CDTI school crest inside a white squircle emblem, 8 single-row desktop pill links, a Sun/Moon Light–Dark theme toggle (persisted in `localStorage` with an anti-flicker `<head>` script), collapsing cleanly into a full-width two-column frosted drawer below `1280px` with Escape-key dismissal.
 
 ### Signature Component: Architectural Glass Tile Backdrop
 - A CSS Grid stepped mosaic of beveled frosted square glass panes floating above a radial Royal Blue, Cerulean Sky, and Chitralada Gold light field, softly veiled on the upper-left reading zone so dark navy typography remains effortless to read.

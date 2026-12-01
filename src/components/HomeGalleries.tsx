@@ -35,10 +35,10 @@ export function HomeGalleries() {
       <div className="glass-pane rounded-3xl p-5 sm:p-8">
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-display text-xl font-bold text-[#0b1f44] sm:text-2xl">
+            <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-2xl">
               {semester1.label}
             </h3>
-            <p className="mt-1 text-sm text-[#526c8f]">
+            <p className="mt-1 text-sm text-[#526c8f] dark:text-[#8ea7c9]">
               คลิกที่ภาพใดก็ได้เพื่อขยายดูเต็มหน้าจอและเลื่อนชมภาพทั้งหมด
             </p>
           </div>
@@ -46,7 +46,7 @@ export function HomeGalleries() {
           <div
             role="tablist"
             aria-label="หมวดประมวลภาพภาคเรียนที่ 1/2569"
-            className="inline-flex rounded-full border border-[#0e2a5c]/12 bg-[#eef4fc]/85 p-1"
+            className="inline-flex rounded-full border border-[#0e2a5c]/12 bg-[#eef4fc]/85 p-1 dark:border-sky-200/15 dark:bg-[#0c1b36]/90"
           >
             <button
               type="button"
@@ -58,8 +58,8 @@ export function HomeGalleries() {
               }}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
                 activeTab === 'teaching'
-                  ? 'bg-[#0e2a5c] text-white shadow-sm'
-                  : 'text-[#334e73] hover:text-[#0e2a5c]'
+                  ? 'bg-[#0e2a5c] text-white shadow-sm dark:bg-[#1652b8]'
+                  : 'text-[#334e73] hover:text-[#0e2a5c] dark:text-[#b4c8e4] dark:hover:text-white'
               }`}
             >
               <Images className="h-4 w-4" aria-hidden="true" />
@@ -75,8 +75,8 @@ export function HomeGalleries() {
               }}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
                 activeTab === 'activities'
-                  ? 'bg-[#0e2a5c] text-white shadow-sm'
-                  : 'text-[#334e73] hover:text-[#0e2a5c]'
+                  ? 'bg-[#0e2a5c] text-white shadow-sm dark:bg-[#1652b8]'
+                  : 'text-[#334e73] hover:text-[#0e2a5c] dark:text-[#b4c8e4] dark:hover:text-white'
               }`}
             >
               <Users className="h-4 w-4" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function HomeGalleries() {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className={`group relative overflow-hidden rounded-2xl border border-[#0e2a5c]/12 bg-[#e8f0fc] text-left focus-visible:outline-none ${spanClass}`}
+                className={`group relative overflow-hidden rounded-2xl border border-[#0e2a5c]/12 bg-[#e8f0fc] text-left focus-visible:outline-none dark:border-sky-200/15 dark:bg-[#102447] ${spanClass}`}
               >
                 <DriveImage
                   fileId={photo.fileId}
@@ -126,14 +126,14 @@ export function HomeGalleries() {
       {/* Semester 2 Frosted Upcoming Banner + Direct Link to 48-Week Live Archive */}
       <div className="glass-pane-upcoming flex flex-col justify-between gap-6 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
         <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#f0b429]/35 bg-[#f0b429]/16 text-[#8f6000]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#f0b429]/35 bg-[#f0b429]/16 text-[#8f6000] dark:text-[#f0b429]">
             <Sparkles className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0b1f44] sm:text-xl">
+            <h3 className="font-display text-lg font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-xl">
               ภาคเรียนที่ 2 / 2569 และคลังภาพรายสัปดาห์ฉบับเต็ม
             </h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#526c8f]">
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#526c8f] dark:text-[#9cb4d4]">
               ภาพคัดสรรสำหรับหน้าแรกของภาคเรียนที่ 2/2569 กำลังทยอยรวบรวม โดยสามารถเปิดชมภาพการปฏิบัติงานจริงแยกตามสัปดาห์ (48 สัปดาห์) พร้อมบันทึกประจำวันได้ทันทีในหน้าบันทึกการฝึกสอน
             </p>
           </div>

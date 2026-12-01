@@ -38,19 +38,19 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
       <div className="glass-pane glass-pane-interactive mb-8 rounded-3xl p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#f0b429]/40 bg-[#f0b429]/18 text-[#8f6000]">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#f0b429]/40 bg-[#f0b429]/18 text-[#8f6000] dark:border-[#f0b429]/35 dark:text-[#f0b429]">
               <BookMarked className="h-7 w-7" aria-hidden="true" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-display text-xl font-bold text-[#0b1f44] sm:text-2xl">
+                <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-2xl">
                   {fullBundle.title}
                 </h3>
-                <span className="rounded-full border border-[#1652b8]/25 bg-[#1652b8]/10 px-3 py-0.5 font-display text-xs font-semibold text-[#1652b8]">
+                <span className="rounded-full border border-[#1652b8]/25 bg-[#1652b8]/10 px-3 py-0.5 font-display text-xs font-semibold text-[#1652b8] dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-[#bae0ff]">
                   ฉบับสมบูรณ์
                 </span>
               </div>
-              <p className="mt-1 text-sm text-[#526c8f] sm:text-base">
+              <p className="mt-1 text-sm text-[#526c8f] dark:text-[#9cb4d4] sm:text-base">
                 {fullBundle.subtitle}
               </p>
             </div>
@@ -91,7 +91,7 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
             key={unit.id}
             className={`glass-pane glass-pane-interactive flex flex-col justify-between rounded-2xl p-5 ${
               unit.isProject
-                ? 'bg-gradient-to-br from-white/90 via-white/80 to-[#fff3cf]/75'
+                ? 'bg-gradient-to-br from-white/90 via-white/80 to-[#fff3cf]/75 dark:from-[#12274c]/85 dark:via-[#102447]/80 dark:to-[#3b2d0a]/65'
                 : ''
             }`}
           >
@@ -100,8 +100,8 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
                     unit.isProject
-                      ? 'border-[#f0b429]/40 bg-[#f0b429]/20 text-[#8f6000]'
-                      : 'border-[#1652b8]/18 bg-[#1652b8]/10 text-[#1652b8]'
+                      ? 'border-[#f0b429]/40 bg-[#f0b429]/20 text-[#8f6000] dark:border-[#f0b429]/35 dark:text-[#f0b429]'
+                      : 'border-[#1652b8]/18 bg-[#1652b8]/10 text-[#1652b8] dark:border-sky-300/20 dark:bg-sky-400/15 dark:text-[#64b2f6]'
                   }`}
                 >
                   {unit.isProject ? (
@@ -110,15 +110,17 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
                     <FileText className="h-5 w-5" aria-hidden="true" />
                   )}
                 </span>
-                <span className="font-display text-xs font-semibold text-[#526c8f] tabular-nums">
+                <span className="font-display text-xs font-semibold text-[#526c8f] tabular-nums dark:text-[#8ea7c9]">
                   {String(idx + 1).padStart(2, '0')} / {String(units.length).padStart(2, '0')}
                 </span>
               </div>
 
-              <h4 className="font-display text-base font-bold text-[#0b1f44]">
+              <h4 className="font-display text-base font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
                 {unit.title}
               </h4>
-              <p className="mt-1 text-sm text-[#526c8f]">{unit.subtitle}</p>
+              <p className="mt-1 text-sm text-[#526c8f] dark:text-[#9cb4d4]">
+                {unit.subtitle}
+              </p>
             </div>
 
             <div className="mt-5 flex items-center gap-2">
@@ -141,7 +143,7 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`เปิด ${unit.title} ในแท็บใหม่`}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0e2a5c]/12 bg-white/75 text-[#334e73] transition-colors hover:border-[#1652b8]/35 hover:text-[#1652b8]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0e2a5c]/12 bg-white/75 text-[#334e73] transition-colors hover:border-[#1652b8]/35 hover:text-[#1652b8] dark:border-sky-200/18 dark:bg-[#102447]/80 dark:text-[#c2d4ee] dark:hover:border-sky-300/40 dark:hover:text-[#64b2f6]"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
@@ -183,8 +185,8 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
                       isMentor
-                        ? 'border-[#1652b8]/22 bg-[#1652b8]/12 text-[#1652b8]'
-                        : 'border-[#f0b429]/40 bg-[#f0b429]/18 text-[#8f6000]'
+                        ? 'border-[#1652b8]/22 bg-[#1652b8]/12 text-[#1652b8] dark:border-sky-300/22 dark:bg-sky-400/15 dark:text-[#64b2f6]'
+                        : 'border-[#f0b429]/40 bg-[#f0b429]/18 text-[#8f6000] dark:border-[#f0b429]/35 dark:text-[#f0b429]'
                     }`}
                   >
                     {isMentor ? (
@@ -193,20 +195,20 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
                       <UserCheck className="h-6 w-6" aria-hidden="true" />
                     )}
                   </span>
-                  <span className="rounded-full border border-[#0e2a5c]/14 bg-white/80 px-3 py-1 font-display text-xs font-semibold text-[#0e2a5c]">
+                  <span className="rounded-full border border-[#0e2a5c]/14 bg-white/80 px-3 py-1 font-display text-xs font-semibold text-[#0e2a5c] dark:border-sky-200/20 dark:bg-[#102447]/85 dark:text-[#e2eeff]">
                     {book.bookLabel} · ดำเนินการแล้ว
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl font-bold text-[#0b1f44]">
+                <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
                   {book.title}
                 </h3>
 
-                <div className="mt-4 rounded-2xl border border-[#0e2a5c]/10 bg-[#f2f6fd]/80 p-4">
-                  <p className="font-display text-sm font-semibold text-[#0e2a5c]">
+                <div className="mt-4 rounded-2xl border border-[#0e2a5c]/10 bg-[#f2f6fd]/80 p-4 dark:border-sky-200/12 dark:bg-[#102447]/70">
+                  <p className="font-display text-sm font-semibold text-[#0e2a5c] dark:text-[#f2f6fc]">
                     ผู้ประเมิน: {book.evaluatorRole}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#526c8f]">
+                  <p className="mt-0.5 text-sm text-[#526c8f] dark:text-[#9cb4d4]">
                     {book.evaluatorName}
                   </p>
                 </div>

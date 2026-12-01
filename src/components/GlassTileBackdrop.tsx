@@ -5,7 +5,8 @@ interface GlassTileBackdropProps {
 
 /**
  * Architectural frosted square glass-tile facade inspired by the user's reference,
- * refracting Chitralada Technology Institute's Royal Blue, Sky Blue, and Gold light fields.
+ * refracting Chitralada Technology Institute's Royal Blue, Sky Blue, and Gold light fields
+ * across both Light and Dark modes.
  */
 export function GlassTileBackdrop({
   variant = 'hero',
@@ -38,8 +39,6 @@ export function GlassTileBackdrop({
     );
   }
 
-  // Stepped silhouette inspired directly by the uploaded frosted glass tile reference:
-  // airy white vertical grid on top-right, rising frosted bevel tiles across bottom-left & lower sweep.
   const rows =
     variant === 'hero'
       ? [
@@ -65,10 +64,18 @@ export function GlassTileBackdrop({
 
       {/* Top vertical architectural hairline grid */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 dark:opacity-45"
         style={{
           backgroundImage:
             'linear-gradient(90deg, rgba(14, 42, 92, 0.07) 1px, transparent 1px)',
+          backgroundSize: '8.3333% 100%',
+        }}
+      />
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          backgroundImage:
+            'linear-gradient(90deg, rgba(186, 224, 255, 0.08) 1px, transparent 1px)',
           backgroundSize: '8.3333% 100%',
         }}
       />
@@ -87,19 +94,18 @@ export function GlassTileBackdrop({
               return (
                 <div
                   key={key}
-                  className={`${hideOnMobile} border-r border-white/30 bg-white/35`}
+                  className={`${hideOnMobile} border-r border-white/30 bg-white/35 dark:border-sky-200/10 dark:bg-[#091833]/25`}
                 />
               );
             }
 
-            // Subtle refraction variation across tiles so the light field breathes organically
             const isGoldZone = colIdx >= 8 && rowIdx >= rows.length - 3;
             const isCobaltCore = colIdx >= 2 && colIdx <= 5 && rowIdx >= rows.length - 2;
             const tileTint = isGoldZone
-              ? 'bg-amber-200/20'
+              ? 'bg-amber-200/20 dark:bg-amber-300/10'
               : isCobaltCore
-                ? 'bg-sky-200/18'
-                : 'bg-white/25';
+                ? 'bg-sky-200/18 dark:bg-sky-400/12'
+                : 'bg-white/25 dark:bg-sky-200/8';
 
             return (
               <div
@@ -111,12 +117,21 @@ export function GlassTileBackdrop({
         )}
       </div>
 
-      {/* Soft daylight readability veil across top-left while letting CDTI blue/sky/gold tiles glow beneath */}
+      {/* Daylight readability veil (Light Mode) */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 dark:hidden"
         style={{
           background:
             'linear-gradient(125deg, rgba(248, 251, 255, 0.8) 0%, rgba(245, 249, 255, 0.48) 44%, rgba(245, 249, 255, 0.06) 100%)',
+        }}
+      />
+
+      {/* Midnight readability veil (Dark Mode) */}
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          background:
+            'linear-gradient(125deg, rgba(7, 18, 38, 0.84) 0%, rgba(9, 24, 51, 0.56) 46%, rgba(9, 24, 51, 0.14) 100%)',
         }}
       />
     </div>

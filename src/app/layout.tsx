@@ -3,6 +3,7 @@ import { Prompt, Sarabun } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
+import { getDriveThumbnailUrl } from '@/lib/google-drive';
 import './globals.css';
 
 const prompt = Prompt({
@@ -19,6 +20,8 @@ const sarabun = Sarabun({
   display: 'swap',
 });
 
+const schoolLogoIconUrl = getDriveThumbnailUrl(PORTFOLIO_DATA.school.logoId, 128);
+
 export const metadata: Metadata = {
   title: {
     default: PORTFOLIO_DATA.siteTitle,
@@ -26,11 +29,17 @@ export const metadata: Metadata = {
   },
   description:
     'เว็บไซต์รายงานผลการฝึกประสบการณ์วิชาชีพครู นายอนุพงศ์ พลายรักษา ภาควิชาคอมพิวเตอร์ศึกษา มจพ. ปฏิบัติการสอน ณ โรงเรียนจิตรลดาวิชาชีพ (CDTI) ปีการศึกษา 2569',
+  icons: {
+    icon: schoolLogoIconUrl,
+    apple: schoolLogoIconUrl,
+  },
   robots: {
     index: false,
     follow: false,
   },
 };
+
+const themeInitScript = `(function(){try{var k='cdti-theme';var s=localStorage.getItem(k);var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -38,7 +47,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className={`${prompt.variable} ${sarabun.variable}`}>
+    <html
+      lang="th"
+      suppressHydrationWarning
+      className={`${prompt.variable} ${sarabun.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <Navbar />
         <main className="relative flex-grow">{children}</main>

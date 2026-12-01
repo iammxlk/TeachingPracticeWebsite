@@ -35,9 +35,9 @@ export function ScheduleViewerClient({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="group relative block w-full overflow-hidden rounded-2xl border border-[#0e2a5c]/14 bg-white text-left"
+          className="group relative block w-full overflow-hidden rounded-2xl border border-[#0e2a5c]/14 bg-white text-left dark:border-sky-200/18 dark:bg-[#0b1a36]"
         >
-          <div className="aspect-[16/10] w-full bg-[#f0f5fc]">
+          <div className="aspect-[16/10] w-full bg-[#f0f5fc] dark:bg-[#0e2245]">
             <DriveImage
               fileId={imageId}
               alt={alt}
@@ -52,7 +52,7 @@ export function ScheduleViewerClient({
           </div>
         </button>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#526c8f]">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[#526c8f] dark:text-[#96b0d2]">
           <p>แนะนำให้คลิกขยายภาพหรือเปิดในแท็บใหม่เพื่อดูรายละเอียดรหัสวิชาและห้องเรียนบนมือถือได้ชัดเจนยิ่งขึ้น</p>
           <a
             href={getDriveViewUrl(imageId)}

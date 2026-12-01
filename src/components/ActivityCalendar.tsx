@@ -62,10 +62,10 @@ export function ActivityCalendar({
       {/* Calendar Header */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold text-[#0b1f44] sm:text-xl tabular-nums">
+          <h3 className="font-display text-lg font-bold text-[#0b1f44] tabular-nums dark:text-[#f2f6fc] sm:text-xl">
             {THAI_MONTHS_FULL[month - 1]} {yearCe + 543}
           </h3>
-          <p className="text-xs text-[#526c8f]">
+          <p className="text-xs text-[#526c8f] dark:text-[#96b0d2]">
             คลิกวันที่มีจุดสีเพื่อดูรายละเอียดการปฏิบัติงานและภาพถ่ายประจำวัน
           </p>
         </div>
@@ -76,7 +76,7 @@ export function ActivityCalendar({
             disabled={!canPrev}
             onClick={() => canPrev && onChangeMonth(availableMonths[currentIdx - 1])}
             aria-label="เดือนก่อนหน้า"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0e2a5c]/14 bg-white/80 text-[#0e2a5c] transition-colors hover:bg-[#1652b8]/10 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0e2a5c]/14 bg-white/80 text-[#0e2a5c] transition-colors hover:bg-[#1652b8]/10 disabled:cursor-not-allowed disabled:opacity-35 dark:border-sky-200/18 dark:bg-[#102447]/80 dark:text-[#f2f6fc] dark:hover:bg-[#183466]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -85,7 +85,7 @@ export function ActivityCalendar({
             disabled={!canNext}
             onClick={() => canNext && onChangeMonth(availableMonths[currentIdx + 1])}
             aria-label="เดือนถัดไป"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0e2a5c]/14 bg-white/80 text-[#0e2a5c] transition-colors hover:bg-[#1652b8]/10 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0e2a5c]/14 bg-white/80 text-[#0e2a5c] transition-colors hover:bg-[#1652b8]/10 disabled:cursor-not-allowed disabled:opacity-35 dark:border-sky-200/18 dark:bg-[#102447]/80 dark:text-[#f2f6fc] dark:hover:bg-[#183466]"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -104,8 +104,8 @@ export function ActivityCalendar({
                 onClick={() => onChangeMonth(m)}
                 className={`shrink-0 rounded-full border px-3 py-1 font-display text-xs font-medium transition-colors tabular-nums ${
                   active
-                    ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white'
-                    : 'border-[#0e2a5c]/12 bg-white/75 text-[#334e73] hover:border-[#1652b8]/35 hover:text-[#0e2a5c]'
+                    ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white dark:border-[#1652b8] dark:bg-[#1652b8]'
+                    : 'border-[#0e2a5c]/12 bg-white/75 text-[#334e73] hover:border-[#1652b8]/35 hover:text-[#0e2a5c] dark:border-sky-200/15 dark:bg-[#102447]/70 dark:text-[#b4c8e4] dark:hover:border-sky-300/40 dark:hover:text-white'
                 }`}
               >
                 {THAI_MONTHS_FULL[m.month - 1].slice(0, 6)} {String(m.yearCe + 543).slice(-2)}
@@ -121,7 +121,9 @@ export function ActivityCalendar({
           <div
             key={label}
             className={`py-1 font-display text-xs font-semibold ${
-              idx === 0 || idx === 6 ? 'text-[#8499b5]' : 'text-[#526c8f]'
+              idx === 0 || idx === 6
+                ? 'text-[#8499b5] dark:text-[#6680a6]'
+                : 'text-[#526c8f] dark:text-[#96b0d2]'
             }`}
           >
             {label}
@@ -157,10 +159,10 @@ export function ActivityCalendar({
               }
               className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl border text-sm transition-all tabular-nums ${
                 isSelected
-                  ? 'border-[#0e2a5c] bg-[#0e2a5c] font-bold text-white shadow-md'
+                  ? 'border-[#0e2a5c] bg-[#0e2a5c] font-bold text-white shadow-md dark:border-[#64b2f6] dark:bg-[#1652b8]'
                   : hasLogs
-                    ? 'border-[#1652b8]/20 bg-white/90 font-semibold text-[#0b1f44] hover:border-[#1652b8] hover:bg-[#eaf3ff]'
-                    : 'border-transparent bg-white/35 text-[#93a7c2]'
+                    ? 'border-[#1652b8]/20 bg-white/90 font-semibold text-[#0b1f44] hover:border-[#1652b8] hover:bg-[#eaf3ff] dark:border-sky-300/20 dark:bg-[#12274c]/85 dark:text-[#f2f6fc] dark:hover:border-[#64b2f6] dark:hover:bg-[#1a396e]'
+                    : 'border-transparent bg-white/35 text-[#93a7c2] dark:bg-[#0b1933]/40 dark:text-[#4b6489]'
               }`}
             >
               <span>{cell.day}</span>
@@ -173,7 +175,7 @@ export function ActivityCalendar({
                         isSelected
                           ? cat === 'activity'
                             ? 'bg-[#f0b429]'
-                            : 'bg-sky-300'
+                            : 'bg-sky-200'
                           : CATEGORY_META[cat].dotClass
                       }`}
                     />
@@ -186,7 +188,7 @@ export function ActivityCalendar({
       </div>
 
       {/* Legend */}
-      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#0e2a5c]/10 pt-4 text-xs text-[#526c8f]">
+      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#0e2a5c]/10 pt-4 text-xs text-[#526c8f] dark:border-sky-200/12 dark:text-[#96b0d2]">
         {(['teaching', 'prep', 'activity', 'meeting', 'holiday'] as ActivityCategory[]).map(
           (cat) => (
             <span key={cat} className="inline-flex items-center gap-1.5">

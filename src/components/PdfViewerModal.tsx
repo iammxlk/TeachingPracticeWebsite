@@ -92,15 +92,15 @@ export function PdfViewerModal({
         </div>
 
         {/* Embedded Drive PDF Frame */}
-        <div className="relative flex-grow bg-[#eef4fc] p-2 sm:p-4">
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-[#526c8f]">
+        <div className="relative flex-grow bg-[#eef4fc] p-2 dark:bg-[#09172f] sm:p-4">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-[#526c8f] dark:text-[#96b0d2]">
             กำลังโหลดเอกสาร PDF จาก Google Drive...
           </div>
           <iframe
             src={previewUrl}
             title={title}
             allow="autoplay"
-            className="relative z-10 h-full w-full rounded-2xl border border-[#0e2a5c]/12 bg-white"
+            className="relative z-10 h-full w-full rounded-2xl border border-[#0e2a5c]/12 bg-white dark:border-sky-200/20"
           />
         </div>
       </div>

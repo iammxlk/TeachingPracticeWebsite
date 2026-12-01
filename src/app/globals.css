@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --canvas: #f5f8fd;
@@ -16,11 +17,11 @@
   --cdti-gold-deep: #b87e00;
   --cdti-gold-soft: #fff2c6;
 
-  /* Architectural Glass Surfaces */
-  --glass-bg: rgba(255, 255, 255, 0.76);
-  --glass-bg-strong: rgba(255, 255, 255, 0.9);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.56);
-  --glass-border: rgba(255, 255, 255, 0.85);
+  /* Architectural Glass Surfaces (Light) */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.58);
+  --glass-surface-inner: rgba(255, 255, 255, 0.78);
   --glass-stroke: rgba(14, 42, 92, 0.11);
   --glass-stroke-hover: rgba(22, 82, 184, 0.34);
   --glass-shadow:
@@ -32,6 +33,30 @@
     0 8px 18px -6px rgba(14, 42, 92, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --canvas: #071226;
+  --canvas-tint: #0c1b36;
+  --ink-primary: #f2f6fc;
+  --ink-secondary: #c2d4ee;
+  --ink-muted: #8ea7c9;
+
+  /* Architectural Smoked-Sapphire Glass Surfaces (Dark) */
+  --glass-bg: rgba(13, 29, 58, 0.72);
+  --glass-bg-strong: rgba(11, 25, 51, 0.88);
+  --glass-bg-subtle: rgba(13, 29, 58, 0.48);
+  --glass-surface-inner: rgba(18, 39, 76, 0.68);
+  --glass-stroke: rgba(186, 224, 255, 0.14);
+  --glass-stroke-hover: rgba(96, 178, 248, 0.42);
+  --glass-shadow:
+    0 22px 48px -20px rgba(2, 6, 16, 0.72),
+    0 6px 16px -6px rgba(2, 8, 22, 0.45),
+    inset 0 1px 0 rgba(186, 224, 255, 0.16);
+  --glass-shadow-hover:
+    0 26px 56px -18px rgba(14, 65, 156, 0.48),
+    0 8px 20px -6px rgba(2, 8, 22, 0.55),
+    inset 0 1px 0 rgba(186, 224, 255, 0.26);
 }
 
 @theme inline {
@@ -48,6 +73,11 @@ html {
   scroll-behavior: smooth;
   background-color: var(--canvas);
   color: var(--ink-primary);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -60,6 +90,14 @@ body {
   background-attachment: fixed;
   caret-color: var(--cdti-royal);
   text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(62% 44% at 16% 0%, rgba(52, 152, 240, 0.14) 0%, transparent 72%),
+    radial-gradient(48% 36% at 88% 4%, rgba(240, 180, 41, 0.11) 0%, transparent 70%);
+  caret-color: var(--cdti-sky);
 }
 
 /* Browser Surface Theming */
@@ -68,10 +106,19 @@ body {
   color: #ffffff;
 }
 
+.dark ::selection {
+  background-color: var(--cdti-sky);
+  color: #06132b;
+}
+
 :focus-visible {
   outline: 2px solid var(--cdti-royal);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--cdti-gold);
 }
 
 ::-webkit-scrollbar {
@@ -89,8 +136,16 @@ body {
   border: 2px solid var(--canvas-tint);
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(142, 167, 201, 0.3);
+}
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(22, 82, 184, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 152, 240, 0.55);
 }
 
 /* Typography Helpers */
@@ -132,14 +187,24 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-2px);
 }
 
+.dark .glass-pane-interactive:hover {
+  background: rgba(18, 39, 76, 0.86);
+}
+
 .glass-pane-upcoming {
   background: var(--glass-bg-subtle);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
-  border: 1px solid rgba(14, 42, 92, 0.08);
+  border: 1px solid var(--glass-stroke);
   box-shadow:
     0 10px 24px -18px rgba(14, 42, 92, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .glass-pane-upcoming {
+  box-shadow:
+    0 14px 32px -18px rgba(2, 6, 16, 0.65),
+    inset 0 1px 0 rgba(186, 224, 255, 0.1);
 }
 
 /* Architectural Frosted Square Glass Tile (Reference Inspiration Signature) */
@@ -159,14 +224,18 @@ h1, h2, h3, h4, .font-display {
     0 6px 16px -10px rgba(14, 42, 92, 0.14);
 }
 
-.glass-tile-clear {
+.dark .glass-tile {
   background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.44) 100%
+    145deg,
+    rgba(186, 224, 255, 0.16) 0%,
+    rgba(13, 29, 58, 0.26) 55%,
+    rgba(186, 224, 255, 0.09) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(186, 224, 255, 0.16);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(186, 224, 255, 0.22),
+    inset -1.5px -1.5px 3px rgba(2, 8, 22, 0.45),
+    0 8px 20px -10px rgba(2, 8, 22, 0.45);
 }
 
 /* Luminous CDTI Hero Field (Royal Blue -> Sky -> Chitralada Gold) */
@@ -176,6 +245,14 @@ h1, h2, h3, h4, .font-display {
     radial-gradient(48% 66% at 86% 78%, rgba(240, 180, 41, 0.76) 0%, rgba(240, 180, 41, 0.28) 52%, transparent 100%),
     radial-gradient(50% 55% at 64% 48%, rgba(52, 152, 240, 0.44) 0%, transparent 72%),
     linear-gradient(180deg, #f8fbff 0%, #eaf3ff 56%, #d9e9ff 100%);
+}
+
+.dark .cdti-light-field {
+  background:
+    radial-gradient(56% 72% at 22% 88%, rgba(22, 82, 184, 0.85) 0%, rgba(52, 152, 240, 0.42) 48%, transparent 100%),
+    radial-gradient(48% 66% at 86% 78%, rgba(240, 180, 41, 0.56) 0%, rgba(240, 180, 41, 0.18) 52%, transparent 100%),
+    radial-gradient(50% 55% at 62% 45%, rgba(52, 152, 240, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, #091833 0%, #0d2247 58%, #102a57 100%);
 }
 
 /* Luminous Primary & Secondary Pill Actions */
@@ -200,6 +277,18 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(-1px);
 }
 
+.dark .btn-cdti-primary {
+  background-color: var(--cdti-royal);
+  border-color: rgba(186, 224, 255, 0.28);
+  box-shadow:
+    0 14px 28px -10px rgba(22, 82, 184, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.dark .btn-cdti-primary:hover {
+  background-color: #2166d9;
+}
+
 .btn-cdti-glass {
   background: rgba(255, 255, 255, 0.78);
   color: var(--cdti-navy);
@@ -219,6 +308,20 @@ h1, h2, h3, h4, .font-display {
   background: rgba(255, 255, 255, 0.95);
   border-color: rgba(22, 82, 184, 0.4);
   transform: translateY(-1px);
+}
+
+.dark .btn-cdti-glass {
+  background: rgba(18, 39, 76, 0.72);
+  color: #edf4ff;
+  border-color: rgba(186, 224, 255, 0.2);
+  box-shadow:
+    0 10px 24px -12px rgba(2, 6, 16, 0.6),
+    inset 0 1px 0 rgba(186, 224, 255, 0.16);
+}
+
+.dark .btn-cdti-glass:hover {
+  background: rgba(26, 54, 102, 0.9);
+  border-color: rgba(96, 178, 248, 0.48);
 }
 
 /* Signature Glass Light Reveal (subtle, already visible at rest) */

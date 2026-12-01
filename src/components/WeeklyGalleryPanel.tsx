@@ -46,7 +46,7 @@ export function WeeklyGalleryPanel({
 
   if (weeks.length === 0) {
     return (
-      <div className="glass-pane-upcoming rounded-3xl p-8 text-center text-[#526c8f]">
+      <div className="glass-pane-upcoming rounded-3xl p-8 text-center text-[#526c8f] dark:text-[#96b0d2]">
         ไม่พบรายการโฟลเดอร์ภาพรายสัปดาห์ในภาคเรียนที่เลือก
       </div>
     );
@@ -60,10 +60,10 @@ export function WeeklyGalleryPanel({
       {/* Header */}
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h3 className="font-display text-xl font-bold text-[#0b1f44] sm:text-2xl">
+          <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-2xl">
             คลังภาพถ่ายแยกตามโฟลเดอร์รายสัปดาห์
           </h3>
-          <p className="mt-1 text-sm text-[#526c8f]">
+          <p className="mt-1 text-sm text-[#526c8f] dark:text-[#96b0d2]">
             ดึงภาพอัตโนมัติจากโฟลเดอร์ Google Drive ของแต่ละสัปดาห์ (รองรับภาพ JPG, PNG และ HEIC จากมือถือ)
           </p>
         </div>
@@ -75,14 +75,17 @@ export function WeeklyGalleryPanel({
             rel="noopener noreferrer"
             className="btn-cdti-glass inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-semibold"
           >
-            <FolderOpen className="h-4 w-4 text-[#1652b8]" aria-hidden="true" />
+            <FolderOpen
+              className="h-4 w-4 text-[#1652b8] dark:text-[#64b2f6]"
+              aria-hidden="true"
+            />
             เปิดโฟลเดอร์ {activeWeekObj.label} ใน Drive
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         ) : null}
       </div>
 
-      {/* Week Selector Strip (Strict Tabular Coordinates W01-W48) */}
+      {/* Week Selector Strip */}
       <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
         {weeks.map((week) => {
           const isActive = activeWeekObj?.week === week.week;
@@ -93,8 +96,8 @@ export function WeeklyGalleryPanel({
               onClick={() => onSelectWeek(week.week)}
               className={`flex shrink-0 flex-col items-start rounded-2xl border px-3.5 py-2 text-left transition-all ${
                 isActive
-                  ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white shadow-sm'
-                  : 'border-[#0e2a5c]/12 bg-white/80 text-[#0b1f44] hover:border-[#1652b8]/35 hover:bg-[#eaf3ff]'
+                  ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white shadow-sm dark:border-[#64b2f6] dark:bg-[#1652b8]'
+                  : 'border-[#0e2a5c]/12 bg-white/80 text-[#0b1f44] hover:border-[#1652b8]/35 hover:bg-[#eaf3ff] dark:border-sky-200/15 dark:bg-[#102447]/75 dark:text-[#f2f6fc] dark:hover:border-sky-300/40 dark:hover:bg-[#183466]'
               }`}
             >
               <span className="font-display text-xs font-bold tabular-nums">
@@ -102,7 +105,9 @@ export function WeeklyGalleryPanel({
               </span>
               <span
                 className={`mt-0.5 text-[11px] tabular-nums ${
-                  isActive ? 'text-sky-200' : 'text-[#526c8f]'
+                  isActive
+                    ? 'text-sky-200'
+                    : 'text-[#526c8f] dark:text-[#8ea7c9]'
                 }`}
               >
                 {week.dateRangeLabel}
@@ -114,19 +119,19 @@ export function WeeklyGalleryPanel({
 
       {/* Active Week Metadata */}
       {activeWeekObj ? (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#0e2a5c]/10 bg-[#f2f6fd]/80 px-4 py-3 text-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#0e2a5c]/10 bg-[#f2f6fd]/80 px-4 py-3 text-sm dark:border-sky-200/12 dark:bg-[#102447]/75">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full bg-[#1652b8] px-3 py-0.5 font-display text-xs font-semibold text-white tabular-nums">
               W{String(activeWeekObj.week).padStart(2, '0')}
             </span>
-            <span className="font-display font-bold text-[#0b1f44]">
+            <span className="font-display font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
               {activeWeekObj.label}
             </span>
-            <span className="text-[#526c8f] tabular-nums">
+            <span className="text-[#526c8f] tabular-nums dark:text-[#96b0d2]">
               ({activeWeekObj.dateRangeLabel})
             </span>
           </div>
-          <span className="font-display text-xs font-semibold text-[#1652b8] tabular-nums">
+          <span className="font-display text-xs font-semibold text-[#1652b8] tabular-nums dark:text-[#64b2f6]">
             {isLoading ? 'กำลังโหลดภาพ...' : `${currentPhotos.length} ภาพ`}
           </span>
         </div>
@@ -138,14 +143,17 @@ export function WeeklyGalleryPanel({
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
-              className="aspect-[4/3] animate-pulse rounded-2xl border border-[#0e2a5c]/8 bg-[#e5eefb]"
+              className="aspect-[4/3] animate-pulse rounded-2xl border border-[#0e2a5c]/8 bg-[#e5eefb] dark:border-sky-200/10 dark:bg-[#102447]"
             />
           ))}
         </div>
       ) : errorWeek && activeWeekObj ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#0e2a5c]/10 bg-white/75 py-12 text-center">
-          <AlertCircle className="mb-3 h-7 w-7 text-[#b87e00]" aria-hidden="true" />
-          <p className="font-display text-base font-semibold text-[#0b1f44]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#0e2a5c]/10 bg-white/75 py-12 text-center dark:border-sky-200/12 dark:bg-[#102447]/70">
+          <AlertCircle
+            className="mb-3 h-7 w-7 text-[#b87e00] dark:text-[#f0b429]"
+            aria-hidden="true"
+          />
+          <p className="font-display text-base font-semibold text-[#0b1f44] dark:text-[#f2f6fc]">
             {errorWeek}
           </p>
           <button
@@ -158,12 +166,15 @@ export function WeeklyGalleryPanel({
           </button>
         </div>
       ) : currentPhotos.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#0e2a5c]/10 bg-white/65 py-12 text-center">
-          <ImageIcon className="mb-3 h-7 w-7 text-[#526c8f]" aria-hidden="true" />
-          <p className="font-display text-base font-semibold text-[#0b1f44]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#0e2a5c]/10 bg-white/65 py-12 text-center dark:border-sky-200/12 dark:bg-[#102447]/60">
+          <ImageIcon
+            className="mb-3 h-7 w-7 text-[#526c8f] dark:text-[#96b0d2]"
+            aria-hidden="true"
+          />
+          <p className="font-display text-base font-semibold text-[#0b1f44] dark:text-[#f2f6fc]">
             ยังไม่มีไฟล์ภาพในโฟลเดอร์ {activeWeekObj?.label}
           </p>
-          <p className="mt-1 text-sm text-[#526c8f]">
+          <p className="mt-1 text-sm text-[#526c8f] dark:text-[#96b0d2]">
             เมื่ออัปโหลดภาพลงโฟลเดอร์ Google Drive ระบบจะซิงก์มาแสดงที่นี่อัตโนมัติ
           </p>
         </div>
@@ -182,7 +193,7 @@ export function WeeklyGalleryPanel({
                     : '',
                 )
               }
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#0e2a5c]/12 bg-[#e8f0fc] text-left"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#0e2a5c]/12 bg-[#e8f0fc] text-left dark:border-sky-200/15 dark:bg-[#102447]"
             >
               <DriveImage
                 src={photo.thumbnailUrl}

@@ -66,44 +66,50 @@ export const CATEGORY_META: Record<
   teaching: {
     label: 'การสอน / TA / คุมสอบ',
     shortLabel: 'การสอน',
-    dotClass: 'bg-[#1652b8]',
-    pillClass: 'bg-[#1652b8]/12 text-[#0e2a5c] border-[#1652b8]/25',
-    barClass: 'bg-[#1652b8]',
+    dotClass: 'bg-[#1652b8] dark:bg-[#60a5fa]',
+    pillClass:
+      'bg-[#1652b8]/12 text-[#0e2a5c] border-[#1652b8]/25 dark:bg-[#3498f0]/20 dark:text-[#d8ecff] dark:border-[#3498f0]/35',
+    barClass: 'bg-[#1652b8] dark:bg-[#3b82f6]',
   },
   prep: {
     label: 'เตรียมการสอน & สื่อ',
     shortLabel: 'เตรียมสอน',
-    dotClass: 'bg-[#3498f0]',
-    pillClass: 'bg-[#3498f0]/14 text-[#0e3f73] border-[#3498f0]/30',
-    barClass: 'bg-[#3498f0]',
+    dotClass: 'bg-[#3498f0] dark:bg-[#38bdf8]',
+    pillClass:
+      'bg-[#3498f0]/14 text-[#0e3f73] border-[#3498f0]/30 dark:bg-[#38bdf8]/18 dark:text-[#bae6fd] dark:border-[#38bdf8]/35',
+    barClass: 'bg-[#3498f0] dark:bg-[#38bdf8]',
   },
   activity: {
     label: 'กิจกรรมโรงเรียน & ชมรม',
     shortLabel: 'กิจกรรม',
     dotClass: 'bg-[#f0b429]',
-    pillClass: 'bg-[#f0b429]/18 text-[#7a5200] border-[#f0b429]/40',
+    pillClass:
+      'bg-[#f0b429]/18 text-[#7a5200] border-[#f0b429]/40 dark:bg-[#f0b429]/18 dark:text-[#fde68a] dark:border-[#f0b429]/38',
     barClass: 'bg-[#f0b429]',
   },
   meeting: {
     label: 'ประชุม / อบรม / นิเทศ',
     shortLabel: 'ประชุม/อบรม',
-    dotClass: 'bg-[#0d9488]',
-    pillClass: 'bg-[#0d9488]/12 text-[#0f5b56] border-[#0d9488]/28',
-    barClass: 'bg-[#0d9488]',
+    dotClass: 'bg-[#0d9488] dark:bg-[#2dd4bf]',
+    pillClass:
+      'bg-[#0d9488]/12 text-[#0f5b56] border-[#0d9488]/28 dark:bg-[#2dd4bf]/16 dark:text-[#99f6e4] dark:border-[#2dd4bf]/35',
+    barClass: 'bg-[#0d9488] dark:bg-[#2dd4bf]',
   },
   holiday: {
     label: 'วันหยุด / ลากิจ',
     shortLabel: 'วันหยุด/ลา',
     dotClass: 'bg-[#94a3b8]',
-    pillClass: 'bg-[#64748b]/12 text-[#334155] border-[#64748b]/25',
+    pillClass:
+      'bg-[#64748b]/12 text-[#334155] border-[#64748b]/25 dark:bg-slate-400/18 dark:text-slate-200 dark:border-slate-400/30',
     barClass: 'bg-[#94a3b8]',
   },
   other: {
     label: 'ภารกิจอื่นๆ',
     shortLabel: 'อื่นๆ',
-    dotClass: 'bg-[#475569]',
-    pillClass: 'bg-[#475569]/12 text-[#1e293b] border-[#475569]/25',
-    barClass: 'bg-[#475569]',
+    dotClass: 'bg-[#475569] dark:bg-[#cbd5e1]',
+    pillClass:
+      'bg-[#475569]/12 text-[#1e293b] border-[#475569]/25 dark:bg-slate-400/15 dark:text-slate-200 dark:border-slate-400/25',
+    barClass: 'bg-[#475569] dark:bg-[#94a3b8]',
   },
 };
 
