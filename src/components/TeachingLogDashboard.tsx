@@ -258,7 +258,11 @@ export function TeachingLogDashboard({
     [],
   );
 
+  // Swap motion only follows the visitor's own day picks, never first load.
+  const userPickedDay = useRef(false);
+
   const handleJumpToDate = useCallback((entry: TeachingLogEntry) => {
+    userPickedDay.current = true;
     setSelectedDateIso(entry.dateIso);
     setActiveMonth({ yearCe: entry.yearCe, month: entry.month });
   }, []);
@@ -409,7 +413,7 @@ export function TeachingLogDashboard({
                     key={cat}
                     style={{ width: `${pct}%` }}
                     title={`${CATEGORY_META[cat].label}: ${count} วัน (${Math.round(pct)}%)`}
-                    className={`${CATEGORY_META[cat].barClass} h-full transition-all`}
+                    className={`${CATEGORY_META[cat].barClass} h-full transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]`}
                   />
                 );
               })}
@@ -442,7 +446,10 @@ export function TeachingLogDashboard({
             availableMonths={availableMonths}
             entriesByDate={entriesByDate}
             selectedDateIso={selectedDateIso}
-            onSelectDate={(iso) => setSelectedDateIso(iso)}
+            onSelectDate={(iso) => {
+              userPickedDay.current = true;
+              setSelectedDateIso(iso);
+            }}
             onChangeMonth={(m) => setActiveMonth(m)}
           />
         </div>
@@ -470,7 +477,10 @@ export function TeachingLogDashboard({
             </div>
           </div>
 
-          <div key={selectedDateIso ?? 'none'} className="swap-in">
+          <div
+            key={selectedDateIso ?? 'none'}
+            className={userPickedDay.current ? 'swap-in' : undefined}
+          >
           {selectedDayEntries.length === 0 ? (
             <p className="py-8 text-center text-sm text-ink-3">
               คลิกวันที่ที่มีจุดสีในปฏิทินด้านซ้ายเพื่ออ่านรายละเอียดการปฏิบัติงาน

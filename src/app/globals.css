@@ -372,25 +372,33 @@ h1, h2, h3, h4, .font-display {
   transition: transform 0.9s var(--ease-expo);
 }
 
-/* Backlight: the glass brightens where the pointer passes */
+/* Backlight: the glass brightens where the pointer passes.
+   A fixed-size circle moved by transform, so pointer moves only composite. */
 .facade-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
   opacity: 0;
+  transform: translate3d(calc(var(--mx, 50%) - 280px), calc(var(--my, 50%) - 280px), 0);
   background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
+    closest-side,
     rgba(255, 255, 255, 0.85) 0%,
-    rgba(255, 255, 255, 0.3) 38%,
-    rgba(255, 255, 255, 0) 68%
+    rgba(255, 255, 255, 0.3) 55%,
+    rgba(255, 255, 255, 0) 100%
   );
   mix-blend-mode: soft-light;
+  will-change: transform;
   transition: opacity var(--dur-slow) var(--ease-expo);
 }
 
 .dark .facade-light {
   background: radial-gradient(
-    280px circle at var(--mx, 50%) var(--my, 50%),
+    closest-side,
     rgba(124, 192, 248, 0.55) 0%,
-    rgba(124, 192, 248, 0.18) 40%,
-    rgba(124, 192, 248, 0) 68%
+    rgba(124, 192, 248, 0.18) 58%,
+    rgba(124, 192, 248, 0) 100%
   );
   mix-blend-mode: screen;
 }
@@ -542,7 +550,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .theme-icon {
-  animation: icon-turn var(--dur-base) var(--ease-expo) both;
+  animation: icon-turn 0.25s var(--ease-expo) both;
 }
 
 .site-footer {
@@ -629,24 +637,21 @@ h1, h2, h3, h4, .font-display {
 .spotlight::before {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
   z-index: -1;
+  width: 640px;
+  height: 640px;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(52, 152, 240, 0.16),
-    transparent 65%
-  );
+  transform: translate3d(calc(var(--mx, 50%) - 320px), calc(var(--my, 50%) - 320px), 0);
+  background: radial-gradient(closest-side, rgba(52, 152, 240, 0.16), transparent);
+  will-change: transform;
   transition: opacity var(--dur-slow) var(--ease-expo);
 }
 
 .spotlight[data-tone="gold"]::before {
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(240, 180, 41, 0.2),
-    transparent 65%
-  );
+  background: radial-gradient(closest-side, rgba(240, 180, 41, 0.2), transparent);
 }
 
 .spotlight[data-pointer="on"]::before {
@@ -667,12 +672,10 @@ h1, h2, h3, h4, .font-display {
   from {
     opacity: 0;
     transform: translateY(6px);
-    filter: blur(3px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 }
 
@@ -700,7 +703,6 @@ h1, h2, h3, h4, .font-display {
 @keyframes lightbox-in {
   from {
     opacity: 0;
-    backdrop-filter: blur(0);
   }
   to {
     opacity: 1;
@@ -807,12 +809,10 @@ h1, h2, h3, h4, .font-display {
   from {
     opacity: 0.82;
     transform: translateY(8px);
-    filter: blur(2px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -820,20 +820,33 @@ h1, h2, h3, h4, .font-display {
   animation: glass-settle 0.55s var(--ease-expo) both;
 }
 
-/* Scroll reveal: frost clears as the block settles into place.
-   Hidden state applies only once MotionGate has set html.motion-ok. */
+/* Scroll reveal. Hidden state applies only once MotionGate has set
+   html.motion-ok, and hiding is instant: only the reveal itself animates.
+   No filter here: these wrap backdrop-filter panes, and a filtered ancestor
+   would steal their frost until the animation ends. */
 [data-reveal] {
   transition:
     opacity var(--dur-slow) var(--ease-expo),
-    transform var(--dur-slow) var(--ease-expo),
-    filter var(--dur-slow) var(--ease-expo);
+    transform var(--dur-slow) var(--ease-expo);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 html.motion-ok [data-reveal]:not([data-shown]) {
   opacity: 0;
-  transform: translateY(14px);
-  filter: blur(4px);
+  transform: translateY(16px);
+  transition: none;
+}
+
+/* Headings and quiet sections only fade; the rise belongs to the evidence */
+html.motion-ok [data-reveal="fade"]:not([data-shown]) {
+  transform: none;
+}
+
+/* Single-column phones reveal each block as it arrives, without stagger */
+@media (max-width: 639px) {
+  [data-reveal] {
+    transition-delay: 0ms;
+  }
 }
 
 [data-reveal][data-shown="instant"] {
@@ -845,7 +858,6 @@ html.motion-ok [data-reveal]:not([data-shown]) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }
 

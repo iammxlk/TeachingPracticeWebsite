@@ -21,7 +21,7 @@ const prefersReducedMotion = () =>
  *   value to the new one.
  * - Already on screen at first load, it does not replay, so nothing flashes.
  */
-export function CountUp({ value, durationMs = 900, className }: CountUpProps) {
+export function CountUp({ value, durationMs = 700, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(value);
   const shownRef = useRef(value);
@@ -80,7 +80,21 @@ export function CountUp({ value, durationMs = 900, className }: CountUpProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  // Printing never scrolls, so a number still waiting off screen would print 0.
+  const latest = useRef(value);
+  latest.current = value;
+  useEffect(() => {
+    const settle = () => {
+      cancelAnimationFrame(frame.current);
+      shownRef.current = latest.current;
+      setShown(latest.current);
+    };
+    window.addEventListener('beforeprint', settle);
+    return () => {
+      window.removeEventListener('beforeprint', settle);
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ''}`}>

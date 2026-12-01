@@ -72,12 +72,12 @@ export function GlassTileBackdrop({
       <div className="backlit-field absolute inset-0" />
       <div className="facade-grid absolute inset-0" />
 
-      <div className="facade-drift absolute inset-x-0 -bottom-1 top-0 flex flex-col justify-end">
+      <div className="facade-drift absolute -inset-x-2 -bottom-2 top-0 flex flex-col justify-end">
         <TileGrid cells={buildStaircase(variant, wide)} cols={wide} className="hidden sm:grid" />
         <TileGrid cells={buildStaircase(variant, narrow)} cols={narrow} className="grid sm:hidden" />
       </div>
 
-      <div className="facade-light absolute inset-0" />
+      <div className="facade-light" />
       <div className="facade-veil absolute inset-0" />
     </div>
   );

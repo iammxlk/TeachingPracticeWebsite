@@ -1,6 +1,27 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const QUERY_HOVER = '(hover: hover) and (pointer: fine)';
+const QUERY_REDUCED = '(prefers-reduced-motion: reduce)';
+
+/** True while the device has a fine pointer and motion is allowed; live. */
+function usePointerMotionAllowed() {
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    const hover = window.matchMedia(QUERY_HOVER);
+    const reduced = window.matchMedia(QUERY_REDUCED);
+    const update = () => setAllowed(hover.matches && !reduced.matches);
+    update();
+    hover.addEventListener('change', update);
+    reduced.addEventListener('change', update);
+    return () => {
+      hover.removeEventListener('change', update);
+      reduced.removeEventListener('change', update);
+    };
+  }, []);
+  return allowed;
+}
 
 interface PointerLightOptions {
   /**
@@ -21,16 +42,13 @@ export function usePointerLight<T extends HTMLElement>({
   listenOn = 'self',
 }: PointerLightOptions = {}) {
   const ref = useRef<T>(null);
+  const allowed = usePointerMotionAllowed();
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !allowed) return;
     const target = listenOn === 'parent' ? el.parentElement : el;
     if (!target) return;
-
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!canHover || reduced) return;
 
     let frame = 0;
     let lastX = 0;
@@ -55,6 +73,10 @@ export function usePointerLight<T extends HTMLElement>({
     };
 
     const onLeave = () => {
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
       delete el.dataset.pointer;
       el.style.setProperty('--px', '0');
       el.style.setProperty('--py', '0');
@@ -66,8 +88,9 @@ export function usePointerLight<T extends HTMLElement>({
       target.removeEventListener('pointermove', onMove);
       target.removeEventListener('pointerleave', onLeave);
       if (frame) cancelAnimationFrame(frame);
+      onLeave();
     };
-  }, [listenOn]);
+  }, [listenOn, allowed]);
 
   return ref;
 }

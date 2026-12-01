@@ -146,7 +146,7 @@ export function ImageLightbox({
               type="button"
               onClick={() => onNavigate(idx)}
               aria-label={`ไปยังภาพที่ ${idx + 1}`}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-2 rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 idx === currentIndex
                   ? 'w-7 bg-gold'
                   : 'w-2 bg-white/35 hover:bg-white/65'

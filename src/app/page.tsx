@@ -138,7 +138,7 @@ export default function HomePage() {
 
       {/* 2. Evidence directory */}
       <section className="mt-20 sm:mt-24">
-        <Reveal className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             สารบัญหลักฐานการฝึกประสบการณ์
           </h2>
@@ -213,18 +213,18 @@ export default function HomePage() {
         </div>
 
         {/* Supporting routes as one row of glass blocks */}
-        <Reveal delay={140} className="mt-5">
+        <div className="mt-5">
           <nav
             aria-label="หมวดหลักฐานอื่น"
             className="glass-pane grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2 lg:grid-cols-5"
           >
-            {secondaryRoutes.map((route) => {
+            {secondaryRoutes.map((route, idx) => {
               const Icon = route.icon;
               return (
+                <Reveal key={route.href} delay={idx * 70} className="block-cell flex">
                 <SpotlightCard
-                  key={route.href}
                   href={route.href}
-                  className="block-cell flex flex-col justify-between gap-5 p-5 transition-colors duration-300 hover:bg-pane-strong"
+                  className="flex w-full flex-col justify-between gap-5 p-5 transition-colors duration-300 hover:bg-pane-strong"
                 >
                   <div>
                     <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-ice text-accent transition-colors duration-300 group-hover:border-transparent group-hover:bg-navy group-hover:text-white dark:group-hover:bg-cobalt">
@@ -242,14 +242,15 @@ export default function HomePage() {
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" {...ICON} />
                   </span>
                 </SpotlightCard>
+                </Reveal>
               );
             })}
           </nav>
-        </Reveal>
+        </div>
       </section>
 
       {/* 3. Mentor teacher */}
-      <Reveal as="section" className="mt-20 sm:mt-24">
+      <Reveal as="section" variant="fade" className="mt-20 sm:mt-24">
         <div className="glass-pane relative overflow-hidden rounded-3xl p-6 sm:p-10">
           <GlassTileBackdrop variant="subtle" />
 
@@ -285,7 +286,7 @@ export default function HomePage() {
 
       {/* 4. Practicum galleries */}
       <section className="mt-20 sm:mt-24">
-        <Reveal className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             ประมวลภาพการฝึกสอน
           </h2>

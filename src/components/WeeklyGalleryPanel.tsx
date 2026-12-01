@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   AlertCircle,
   Expand,
@@ -36,6 +36,8 @@ export function WeeklyGalleryPanel({
   onRetryWeek,
   onOpenLightbox,
 }: WeeklyGalleryPanelProps) {
+  // Swap motion only follows the visitor's own week picks, never first load.
+  const userPick = useRef(false);
   const activeWeekObj = weeks.find((w) => w.week === selectedWeek) ?? weeks[0] ?? null;
 
   useEffect(() => {
@@ -92,7 +94,10 @@ export function WeeklyGalleryPanel({
             <button
               key={week.week}
               type="button"
-              onClick={() => onSelectWeek(week.week)}
+              onClick={() => {
+                userPick.current = true;
+                onSelectWeek(week.week);
+              }}
               className={`flex shrink-0 flex-col items-start rounded-[7px] border px-3.5 py-2 text-left transition-[background-color,border-color,box-shadow] duration-300 ${
                 isActive
                   ? 'border-navy bg-navy text-white shadow-[0_8px_16px_-10px_rgba(14,42,92,0.7)] dark:border-sky dark:bg-cobalt'
@@ -176,7 +181,10 @@ export function WeeklyGalleryPanel({
           </p>
         </div>
       ) : (
-        <div key={activeWeekObj?.week} className="swap-in grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        <div
+          key={activeWeekObj?.week}
+          className={`grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 ${userPick.current ? 'swap-in' : ''}`}
+        >
           {currentPhotos.map((photo, idx) => (
             <button
               key={photo.id}

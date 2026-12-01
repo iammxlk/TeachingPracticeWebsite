@@ -1,5 +1,7 @@
 'use client';
 
+import { useRef } from 'react';
+
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   CATEGORY_META,
@@ -57,6 +59,9 @@ export function ActivityCalendar({
     });
   }
 
+  // Swap motion only follows the visitor's own month changes, never first load.
+  const userNav = useRef(false);
+
   return (
     <div className="glass-pane rounded-3xl p-5 sm:p-6">
       {/* Calendar Header */}
@@ -74,7 +79,10 @@ export function ActivityCalendar({
           <button
             type="button"
             disabled={!canPrev}
-            onClick={() => canPrev && onChangeMonth(availableMonths[currentIdx - 1])}
+            onClick={() => {
+              userNav.current = true;
+              if (canPrev) onChangeMonth(availableMonths[currentIdx - 1]);
+            }}
             aria-label="เดือนก่อนหน้า"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
           >
@@ -83,7 +91,10 @@ export function ActivityCalendar({
           <button
             type="button"
             disabled={!canNext}
-            onClick={() => canNext && onChangeMonth(availableMonths[currentIdx + 1])}
+            onClick={() => {
+              userNav.current = true;
+              if (canNext) onChangeMonth(availableMonths[currentIdx + 1]);
+            }}
             aria-label="เดือนถัดไป"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
           >
@@ -101,7 +112,10 @@ export function ActivityCalendar({
               <button
                 key={`${m.yearCe}-${m.month}`}
                 type="button"
-                onClick={() => onChangeMonth(m)}
+                onClick={() => {
+                  userNav.current = true;
+                  onChangeMonth(m);
+                }}
                 className={`min-h-9 shrink-0 rounded-full border px-3 py-1 font-display text-xs font-medium transition-colors tabular-nums ${
                   active
                     ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
@@ -132,7 +146,10 @@ export function ActivityCalendar({
       </div>
 
       {/* Day Grid */}
-      <div key={`${yearCe}-${month}`} className="swap-in grid grid-cols-7 gap-1.5">
+      <div
+        key={`${yearCe}-${month}`}
+        className={`grid grid-cols-7 gap-1.5 ${userNav.current ? 'swap-in' : ''}`}
+      >
         {cells.map((cell, idx) => {
           if (!cell) {
             return <div key={`empty-${idx}`} className="aspect-square" />;

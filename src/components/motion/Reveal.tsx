@@ -4,7 +4,9 @@ import { useLayoutEffect, useRef, type CSSProperties, type ElementType, type Rea
 
 interface RevealProps {
   as?: ElementType;
-  /** Stagger offset in ms. */
+  /** `rise` settles evidence into place; `fade` is for headings and quiet blocks. */
+  variant?: 'rise' | 'fade';
+  /** Stagger offset in ms (ignored on phones). */
   delay?: number;
   className?: string;
   children: ReactNode;
@@ -15,7 +17,13 @@ interface RevealProps {
  * Anything already on screen at mount is marked shown instantly, so the first
  * viewport never blinks; hiding only applies under `html.motion-ok`.
  */
-export function Reveal({ as: Tag = 'div', delay = 0, className, children }: RevealProps) {
+export function Reveal({
+  as: Tag = 'div',
+  variant = 'rise',
+  delay = 0,
+  className,
+  children,
+}: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -35,7 +43,8 @@ export function Reveal({ as: Tag = 'div', delay = 0, className, children }: Reve
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
+      // threshold 0 so blocks taller than the viewport still reveal
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -44,7 +53,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className, children }: Reve
   return (
     <Tag
       ref={ref}
-      data-reveal=""
+      data-reveal={variant === 'fade' ? 'fade' : ''}
       className={className}
       style={delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
     >
