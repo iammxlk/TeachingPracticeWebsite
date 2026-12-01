@@ -10,6 +10,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { DriveImage } from '@/components/DriveImage';
+import { EvidenceField } from '@/components/EvidenceField';
 import type {
   DrivePhotoFile,
   WeeklyFolderGroup,
@@ -58,7 +59,10 @@ export function WeeklyGalleryPanel({
   const isLoading = activeWeekObj !== null && loadingWeek === activeWeekObj.week;
 
   return (
-    <div className="glass-pane glass-pane--clear rounded-3xl p-5 sm:p-8">
+    <div className="glass-pane glass-pane--clear relative isolate overflow-hidden rounded-3xl p-5 sm:p-8">
+      {/* Light and a glass course in the header band, beside the title */}
+      <EvidenceField side="right" className="archive-field inset-x-0 top-0 h-44 sm:h-40" />
+
       {/* Header */}
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>

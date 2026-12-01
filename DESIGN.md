@@ -1,184 +1,408 @@
 ---
-name: Teaching Practice Portfolio — CDTI Architectural Glass
-description: Architectural Tiled Glassmorphism portfolio framed in Chitralada Technology Institute's Royal Blue, Sky Blue, and Gold palette
+name: Teaching Practice Portfolio — CDTI Frosted-Tile
+description: A sunlit CDTI glass-block facade. Real practicum evidence sits behind and between stepped frosted tiles backlit in the school's blue, sky, and gold.
 colors:
-  royal-navy: "#0e2a5c"
-  cdti-cobalt: "#1652b8"
-  cerulean-sky: "#3498f0"
-  chitralada-gold: "#f0b429"
+  navy: "#0e2a5c"
+  cobalt: "#1652b8"
+  accent: "#1652b8"
+  sky: "#3498f0"
+  ice: "#dcebff"
+  gold: "#f0b429"
+  gold-soft: "#fff4d1"
   gold-ink: "#8f6000"
-  pure-white: "#ffffff"
-  daylight-canvas: "#f5f8fd"
-  canvas-tint: "#eef4fc"
-  ink-primary: "#0b1f44"
-  ink-secondary: "#334e73"
-  ink-muted: "#526c8f"
-  midnight-canvas: "#071226"
-  midnight-surface: "#0c1b36"
-  midnight-pane: "#12274c"
-  midnight-ink: "#f2f6fc"
-  midnight-secondary: "#c2d4ee"
-  midnight-muted: "#8ea7c9"
-  calendar-meeting: "#0d9488"
+  canvas: "#f7f9fc"
+  canvas-tint: "#eef3fa"
+  pane-solid: "#fcfdfe"
+  ink: "#0b1f44"
+  ink-2: "#334e73"
+  ink-3: "#526c8f"
+  pane: "rgba(255, 255, 255, 0.78)"
+  pane-strong: "rgba(255, 255, 255, 0.92)"
+  pane-quiet: "rgba(255, 255, 255, 0.56)"
+  pane-clear: "rgba(255, 255, 255, 0.58)"
+  pane-clear-hover: "rgba(255, 255, 255, 0.74)"
+  hairline: "rgba(14, 42, 92, 0.1)"
+  hairline-strong: "rgba(22, 82, 184, 0.34)"
+  grid-line: "rgba(14, 42, 92, 0.05)"
+  tile-border: "rgba(255, 255, 255, 0.5)"
+  tile-specular: "rgba(255, 255, 255, 0.68)"
+  tile-shade: "rgba(14, 42, 92, 0.08)"
+  footer-ground: "#0b1f44"
+  dark-canvas: "#071226"
+  dark-canvas-tint: "#0c1b36"
+  dark-pane-solid: "#0f2142"
+  dark-ink: "#f2f6fc"
+  dark-ink-2: "#c2d4ee"
+  dark-ink-3: "#93accd"
+  dark-accent: "#7cc0f8"
+  dark-cobalt: "#1e5fcc"
+  dark-ice: "#1a3666"
+  dark-gold-ink: "#f6cf68"
+  dark-gold-soft: "rgba(240, 180, 41, 0.16)"
+  dark-pane: "rgba(13, 29, 58, 0.72)"
+  dark-pane-strong: "rgba(11, 25, 51, 0.9)"
+  dark-pane-quiet: "rgba(13, 29, 58, 0.48)"
+  dark-pane-clear: "rgba(13, 29, 58, 0.55)"
+  dark-pane-clear-hover: "rgba(18, 39, 76, 0.72)"
+  dark-hairline: "rgba(186, 224, 255, 0.14)"
+  dark-hairline-strong: "rgba(124, 192, 248, 0.42)"
+  dark-grid-line: "rgba(186, 224, 255, 0.05)"
+  dark-footer-ground: "#050d1d"
+  meeting-teal: "#0d9488"
 typography:
   display:
     fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3.35rem"
+    fontSize: "3.6rem"
     fontWeight: 800
-    lineHeight: 1.18
-    letterSpacing: "-0.02em"
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
   headline:
     fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 700
-    lineHeight: 1.25
+    fontSize: "2.25rem"
+    fontWeight: 800
+    lineHeight: 1.22
+    letterSpacing: "-0.015em"
   title:
     fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.875rem"
     fontWeight: 700
-    lineHeight: 1.35
+    lineHeight: 1.25
+  subtitle:
+    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
     fontFamily: "Sarabun, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.625
   label:
     fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.4
+  coord:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0.06em"
+    fontFeature: "tnum"
+    fontVariation: "\"wdth\" 87.5"
 rounded:
   tile: "3px"
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
+  focus: "6px"
+  control: "12px"
+  card: "16px"
+  portrait-inner: "1.1rem"
+  portrait: "1.6rem"
+  pane: "24px"
+  facade: "2rem"
   pill: "9999px"
 spacing:
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "32px"
-  xl: "56px"
+  gutter-phone: "16px"
+  gutter-tablet: "24px"
+  gutter-desktop: "32px"
+  card-gap: "20px"
+  pane-pad: "28px"
+  pane-pad-wide: "36px"
+  facade-pad: "40px"
+  facade-pad-hero: "56px"
+  section: "80px"
+  section-wide: "96px"
+  course-tile: "72px"
+  course-tile-phone: "44px"
+  title-min: "12rem"
 components:
   button-primary:
-    backgroundColor: "{colors.royal-navy}"
+    backgroundColor: "{colors.navy}"
     textColor: "#ffffff"
+    typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "14px 24px"
+    height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.cdti-cobalt}"
+    backgroundColor: "{colors.cobalt}"
+    textColor: "#ffffff"
+  button-primary-dark:
+    backgroundColor: "{colors.dark-cobalt}"
     textColor: "#ffffff"
   button-glass:
-    backgroundColor: "rgba(255, 255, 255, 0.78)"
-    textColor: "{colors.royal-navy}"
+    backgroundColor: "{colors.pane}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "12px 20px"
+    padding: "14px 24px"
+    height: "44px"
+  button-glass-hover:
+    backgroundColor: "{colors.pane-strong}"
+    textColor: "{colors.ink}"
   glass-pane:
-    backgroundColor: "rgba(255, 255, 255, 0.76)"
-    textColor: "{colors.ink-primary}"
-    rounded: "{rounded.lg}"
-    padding: "24px"
-  glass-pane-upcoming:
-    backgroundColor: "rgba(255, 255, 255, 0.56)"
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.lg}"
-    padding: "32px"
+    backgroundColor: "{colors.pane}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pane}"
+    padding: "{spacing.pane-pad}"
+  glass-pane-interactive-hover:
+    backgroundColor: "{colors.pane-strong}"
+    textColor: "{colors.ink}"
+  glass-pane-clear:
+    backgroundColor: "{colors.pane-clear}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pane}"
+    padding: "{spacing.pane-pad}"
+  glass-pane-clear-hover:
+    backgroundColor: "{colors.pane-clear-hover}"
+    textColor: "{colors.ink}"
+  glass-pane-clear-dark:
+    backgroundColor: "{colors.dark-pane-clear}"
+    textColor: "{colors.dark-ink}"
+  glass-pane-clear-dark-hover:
+    backgroundColor: "{colors.dark-pane-clear-hover}"
+    textColor: "{colors.dark-ink}"
+  glass-pane-quiet:
+    backgroundColor: "{colors.pane-quiet}"
+    textColor: "{colors.ink-3}"
+    rounded: "{rounded.pane}"
+    padding: "{spacing.facade-pad}"
+  chip-outline:
+    backgroundColor: "{colors.pane-quiet}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "5px 14px"
+    height: "32px"
+  chip-outline-gold:
+    backgroundColor: "{colors.gold-soft}"
+    textColor: "{colors.gold-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "5px 14px"
+  coord-label:
+    textColor: "{colors.ink-3}"
+    typography: "{typography.coord}"
+  coord-plate:
+    backgroundColor: "{colors.pane-strong}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.coord}"
+    rounded: "{rounded.pill}"
+    padding: "5.6px 13.6px"
+  evidence-course-tile:
+    rounded: "{rounded.tile}"
+    size: "{spacing.course-tile}"
+  evidence-course-tile-phone:
+    rounded: "{rounded.tile}"
+    size: "{spacing.course-tile-phone}"
+  nav-link-active:
+    backgroundColor: "{colors.navy}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    height: "40px"
+  portrait-frame:
+    backgroundColor: "{colors.pane}"
+    rounded: "{rounded.portrait}"
+    padding: "10px"
+  glass-tile:
+    rounded: "{rounded.tile}"
+  footer-chip:
+    backgroundColor: "rgba(255, 255, 255, 0.08)"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "44px"
 ---
 
-# Design System: Teaching Practice Portfolio — CDTI Architectural Glass
+# Design System: Teaching Practice Portfolio — CDTI Frosted-Tile
 
 ## Overview
 
-**Creative North Star: "The Daylight Glazier Archive"**
+**Creative North Star: "The Sunlit Glass-Block Facade"**
 
-This visual system frames a year of IT teaching practicum at Chitralada Vocational School (CDTI) inside a sunlit architectural glass pavilion. Rather than relying on dark neon slabs or the legacy Minecraft/Voxel brutalist look, every route rests on an airy daylight alabaster canvas pierced by frosted, beveled square glass tiles refracting Chitralada Technology Institute's royal navy, cerulean sky, and warm sun-gold light fields.
+The portfolio is built like a CDTI glass-block facade in daylight. A pale ice-alabaster ground is ruled by a fixed 1px hairline column grid that fades down the page. On the hero and on every page banner, square frosted tiles step up from the lower corners. Behind them sits a luminous field of cobalt, sky, ice, and Chitralada gold, so colour always reads as light coming *through* glass and never as paint on top of it. Real evidence (portraits, timetables, Drive PDFs, the live teaching log) rests in frosted panes in front of that facade.
 
-The interface balances formal academic credibility for university supervisors with modern front-end craft. Resting panels stay calm and translucent so real photographs, timetables, PDFs, and calendar metrics hold first focus; hover backlights a pane from within; active destinations commit to deep royal navy.
+The system is for university supervisors and a mentor teacher who check evidence on a phone or a laptop. So the glass stays calm and the reading surfaces stay crisp. Ambition shows in the facade, the portrait bevel, and the light that follows the pointer. On the Operate routes (teaching log, lesson plans, schedule, evaluation) it shows as precision: tabular coordinates, hairline-divided cells, and numbers that count to their value.
+
+This world replaced the earlier "Daylight Glazier Archive" rendition, which had a single diffuse mosaic, Prompt-only labels, and generic rounded panes. It is not a seeded catalog world, so this file carries no `world:` provenance. It rejects both the uniform student-portfolio card grid and dark neon glass theatre. Light and dark themes both ship, driven by one set of semantic tokens.
 
 **Key Characteristics:**
-- Daylight alabaster ground with subtle sky-and-gold atmospheric refraction, never dark-mode theater.
-- Signature stepped mosaic of frosted beveled square glass tiles framing Hero and Banner surfaces.
-- Full-perimeter translucent hairlines and layered refractive depth, never hard offset shadows or one-sided accent strips.
-- Strict tabular coordinate rhythm across calendar cells, week codes (`W01`–`W48`), and CDTI historical years (`2498 / 2547 / 2561`).
+- Ice-alabaster `canvas` ruled by a fixed 1px `grid-line` column grid (4 columns on phones, 12 from 640px) that fades downward.
+- Stepped 3px-cornered frosted tiles over a backlit CDTI colour field, on a 12-column hero facade and a 24-column banner facade. Below the hero, an evidence field puts light and a short glass course behind the evidence zones too.
+- Readability veils that clear the reading zone while the rest of the facade keeps glowing.
+- Archivo semi-condensed uppercase tabular coordinate labels on bottom baselines, the only uppercase voice in the system.
+- Full-perimeter hairlines, frosted blur, specular top rims, and diffuse navy-tinted shadows, never hard offsets.
+- One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. All of it switches off under reduced motion.
 
 ## Colors
 
-The palette translates Chitralada Technology Institute's yellow-and-blue identity into daylight-calibrated glass refraction while preserving high contrast for Thai reading.
+The palette is Chitralada Technology Institute's royal blue, sky, and gold, set as light behind glass over a cool ice ground. Every colour is a CSS custom property in `src/app/globals.css`, mirrored in the contrast-tested table in `src/lib/design-tokens.ts`. The `.dark` class swaps the values in place.
 
 ### Primary
-- **Royal Navy** (`royal-navy`): Anchors primary buttons, active navigation pills, the institutional vision plaque, and the global footer.
-- **CDTI Cobalt** (`cdti-cobalt`): Interactive hover states, teaching-activity markers, and links.
+- **Royal Navy** (`navy`): Solid actions (primary button, active nav pill, icon plinths on banners), the hero headline's first line through `ink`, and the footer ground's family. It stays navy in both themes. In dark mode, solid actions move to `dark-cobalt`.
+- **CDTI Cobalt** (`cobalt` / `accent`): Hover state for primary actions, the active link colour, the third line of the hero headline, selection, and focus rings. In dark mode, `accent` becomes **Ice Signal** (`dark-accent`) so it holds contrast on midnight panes.
 
 ### Secondary
-- **Cerulean Sky** (`cerulean-sky`): Luminous light-field refraction behind frosted glass tiles and teaching-preparation calendar markers.
+- **Cerulean Sky** (`sky`): The main light in the backlit field, the pointer spotlight on sky-toned panes, status dots, and footer icons.
+- **Ice** (`ice`): The pale end of the backlit field and the resting fill of directory icon wells. It becomes `dark-ice` in dark mode.
 
 ### Tertiary
-- **Chitralada Gold** (`chitralada-gold`): School-activity calendar markers, warm glass refraction accents, badge highlights, and emblem accents; paired with **Gold Ink** (`gold-ink`) whenever gold surfaces carry text.
+- **Chitralada Gold** (`gold`): The warm light in the lower-right of the facade, gold-tinted tiles, the gold spotlight tone, footer headings, and the dark-mode focus ring. **Gold Soft** (`gold-soft`) fills gold chips and plinths. Any text on a gold surface uses **Gold Ink** (`gold-ink`, or `dark-gold-ink` in dark mode).
 
 ### Neutral
-- **Daylight Canvas** (`daylight-canvas`) & **Canvas Tint** (`canvas-tint`): Page background and subtle modal/table wells.
-- **Ink Primary** (`ink-primary`), **Ink Secondary** (`ink-secondary`), and **Ink Muted** (`ink-muted`): Navy-tinted reading hierarchy keeping body contrast well above 4.5:1 on frosted white panes.
+- **Ice-Alabaster Canvas** (`canvas`) and **Canvas Tint** (`canvas-tint`): The page ground, scrollbar track, and table wells. Two faint radial glows sit over the ground, sky top-left and gold top-right.
+- **Navy Ink ramp** (`ink`, `ink-2`, `ink-3`): Headings, body, then metadata and coordinates. All three pass 4.5:1 on `pane-solid`, and the token tests guard that.
+- **Frost** (`pane`, `pane-strong`, `pane-quiet`): Resting, hovered or scrolled, and quiet-state glass fills.
+- **Clear Frost** (`pane-clear`, hover `pane-clear-hover`; in dark mode `dark-pane-clear` and `dark-pane-clear-hover`): A thinner frost used *only* for panes over an `EvidenceField`, so the light and glass behind them read through. Ink still clears AA on the pale field.
+- **Hairlines** (`hairline`, `hairline-strong`, `grid-line`): Full-perimeter pane borders, hover borders and outline chips, and the architectural column grid.
+- **Midnight set** (`dark-*`): The dark-mode values of the same semantic roles. The ground is `dark-canvas` and the frost is navy glass (`dark-pane`). Hairlines are ice-tinted (`dark-hairline`).
 
-**The Institutional Spectrum Rule.** Saturated CDTI blue, sky, and gold refract through architectural glass fields and functional status dots, while reading panels remain crisp frosted white so evidence stays legible.
+### Documented exceptions
+- **Photo and modal scrims.** Literal navy scrims (`#0b1f44`, `#08152e`, and `#0e2a5c` at /85) appear only over photographs (gallery and school captions, the schedule zoom badge) and behind the image lightbox and the PDF modal. They must not invert in dark mode, so they stay literal and are not themed tokens.
+- **Activity categories.** The teaching log's category colours (teaching, prep, activity, meeting `meeting-teal`, holiday, other) live in `CATEGORY_META` in `src/lib/teaching-log-parser.ts`, with paired dark variants. They are data colours for dots, pills, and bars only.
+
+**The Light-Behind-Glass Rule.** Saturated cobalt, sky, and gold appear as backlit fields, tile tints, spotlights, and small status marks. They are never large flat panels behind reading text. Reading surfaces stay frosted `pane` with `ink` text. The rule holds below the hero as well: evidence zones (the home directory, galleries, the weekly photo archive, lesson plans) sit on an `EvidenceField`, so their frosted panes always have real light behind them to frost. Those panes use Clear Frost so the light shows through.
+
+**The Semantic Token Rule.** Components use the semantic tokens (`ink`, `pane`, `hairline`, `accent`, and so on) so dark mode follows automatically. The only literal hex values allowed are the documented scrims and category colours.
 
 ## Typography
 
-**Display Font:** Prompt (geometric Thai + Latin humanist sans-serif)  
-**Body Font:** Sarabun (high-legibility Thai + Latin reading sans-serif)
+**Display Font:** Prompt (Thai + Latin geometric sans, weights 400–800)
+**Body Font:** Sarabun (Thai + Latin reading sans, weights 300–700)
+**Coordinate Font:** Archivo (Latin, width axis, set semi-condensed at 87.5%)
 
-**Character:** Prompt lends crisp architectural structure to Thai display headings and navigation labels, while Sarabun ensures effortless scanning across multi-line practicum reflections, lesson plan titles, and institutional history.
+**Character:** Prompt gives Thai headings and controls an architectural, well-built voice. Sarabun keeps long practicum prose easy to read. Archivo semi-condensed is the surveyor's annotation on the facade: small, uppercase, and tabular.
 
 ### Hierarchy
-- **Display** (800, up to 3.35rem, line-height 1.18): Primary hero headline on `/`.
-- **Headline** (700, 1.5rem–2.25rem, line-height 1.25): Page titles and section headings.
-- **Title** (700, 1.125rem–1.25rem, line-height 1.35): Bento pane titles, booklet titles, and timeline headings.
-- **Body** (400–500, 1rem, line-height 1.65, max measure 65–68ch): Introductions, activity reflections, and school narrative.
-- **Label** (600, 0.75rem–0.875rem): Pill controls, calendar weekdays, and tabular metadata (`tabular-nums`).
+- **Display** (`display`; 800, 2rem on phones, 3rem at sm, 3.6rem at lg; leading 1.2; tracking -0.015em): Home hero headline only. It is set as three stacked lines whose luminance steps from `ink` to `ink`/80 to `accent`. Leading 1.2 and tracking -0.015em are the system values for Thai lines, because Thai stacked marks need the room. Leading 1.08 and tracking -0.03em are reserved for Latin-only display lines.
+- **Headline** (`headline`; 800, 1.875rem rising to 2.25rem; leading 1.22): Page banner `h1` on every inner route.
+- **Title** (`title`; 700, 1.5rem rising to 1.875rem; leading 1.25): Section `h2` headings.
+- **Subtitle** (`subtitle`; 700, 1.25rem rising to 1.5rem; leading 1.3): Featured pane `h3`. Compact directory cells use 1rem at leading 1.35.
+- **Body** (`body`; 400, 1rem rising to 1.125rem in the hero; leading 1.625; max 65ch): Intros, descriptions, and reflections. Supporting text drops to 0.875rem or 0.75rem in `ink-3`.
+- **Label** (`label`; Prompt 600, 0.8125rem–1rem): Buttons, chips, nav links, and inline link affordances.
+- **Coordinate** (`coord`; Archivo 600, 0.6875rem, tracking 0.06em, uppercase, tabular, `ink-3`): Bottom-baseline metadata such as `SEMESTER 1–2 / 2569 · W01–W48 · CDTI · BANGKOK`. Items are separated by a 6px outlined square at 50% opacity.
 
-**The Heading Speaks Alone Rule.** Headings never carry an uppercase kicker or eyebrow label above them; hierarchy comes from scale, weight, and spacing alone.
+**The Heading Speaks Alone Rule.** Headings never carry an uppercase kicker or eyebrow label above them. Hierarchy comes from scale, weight, luminance, and spacing alone. Chips, status pills, and badges come *after* their heading, never above it. This holds on the home bento, the evaluation cards, and the teaching-log day pane alike.
+
+**The Coordinate Baseline Rule.** Uppercase belongs only to `coord` labels, and coordinates sit on the *bottom* edge of a facade or pane. They hold real metadata (semester, week range, year, place, course). Never move them above a heading. When a coordinate row sits over facade glass (the hero and every banner), it goes on a `coord-plate`: a frosted `pane-strong` pill with a hairline border, 12px blur, and `ink-2` text, so 11px labels clear 4.5:1 and stay clear of tile seams. On plain panes the row stays bare in `ink-3`.
+
+**The Tabular Rule.** Every date, week code (`W01`–`W48`), booklet index, phone number, and KPI uses `tabular-nums`.
 
 ## Layout
 
-Pages sit inside a centered 1280px (`max-w-7xl`) architectural container with `16px` mobile padding expanding to `24px` (`sm`) and `32px` (`lg`). The Home page leads with an asymmetric 7/5 hero split over frosted glass tiles, followed by a two-tier Bento directory (2 primary featured panes above 5 compact secondary panes) rather than repetitive equal-size cards. `/teaching-log` pairs a 7-column monthly calendar with a 5-column live Day Inspector on desktop, stacking cleanly into a single scrollable flow on mobile (`390px`) with zero horizontal overflow.
+Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutter-tablet` (from 640px), and `gutter-desktop` (from 1024px) side padding. A fixed `body::before` grid draws 1px `grid-line` columns aligned to that container: 4 columns on phones and 12 from 640px, capped at 1216px wide. It fades from full strength to transparent down the viewport.
+
+- **Hero facade (home, research):** A full-width `facade` frame on a 12-column grid. Copy takes the left 7 columns. The portrait in its bevel frame sits in the right 5, seated on the lower-right steps, and the coordinate row spans all 12 at the bottom. Phones stack the portrait first, then the headline and copy. Tile profile: 12 columns × 5 rows stepping 4-4-3-3-2-2-1-1-1-2-3-3, so the upper right stays open. Phones use 6 columns (4-3-2-1-2-3). Research uses the same facade with a centred veil.
+- **Phone hero course:** Below 640px, a 6-column × 2-row lit glass course rises from the lower right behind the portrait's lower edge (gold and clear tiles, one sky tile at the left). It has its own gold and sky light behind it. It sits *above* the veil, because it only crosses the portrait band and never crosses text. This keeps the facade visible in the phone's first viewport.
+- **Evidence zones:** The home directory, home galleries, weekly photo archive, and lesson plans each sit in a `relative isolate` section over an `EvidenceField`. The field sits at `inset-x-0` on the content column, never wider than the container. A stepped glass course rises from one side (`course-tile` blocks, `course-tile-phone` on phones) and reads through the panes above it, which use Clear Frost.
+- **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
+- **Banner facade (every inner route):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. The icon plinth, `headline`, description at 65ch, and optional actions sit top-left. The coordinate row rests on the bottom edge.
+- **Evidence directory (home):** A 7/5 split of two featured spotlight panes, then one glass panel cut into five hairline-divided cells (1 column, then 2 at sm, then 5 at lg).
+- **Rhythm:** Sections are `section` apart, or `section-wide` from 640px. Cards are `card-gap` apart. Panes pad `pane-pad`, or `pane-pad-wide` from 640px. Facades pad 24px, then `facade-pad`, then `facade-pad-hero` at lg.
+- **Operate routes:** `/teaching-log` keeps its calendar and day-inspector working pattern. It stacks to one column at 390px with no horizontal overflow.
+
+**The Stepped Facade Rule.** Tiles always rise from the lower corners and leave the reading zone open. Banners use the denser 24-column grid so tiles stay square inside a short band.
 
 ## Elevation & Depth
 
-Depth combines soft frosted glass blur (`backdrop-filter: blur(20px) saturate(145%)`), crisp `1px` full-perimeter translucent strokes, specular top inner rims, and diffuse navy-tinted ambient shadows.
+Depth comes from frosted layers, not offsets. Panes blur what is behind them (`blur(20px) saturate(145%)`; strong panes use 24px / 150%; quiet panes use 14px / 120%; clear panes over evidence fields use 22px / 165%). They carry a full 1px `hairline` border and a specular inset top rim, and they cast a diffuse navy-tinted ambient shadow. The facade adds a layer order: backlit field, then facade grid, then drifting tiles, then pointer light, then readability veil, then content.
 
-- **Resting Glass Pane** (`0 18px 40px -22px rgba(14, 42, 92, 0.22), 0 4px 12px -4px rgba(14, 42, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92)`): Standard content containers.
-- **Backlit Interactive Hover** (`0 24px 48px -20px rgba(22, 82, 184, 0.28), 0 8px 18px -6px rgba(14, 42, 92, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.98)`): Interactive cards and directory tiles on hover, paired with a `-2px` settle lift.
-- **Upcoming Frosted State** (`0 10px 24px -18px rgba(14, 42, 92, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85)`): Quieter translucent frost for Semester 2/2569 and Research placeholders.
+### Shadow Vocabulary
+- **Pane rest** (`--shadow-pane`): The standard frosted container.
+- **Pane hover** (`--shadow-pane-hover`): Interactive panes on hover, with a cobalt-tinted bloom and a -2px lift.
+- **Quiet** (`--shadow-quiet`): Upcoming and in-development panes.
+- **Tile bevel** (`inset 1.5px 1.5px 0 tile-specular, inset -1.5px -1.5px 4px tile-shade, tile-drop`): Glass tiles, the portrait frame, and (as a 1px specular) calendar day cells.
+- **Facade frame** (`0 30px 64px -32px rgba(14,42,92,0.34)` for the hero, `0 24px 54px -30px rgba(14,42,92,0.3)` for banners): Lifts the whole facade off the canvas.
+- **Header scrolled** (`0 14px 30px -26px rgba(14,42,92,0.45)`): Appears only once the page scrolls past 8px.
+- Dark mode swaps every shadow for near-black depth (`rgba(2,6,16,…)`) with an ice-tinted inset rim. Values are in the sidecar.
+
+**The Readability Veil Rule.** Text that crosses the facade always has a veil behind it. On phones a vertical wash covers the whole facade. From 1024px, the hero uses a radial ellipse over the left reading zone, research uses a centred ellipse, and banners use a left-to-right linear fade. Each veil is tinted with `canvas` (or `dark-canvas`) so it inverts with the theme.
+
+**The No Offset Rule.** No hard offset shadows (`4px 4px 0`), ever. Depth is blur, hairline, specular rim, and diffuse ambient.
 
 ## Shapes
 
-Architectural glass planes use generous rounded geometry (`32px` hero frames, `24px` section panes, `16px` nested tiles, `9999px` pill actions/filters), contrasted purposefully with crisp `3px` micro-beveled corners on the decorative square glass mosaic tiles (`GlassTileBackdrop`).
+The geometry pairs crisp glass blocks with soft architectural frames. Glass tiles have tight 3px corners (`tile`). Panes round to `pane` (24px). Facade frames round to `facade` (2rem). Compact cards and icon plinths round to `card` (16px), and small icon wells round to `control` (12px). All actions, chips, and the nav pill are full pills (`pill`). The portrait sits in a bevelled glass block (`portrait`, with a `portrait-inner` image corner and a 10px glass margin). Every border runs the full perimeter at 1px. Focus outlines are 2px, offset 3px, at a 6px radius.
 
 ## Components
 
 ### Buttons
-- **Shape:** Full pill (`9999px` radius).
-- **Primary:** Royal Navy (`#0e2a5c`) fill, pure white label, subtle top specular inner rim, shifting to CDTI Cobalt (`#1652b8`) with `-1px` lift on hover.
-- **Glass Secondary:** Translucent white (`rgba(255, 255, 255, 0.78)`) with `12px` blur and navy hairline border, brightening to near-opaque white on hover.
+- **Shape:** Full pill (`pill`), minimum 44px tall, with a Prompt semibold label and a lucide icon on the leading side.
+- **Primary:** Royal Navy fill, white label, a 1px white/16 border, a specular inset rim, and a navy ambient shadow. On hover it shifts to cobalt, lifts -1px, and blooms cobalt. In dark mode the fill is `dark-cobalt` and the hover is `#2a6fe0`.
+- **Glass:** `pane` frost with 12px blur, a `hairline` border, and `ink` text. On hover it moves to `pane-strong`, picks up the `hairline-strong` border, and lifts -1px.
+- **Focus:** A 2px `accent` outline (gold in dark mode).
+
+### Chips
+- **Outline chip:** A 32px pill with a `hairline-strong` border and `pane-quiet` frost, in Prompt 600 at 0.8125rem with a 16px lucide icon. It carries identity and placement facts.
+- **Gold outline chip:** A gold/55 border on `gold-soft` with `gold-ink` text. It marks the placement, booklet counts, and in-development status.
+- **Footer chip:** A 44px pill in white/8 glass with a white/18 border, brightening on hover.
 
 ### Cards / Containers
-- **Corner Style:** `24px` (`rounded-3xl`) for major panes, `16px` (`rounded-2xl`) for compact cards.
-- **Border:** Full `1px solid rgba(14, 42, 92, 0.11)` shifting to `rgba(22, 82, 184, 0.34)` on interactive hover.
+- **Frosted pane:** `pane` at `pane` radius with a hairline border and the pane-rest shadow.
+- **Interactive pane / Spotlight card:** On hover it brightens to `pane-strong` with `hairline-strong`, the pane-hover shadow, and a -2px lift. A 640px radial spotlight (sky, or gold with `tone="gold"`) follows the pointer inside the pane.
+- **Hairline-divided block panel:** One glass pane split into cells with `-1px 0 0` and `0 -1px 0` hairline box-shadows, so the outer edges crop clean. Cells brighten to `pane-strong` on hover. Their icon well floods navy (cobalt in dark mode). This one pattern carries the home route strip, the teaching-log KPI row, and the lesson-plan booklet list (1 column, 2 from 640px). Lesson plans no longer repeat per-booklet counters, and their cells wrap so the actions drop below the title on phones.
+- **Clear pane:** `pane-clear` with `blur(22px) saturate(165%)`, keeping the same hairline border and shadows. Interactive clear panes brighten to `pane-clear-hover`. It is used only over an `EvidenceField`: the home featured panes, home route strip, home gallery pane, teaching-log weekly archive pane, and lesson-plans panel. Anywhere else, use the standard frosted pane.
+- **Quiet pane:** `pane-quiet` with 14px blur and the quiet shadow. It holds upcoming Semester 2/2569 content and empty states.
 
 ### Navigation
-- Sticky `64px` translucent frosted header (`bg-white/75 backdrop-blur-xl` in Light Mode; `#09172f/80` smoked-sapphire glass in Dark Mode), anchored by the official CDTI school crest inside a white squircle emblem, 8 single-row desktop pill links, a Sun/Moon Light–Dark theme toggle (persisted in `localStorage` with an anti-flicker `<head>` script), collapsing cleanly into a full-width two-column frosted drawer below `1280px` with Escape-key dismissal.
+- A sticky 64px header in `pane` frost with `backdrop-blur-xl`. On scroll it turns to `pane-strong` with a hairline bottom border and the scrolled shadow. The brand is the CDTI crest in a white squircle beside the owner's name.
+- **Desktop (from 1280px):** Eight Prompt-medium links at 40px tall. One navy pill (cobalt in dark mode) slides to the current link with expo easing. It does not animate on first placement. A hairline separates the Sun/Moon theme toggle.
+- **Below 1280px:** A teaching-log shortcut pill, the theme toggle, and a 44px menu button that opens a frosted drawer. The drawer is one column on phones and two from 640px, and the active card floods navy. Escape closes it.
 
-### Signature Component: Architectural Glass Tile Backdrop
-- A CSS Grid stepped mosaic of beveled frosted square glass panes floating above a radial Royal Blue, Cerulean Sky, and Chitralada Gold light field, softly veiled on the upper-left reading zone so dark navy typography remains effortless to read.
+### Signature Component: Glass-Tile Facade (`GlassTileBackdrop`)
+The facade layers, from back to front:
+1. A backlit radial field: cobalt-to-sky lower-left, gold lower-right, ice above.
+2. A facade hairline grid of 6 columns, 12 from 640px.
+3. Stepped `glass-tile` squares that drift up to 4px against the pointer, tinted sky, cobalt, or gold by zone.
+4. A 560px soft-light (screen in dark mode) pointer light that composites only.
+5. The readability veil.
+6. On phones in the hero only, the lit phone course sits above the veil, behind the portrait band.
+
+A `subtle` variant for in-page panels keeps only the colour glow and an 11rem run of hairlines.
+
+### Signature Component: Evidence Field (`EvidenceField`)
+This component carries the facade's light and glass down into the evidence zones. It is decorative (`aria-hidden`), sits at `-z-10` inside a `relative isolate` section, and is placed at `inset-x-0` on the content column. It is never wider than the container, so phones get no horizontal scroll. Vertically it runs a little past the content. It has two layers:
+1. **Glow:** Three radial lights: sky (0.5) at the lower left, gold (0.42) at the upper right, and a cobalt base (0.22) at the bottom centre. With `side="right"` it flips to gold (0.48) at the lower right, sky (0.46) at the upper left, and cobalt (0.2). It is masked to an ellipse so it fades before the section edges, and drops to 0.8 opacity in dark mode.
+2. **Course:** A stepped glass course of square `glass-tile` blocks at full opacity. It is 6 columns wide and rises to 4 rows: the left profile steps 4-4-3-2-2-1 and the right steps 1-2-2-3-4-4. Tiles are `course-tile` on desktop and `course-tile-phone` on phones. The course sits at bottom 6% inside the zone. Tints run cobalt and sky on the left, sky and gold on the right.
+
+Always pair it with Clear Frost panes above. Use it wherever frosted evidence panes would otherwise frost a blank canvas.
+
+### Signature Component: Portrait Bevel Frame
+A square photo inside a 10px bevelled glass block. The block layers the tile gradient over `pane`, uses the tile border, specular, and shade, and casts a deep navy drop. A Prompt caption row holds the academic year and a cobalt department tag.
+
+### Signature Component: Footer Glass Course
+The footer is a navy ground (`footer-ground`, or `dark-footer-ground` in dark mode) with sky and gold glows. It is capped by a 12px course of glass blocks: a cobalt-to-sky-to-gold gradient cut into 24 blocks by white/45 joints, with an inset rim and an inset shade. Gold Prompt headings, footer chips, and a coordinate row at sky-200/60 close the page.
+
+### Coordinate Row (`CoordRow`)
+A row of `coord` items separated by 6px outlined squares. Used on the hero, every banner, featured panes, and the footer. With `onGlass`, which the hero and banners use, the row sits on a `coord-plate`.
+
+### Motion grammar
+- **Easing:** `--ease-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`) everywhere. Durations are `--dur-fast` 0.2s for controls, `--dur-base` 0.45s for panes and swaps, and `--dur-slow` 0.7s for reveals and lights.
+- **Settle:** The hero copy rises 8px from 0.82 opacity over 0.55s.
+- **Reveal:** Scroll reveals use opacity and transform only, never `filter`, because a filtered ancestor would remove the frost from the `backdrop-filter` panes inside it. `rise` lifts evidence 16px into place. `fade` only fades, for headings and quiet blocks. Desktop staggers by 60–80ms; phones get no stagger. Hiding is instant: only the reveal animates. The hidden state applies only under `html.motion-ok`. Blocks already on screen at mount show instantly. Print forces everything visible.
+- **Count-up:** KPIs count from 0 when first scrolled into view, and from the old value to the new one when a filter changes. They render the final value on the server and before printing.
+- **Swap-in:** Runs only after the visitor's own choice (month, day, week), never on load. The new content settles in from 6px. The selected calendar day scales to 1.04 and floods navy.
+- **Pointer light:** Only on fine-pointer devices with motion allowed. The facade light (560px) and the pane spotlight (640px) are fixed-size circles moved by transform from `--mx`/`--my`, so pointer moves only composite. Tile drift reads `--px`/`--py`.
+- **Reduced motion:** Every animation and transition drops to 0.01ms, and the pointer light and drift are disabled.
 
 ## Do's and Don'ts
 
 ### Do:
+- **Do** put CDTI colour *behind* frosted glass (backlit field, tile tints, spotlights) and keep reading surfaces on `pane` with `ink` text.
+- **Do** use the semantic tokens (`canvas`, `ink`, `ink-2`, `ink-3`, `accent`, `pane`, `hairline`, `gold-ink`) so both themes stay correct. Literal hex is only for the documented photo and modal scrims and the `CATEGORY_META` category colours.
+- **Do** give every inner route a `PageBanner` with real coordinates on its bottom baseline.
+- **Do** put a readability veil behind any text that crosses the facade, and set coordinate rows over facade glass on a `coord-plate`.
+- **Do** place an `EvidenceField` (at `inset-x-0` on the content column) behind evidence zones, and use `glass-pane--clear` for the panes over it so their frost reads real light.
+- **Do** put chips and status pills after their heading.
 - **Do** use `tabular-nums` on every date, week code (`W01`–`W48`), booklet index, and KPI counter.
-- **Do** keep upcoming Semester 2/2569 and Research states in calm frosted translucency (`glass-pane-upcoming`).
-- **Do** pair every embedded Google Drive PDF modal with a direct "เปิดในแท็บใหม่" button for mobile ergonomics.
+- **Do** keep upcoming Semester 2/2569 and Research states quiet: `glass-pane-quiet` frost for panels, and a gold outline status chip on the research facade.
+- **Do** pair every embedded Google Drive PDF modal with a direct "เปิดในแท็บใหม่" (open in new tab) button for mobile ergonomics.
+- **Do** use lucide-react icons at stroke 1.75, marked `aria-hidden`.
+- **Do** animate with `--ease-expo` and honour reduced motion.
 
 ### Don't:
-- **Don't** place uppercase kickers or eyebrows above headings.
+- **Don't** place uppercase kickers, eyebrows, or chips above headings. Uppercase belongs only to bottom-baseline `coord` labels.
 - **Don't** use gradient text, hard offset shadows (`4px 4px 0`), purple accents, or one-sided thick borders on rounded boxes.
-- **Don't** use Unicode emojis as UI icons; use `lucide-react` icons consistently.
+- **Don't** use Unicode emoji as UI icons. Use `lucide-react` icons consistently.
+- **Don't** lay saturated cobalt, sky, or gold as flat fills under body text.
+- **Don't** use Clear Frost (`glass-pane--clear`) on panes that have no `EvidenceField` behind them, and don't widen an evidence field past the container.
+- **Don't** put `filter` on reveal wrappers or other ancestors of `backdrop-filter` panes.
+- **Don't** build uniform equal-size card grids for the evidence directory. Use the featured 7/5 split and the hairline-divided block panel.

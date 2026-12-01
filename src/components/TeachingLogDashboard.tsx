@@ -13,7 +13,6 @@ import {
 import { ActivityCalendar } from '@/components/ActivityCalendar';
 import { CountUp } from '@/components/motion/CountUp';
 import { DriveImage } from '@/components/DriveImage';
-import { EvidenceField } from '@/components/EvidenceField';
 import { ImageLightbox, type LightboxItem } from '@/components/ImageLightbox';
 import { WeeklyGalleryPanel } from '@/components/WeeklyGalleryPanel';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -607,8 +606,7 @@ export function TeachingLogDashboard({
       </section>
 
       {/* Weekly Google Drive Photo Gallery */}
-      <section id="weekly-photo-archive" className="relative isolate scroll-mt-24">
-        <EvidenceField side="right" className="inset-x-0 -bottom-10 top-10" />
+      <section id="weekly-photo-archive" className="scroll-mt-24">
         <WeeklyGalleryPanel
           weeks={semesterWeeks}
           selectedWeek={selectedWeek}

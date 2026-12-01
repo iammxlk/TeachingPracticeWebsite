@@ -1,145 +1,660 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T12:46:30+07:00",
-  "title": "Design System: Teaching Practice Portfolio — CDTI Architectural Glass",
+  "generatedAt": "2026-12-01T16:10:00+07:00",
+  "title": "Design System: Teaching Practice Portfolio — CDTI Frosted-Tile",
   "extensions": {
     "colorMeta": {
-      "royal-navy": {
+      "navy": {
         "role": "primary",
         "displayName": "Royal Navy",
         "canonical": "#0e2a5c",
-        "tonalRamp": ["#06132b", "#0b1f44", "#0e2a5c", "#183e7e", "#2b5aa3", "#5c86c7", "#a5c0e8", "#e8f0fc"]
+        "tonalRamp": [
+          "#06132b",
+          "#0b1f44",
+          "#0e2a5c",
+          "#183e7e",
+          "#2b5aa3",
+          "#5c86c7",
+          "#a5c0e8",
+          "#e8f0fc"
+        ]
       },
-      "cdti-cobalt": {
+      "cobalt": {
         "role": "primary",
         "displayName": "CDTI Cobalt",
         "canonical": "#1652b8",
-        "tonalRamp": ["#0a2559", "#103a85", "#1652b8", "#2b6cd6", "#558ee5", "#89b4f1", "#c2daf9", "#edf5ff"]
+        "tonalRamp": [
+          "#0a2559",
+          "#103a85",
+          "#1652b8",
+          "#2b6cd6",
+          "#558ee5",
+          "#89b4f1",
+          "#c2daf9",
+          "#edf5ff"
+        ]
       },
-      "cerulean-sky": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent (Cobalt in light, Ice Signal in dark)",
+        "canonical": "#1652b8"
+      },
+      "sky": {
         "role": "secondary",
         "displayName": "Cerulean Sky",
         "canonical": "#3498f0",
-        "tonalRamp": ["#0d3861", "#14538d", "#1e75c2", "#3498f0", "#64b2f6", "#97cdfa", "#c9e6fd", "#eef7ff"]
+        "tonalRamp": [
+          "#0d3861",
+          "#14538d",
+          "#1e75c2",
+          "#3498f0",
+          "#64b2f6",
+          "#97cdfa",
+          "#c9e6fd",
+          "#eef7ff"
+        ]
       },
-      "chitralada-gold": {
+      "ice": {
+        "role": "secondary",
+        "displayName": "Ice",
+        "canonical": "#dcebff",
+        "tonalRamp": [
+          "#1a3666",
+          "#2c4f88",
+          "#4a6fa8",
+          "#7395c6",
+          "#a0bce0",
+          "#c4d9f4",
+          "#dcebff",
+          "#f2f7ff"
+        ]
+      },
+      "gold": {
         "role": "tertiary",
         "displayName": "Chitralada Gold",
         "canonical": "#f0b429",
-        "tonalRamp": ["#473000", "#7a5200", "#b87e00", "#e0a10d", "#f0b429", "#f6cb5f", "#fbe29f", "#fff8e1"]
+        "tonalRamp": [
+          "#473000",
+          "#7a5200",
+          "#b87e00",
+          "#e0a10d",
+          "#f0b429",
+          "#f6cb5f",
+          "#fbe29f",
+          "#fff8e1"
+        ]
       },
-      "daylight-canvas": {
+      "gold-soft": {
+        "role": "tertiary",
+        "displayName": "Gold Soft",
+        "canonical": "#fff4d1"
+      },
+      "gold-ink": {
+        "role": "tertiary",
+        "displayName": "Gold Ink",
+        "canonical": "#8f6000"
+      },
+      "canvas": {
         "role": "neutral",
-        "displayName": "Daylight Canvas",
-        "canonical": "#f5f8fd",
-        "tonalRamp": ["#1f2e45", "#3d516e", "#637a99", "#8ea3bf", "#b8c7dc", "#d9e3f1", "#eef4fc", "#f5f8fd"]
+        "displayName": "Ice-Alabaster Canvas",
+        "canonical": "#f7f9fc",
+        "tonalRamp": [
+          "#1f2e45",
+          "#3d516e",
+          "#637a99",
+          "#8ea3bf",
+          "#b8c7dc",
+          "#d9e3f1",
+          "#eef3fa",
+          "#f7f9fc"
+        ]
+      },
+      "canvas-tint": {
+        "role": "neutral",
+        "displayName": "Canvas Tint",
+        "canonical": "#eef3fa"
+      },
+      "pane-solid": {
+        "role": "neutral",
+        "displayName": "Pane Solid (contrast reference)",
+        "canonical": "#fcfdfe"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0b1f44",
+        "tonalRamp": [
+          "#06132b",
+          "#0b1f44",
+          "#1d3559",
+          "#334e73",
+          "#526c8f",
+          "#7e94b2",
+          "#b3c2d6",
+          "#e6ecf4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#334e73"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Muted / Coordinate",
+        "canonical": "#526c8f"
+      },
+      "pane": {
+        "role": "neutral",
+        "displayName": "Frost",
+        "canonical": "rgba(255, 255, 255, 0.78)"
+      },
+      "pane-strong": {
+        "role": "neutral",
+        "displayName": "Frost Strong",
+        "canonical": "rgba(255, 255, 255, 0.92)"
+      },
+      "pane-quiet": {
+        "role": "neutral",
+        "displayName": "Frost Quiet",
+        "canonical": "rgba(255, 255, 255, 0.56)"
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(14, 42, 92, 0.1)"
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(22, 82, 184, 0.34)"
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Architectural Grid Line",
+        "canonical": "rgba(14, 42, 92, 0.05)"
+      },
+      "tile-border": {
+        "role": "neutral",
+        "displayName": "Tile Border",
+        "canonical": "rgba(255, 255, 255, 0.5)"
+      },
+      "tile-specular": {
+        "role": "neutral",
+        "displayName": "Tile Specular",
+        "canonical": "rgba(255, 255, 255, 0.68)"
+      },
+      "tile-shade": {
+        "role": "neutral",
+        "displayName": "Tile Refraction Shade",
+        "canonical": "rgba(14, 42, 92, 0.08)"
+      },
+      "footer-ground": {
+        "role": "neutral",
+        "displayName": "Footer Navy Ground",
+        "canonical": "#0b1f44"
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Midnight Canvas",
+        "canonical": "#071226"
+      },
+      "dark-canvas-tint": {
+        "role": "neutral",
+        "displayName": "Midnight Tint",
+        "canonical": "#0c1b36"
+      },
+      "dark-pane-solid": {
+        "role": "neutral",
+        "displayName": "Midnight Pane Solid",
+        "canonical": "#0f2142"
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Midnight Ink",
+        "canonical": "#f2f6fc"
+      },
+      "dark-ink-2": {
+        "role": "neutral",
+        "displayName": "Midnight Ink Secondary",
+        "canonical": "#c2d4ee"
+      },
+      "dark-ink-3": {
+        "role": "neutral",
+        "displayName": "Midnight Ink Muted",
+        "canonical": "#93accd"
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Ice Signal",
+        "canonical": "#7cc0f8"
+      },
+      "dark-cobalt": {
+        "role": "primary",
+        "displayName": "Midnight Cobalt",
+        "canonical": "#1e5fcc"
+      },
+      "dark-ice": {
+        "role": "secondary",
+        "displayName": "Midnight Ice",
+        "canonical": "#1a3666"
+      },
+      "dark-gold-ink": {
+        "role": "tertiary",
+        "displayName": "Midnight Gold Ink",
+        "canonical": "#f6cf68"
+      },
+      "dark-gold-soft": {
+        "role": "tertiary",
+        "displayName": "Midnight Gold Soft",
+        "canonical": "rgba(240, 180, 41, 0.16)"
+      },
+      "dark-pane": {
+        "role": "neutral",
+        "displayName": "Navy Frost",
+        "canonical": "rgba(13, 29, 58, 0.72)"
+      },
+      "dark-pane-strong": {
+        "role": "neutral",
+        "displayName": "Navy Frost Strong",
+        "canonical": "rgba(11, 25, 51, 0.9)"
+      },
+      "dark-pane-quiet": {
+        "role": "neutral",
+        "displayName": "Navy Frost Quiet",
+        "canonical": "rgba(13, 29, 58, 0.48)"
+      },
+      "dark-hairline": {
+        "role": "neutral",
+        "displayName": "Ice Hairline",
+        "canonical": "rgba(186, 224, 255, 0.14)"
+      },
+      "dark-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Ice Hairline Strong",
+        "canonical": "rgba(124, 192, 248, 0.42)"
+      },
+      "dark-grid-line": {
+        "role": "neutral",
+        "displayName": "Ice Grid Line",
+        "canonical": "rgba(186, 224, 255, 0.05)"
+      },
+      "dark-footer-ground": {
+        "role": "neutral",
+        "displayName": "Midnight Footer Ground",
+        "canonical": "#050d1d"
+      },
+      "meeting-teal": {
+        "role": "tertiary",
+        "displayName": "Meeting Teal (category data colour, CATEGORY_META)",
+        "canonical": "#0d9488"
+      },
+      "pane-clear": {
+        "role": "neutral",
+        "displayName": "Clear Frost",
+        "canonical": "rgba(255, 255, 255, 0.58)"
+      },
+      "pane-clear-hover": {
+        "role": "neutral",
+        "displayName": "Clear Frost Hover",
+        "canonical": "rgba(255, 255, 255, 0.74)"
+      },
+      "dark-pane-clear": {
+        "role": "neutral",
+        "displayName": "Navy Clear Frost",
+        "canonical": "rgba(13, 29, 58, 0.55)"
+      },
+      "dark-pane-clear-hover": {
+        "role": "neutral",
+        "displayName": "Navy Clear Frost Hover",
+        "canonical": "rgba(18, 39, 76, 0.72)"
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero headline on the home portfolio surface." },
-      "headline": { "displayName": "Headline", "purpose": "Page banners and major section titles." },
-      "title": { "displayName": "Title", "purpose": "Pane headings, lesson plan titles, and timeline items." },
-      "body": { "displayName": "Body", "purpose": "Thai reading prose capped at 65–68ch." },
-      "label": { "displayName": "Label", "purpose": "Pills, weekday headers, and tabular data coordinates." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only; three stacked lines stepping ink, ink/80, accent. 2rem phone, 3rem sm, 3.6rem lg. Thai lines use leading 1.2 / tracking -0.015em; Latin-only display lines use 1.08 / -0.03em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "PageBanner h1 on every inner route; 1.875rem rising to 2.25rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section h2 headings; 1.5rem rising to 1.875rem."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Featured pane h3; directory cells use 1rem / 1.35."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sarabun reading prose capped at 65ch; supporting text 0.875rem or 0.75rem in ink-3."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Prompt semibold for buttons, chips, nav links, link affordances."
+      },
+      "coord": {
+        "displayName": "Coordinate",
+        "purpose": "Archivo semi-condensed (wdth 87.5) uppercase tabular metadata on bottom baselines; the only uppercase voice. Over facade glass it sits on a coord-plate (pane-strong pill, ink-2) to clear 4.5:1."
+      }
     },
     "shadows": [
       {
-        "name": "glass-rest",
-        "value": "0 18px 40px -22px rgba(14, 42, 92, 0.22), 0 4px 12px -4px rgba(14, 42, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
-        "purpose": "Resting frosted glass container elevation."
+        "name": "pane-rest",
+        "value": "0 18px 40px -22px rgba(14, 42, 92, 0.16), 0 2px 6px -2px rgba(14, 42, 92, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+        "purpose": "Standard frosted pane (--shadow-pane)."
       },
       {
-        "name": "glass-hover",
-        "value": "0 24px 48px -20px rgba(22, 82, 184, 0.28), 0 8px 18px -6px rgba(14, 42, 92, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
-        "purpose": "Backlit elevation shift on interactive glass panes."
+        "name": "pane-hover",
+        "value": "0 26px 50px -22px rgba(22, 82, 184, 0.26), 0 6px 14px -6px rgba(14, 42, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98)",
+        "purpose": "Interactive pane hover with -2px lift (--shadow-pane-hover)."
+      },
+      {
+        "name": "quiet",
+        "value": "0 10px 24px -18px rgba(14, 42, 92, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
+        "purpose": "Upcoming / in-development panes (--shadow-quiet)."
+      },
+      {
+        "name": "tile-bevel",
+        "value": "inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.68), inset -1.5px -1.5px 4px rgba(14, 42, 92, 0.08), 0 6px 16px -10px rgba(14, 42, 92, 0.14)",
+        "purpose": "Glass tile specular top-left, refraction shade bottom-right, soft drop."
+      },
+      {
+        "name": "portrait-drop",
+        "value": "0 28px 50px -24px rgba(14, 42, 92, 0.42)",
+        "purpose": "Deep drop under the portrait bevel frame (after the tile-bevel insets)."
+      },
+      {
+        "name": "facade-hero",
+        "value": "0 30px 64px -32px rgba(14, 42, 92, 0.34)",
+        "purpose": "Hero facade frame lift."
+      },
+      {
+        "name": "facade-banner",
+        "value": "0 24px 54px -30px rgba(14, 42, 92, 0.3)",
+        "purpose": "PageBanner frame lift."
+      },
+      {
+        "name": "button-primary",
+        "value": "0 12px 24px -10px rgba(14, 42, 92, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18)",
+        "purpose": "Navy action resting depth; hover 0 16px 28px -10px rgba(22, 82, 184, 0.52)."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 14px 30px -26px rgba(14, 42, 92, 0.45)",
+        "purpose": "Sticky header once scrolled past 8px."
+      },
+      {
+        "name": "dark-pane-rest",
+        "value": "0 22px 48px -20px rgba(2, 6, 16, 0.72), 0 4px 12px -4px rgba(2, 8, 22, 0.4), inset 0 1px 0 rgba(186, 224, 255, 0.14)",
+        "purpose": "Dark-mode --shadow-pane."
+      },
+      {
+        "name": "dark-pane-hover",
+        "value": "0 26px 56px -18px rgba(14, 65, 156, 0.48), 0 8px 20px -6px rgba(2, 8, 22, 0.55), inset 0 1px 0 rgba(186, 224, 255, 0.24)",
+        "purpose": "Dark-mode --shadow-pane-hover."
+      },
+      {
+        "name": "dark-quiet",
+        "value": "0 14px 32px -18px rgba(2, 6, 16, 0.65), inset 0 1px 0 rgba(186, 224, 255, 0.1)",
+        "purpose": "Dark-mode --shadow-quiet."
+      },
+      {
+        "name": "coord-plate",
+        "value": "none; 1px hairline border + backdrop-filter blur(12px) on pane-strong",
+        "purpose": "Frosted plate under coordinate rows on facade glass."
       }
     ],
     "motion": [
       {
         "name": "ease-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Crisp exponential settle for glass lift and hero entrance."
+        "purpose": "The single easing for settle, reveal, lift, nav pill, swaps, lights."
+      },
+      {
+        "name": "dur-fast",
+        "value": "0.2s",
+        "purpose": "Button and chip state changes."
+      },
+      {
+        "name": "dur-base",
+        "value": "0.45s",
+        "purpose": "Pane lift, header state, nav pill slide, swap-in."
+      },
+      {
+        "name": "dur-slow",
+        "value": "0.7s",
+        "purpose": "Scroll reveals and pointer-light fade."
+      },
+      {
+        "name": "glass-settle",
+        "value": "0.55s ease-expo; opacity 0.82 to 1, translateY 8px to 0",
+        "purpose": "Hero copy entrance."
+      },
+      {
+        "name": "reveal-rise",
+        "value": "opacity + translateY 16px only (never filter), dur-slow, stagger 60–80ms desktop, none on phones; hiding is instant",
+        "purpose": "Evidence entering on scroll; only under html.motion-ok; filter would break backdrop-filter children."
+      },
+      {
+        "name": "reveal-fade",
+        "value": "opacity only, dur-slow",
+        "purpose": "Headings and quiet blocks."
+      },
+      {
+        "name": "count-up",
+        "value": "700ms easeOutExpo via countAt / countBetween",
+        "purpose": "KPI numerals from 0 on first view, or old to new on filter change."
+      },
+      {
+        "name": "swap-in",
+        "value": "dur-base ease-expo; translateY 6px to 0",
+        "purpose": "Content swapped by the visitor's own choice (month, day, week); never on load."
+      },
+      {
+        "name": "pointer-light",
+        "value": "fixed 560px facade light / 640px pane spotlight moved by transform only, opacity dur-slow; tile drift up to 4px x 3px over 0.9s",
+        "purpose": "Signature backlight; composites only; fine pointer and motion allowed only."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition 0.01ms; pointer light disabled",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary Pill Button",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Royal Navy primary action button with specular top rim.",
-      "html": "<button class=\"ds-btn-primary\">ดูบันทึกการฝึกสอน</button>",
-      "css": ".ds-btn-primary { background: #0e2a5c; color: #ffffff; border: 1px solid rgba(255,255,255,0.16); border-radius: 9999px; padding: 14px 24px; font-family: Prompt, sans-serif; font-weight: 600; font-size: 14px; box-shadow: 0 12px 24px -10px rgba(14,42,92,0.45), inset 0 1px 0 rgba(255,255,255,0.18); cursor: pointer; transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #1652b8; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #1652b8; outline-offset: 3px; }"
+      "description": "Navy pill action with specular rim; cobalt with -1px lift on hover.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg>ดูบันทึกการฝึกสอนและสถิติ</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 14px 24px; border-radius: 9999px; background: var(--navy, #0e2a5c); color: #ffffff; border: 1px solid rgba(255,255,255,0.16); font-family: Prompt, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 12px 24px -10px rgba(14,42,92,0.45), inset 0 1px 0 rgba(255,255,255,0.18); transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), background-color 0.2s ease, box-shadow 0.45s cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: var(--cobalt, #1652b8); transform: translateY(-1px); box-shadow: 0 16px 28px -10px rgba(22,82,184,0.52), inset 0 1px 0 rgba(255,255,255,0.26); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1652b8); outline-offset: 3px; }"
     },
     {
-      "name": "Glass Secondary Button",
+      "name": "Glass Button",
       "kind": "button",
       "refersTo": "button-glass",
-      "description": "Frosted translucent pill button for secondary actions.",
+      "description": "Frosted pill secondary action.",
       "html": "<button class=\"ds-btn-glass\">เปิดแผนการสอน</button>",
-      "css": ".ds-btn-glass { background: rgba(255,255,255,0.78); color: #0e2a5c; border: 1px solid rgba(14,42,92,0.16); border-radius: 9999px; padding: 12px 20px; font-family: Prompt, sans-serif; font-weight: 600; font-size: 14px; backdrop-filter: blur(12px); box-shadow: 0 8px 20px -12px rgba(14,42,92,0.2), inset 0 1px 0 rgba(255,255,255,0.92); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-glass:hover { background: rgba(255,255,255,0.96); border-color: rgba(22,82,184,0.4); transform: translateY(-1px); }"
+      "css": ".ds-btn-glass { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 14px 24px; border-radius: 9999px; background: var(--pane, rgba(255,255,255,0.78)); color: var(--ink, #0b1f44); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(12px); font-family: Prompt, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 8px 20px -12px rgba(14,42,92,0.2), inset 0 1px 0 rgba(255,255,255,0.9); transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-glass:hover { background: var(--pane-strong, rgba(255,255,255,0.92)); border-color: var(--hairline-strong, rgba(22,82,184,0.34)); transform: translateY(-1px); } .ds-btn-glass:focus-visible { outline: 2px solid var(--accent, #1652b8); outline-offset: 3px; }"
     },
     {
-      "name": "Frosted Glass Pane",
+      "name": "Outline Chip",
+      "kind": "chip",
+      "refersTo": "chip-outline",
+      "description": "Outline pill for identity facts; gold variant for placement and status.",
+      "html": "<span class=\"ds-chip\">อนุพงศ์ พลายรักษา</span> <span class=\"ds-chip ds-chip--gold\">โรงเรียนจิตรลดาวิชาชีพ</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 5px 14px; border: 1px solid var(--hairline-strong, rgba(22,82,184,0.34)); border-radius: 9999px; background: var(--pane-quiet, rgba(255,255,255,0.56)); backdrop-filter: blur(10px); font-family: Prompt, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink, #0b1f44); } .ds-chip--gold { border-color: rgba(240,180,41,0.55); background: var(--gold-soft, #fff4d1); color: var(--gold-ink, #8f6000); }"
+    },
+    {
+      "name": "Frosted Spotlight Pane",
       "kind": "card",
       "refersTo": "glass-pane",
-      "description": "Primary architectural frosted glass surface.",
-      "html": "<div class=\"ds-glass-pane\"><strong>บันทึกผลการฝึกสอน</strong><p>ซิงก์ข้อมูลจาก Google Sheet และคลังภาพ 48 สัปดาห์</p></div>",
-      "css": ".ds-glass-pane { background: rgba(255,255,255,0.76); color: #0b1f44; border: 1px solid rgba(14,42,92,0.11); border-radius: 24px; padding: 24px; backdrop-filter: blur(20px) saturate(145%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.22), 0 4px 12px -4px rgba(14,42,92,0.08), inset 0 1px 0 rgba(255,255,255,0.92); font-family: Sarabun, sans-serif; } .ds-glass-pane strong { display: block; font-family: Prompt, sans-serif; font-size: 18px; margin-bottom: 6px; } .ds-glass-pane p { margin: 0; color: #526c8f; font-size: 14px; }"
+      "description": "Interactive frosted pane that brightens and lifts on hover, with a bottom-baseline coordinate.",
+      "html": "<a class=\"ds-pane\" href=\"#\"><strong>บันทึกผลการฝึกสอนและคลังภาพรายสัปดาห์</strong><p>ปฏิทินสถิติการปฏิบัติงานครบทั้งภาคเรียนที่ 1 และ 2/2569</p><span class=\"ds-pane-coord\">W01–W48</span></a>",
+      "css": ".ds-pane { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 24px; background: var(--pane, rgba(255,255,255,0.78)); color: var(--ink, #0b1f44); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(20px) saturate(145%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), 0 2px 6px -2px rgba(14,42,92,0.06), inset 0 1px 0 rgba(255,255,255,0.9); text-decoration: none; font-family: Sarabun, sans-serif; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, background-color 0.25s ease; } .ds-pane strong { font-family: Prompt, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; } .ds-pane p { margin: 0; font-size: 14px; line-height: 1.625; color: var(--ink-2, #334e73); } .ds-pane-coord { margin-top: 16px; font-family: Archivo, sans-serif; font-stretch: 87.5%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--ink-3, #526c8f); } .ds-pane:hover { background: var(--pane-strong, rgba(255,255,255,0.92)); border-color: var(--hairline-strong, rgba(22,82,184,0.34)); transform: translateY(-2px); box-shadow: 0 26px 50px -22px rgba(22,82,184,0.26), 0 6px 14px -6px rgba(14,42,92,0.08), inset 0 1px 0 rgba(255,255,255,0.98); } .ds-pane:focus-visible { outline: 2px solid var(--accent, #1652b8); outline-offset: 3px; }"
     },
     {
-      "name": "Category Status Chip",
+      "name": "Clear Pane",
+      "kind": "card",
+      "refersTo": "glass-pane-clear",
+      "description": "Thinner frost used only over an EvidenceField so the light and glass behind read through; brightens to 0.74 on hover.",
+      "html": "<a class=\"ds-pane-clear\" href=\"#\"><strong>แผนการจัดการเรียนรู้ วิชาการสร้างเว็บไซต์</strong><p>รวมเอกสารแผนการสอนฉบับสมบูรณ์ หน่วยที่ 1.1–3.2</p></a>",
+      "css": ".ds-pane-clear { display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.58); color: var(--ink, #0b1f44); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(22px) saturate(165%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), 0 2px 6px -2px rgba(14,42,92,0.06), inset 0 1px 0 rgba(255,255,255,0.9); text-decoration: none; font-family: Sarabun, sans-serif; transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, background-color 0.25s ease; } .ds-pane-clear strong { font-family: Prompt, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; } .ds-pane-clear p { margin: 0; font-size: 14px; line-height: 1.625; color: var(--ink-2, #334e73); } .ds-pane-clear:hover { background: rgba(255,255,255,0.74); border-color: var(--hairline-strong, rgba(22,82,184,0.34)); transform: translateY(-2px); box-shadow: 0 26px 50px -22px rgba(22,82,184,0.26), 0 6px 14px -6px rgba(14,42,92,0.08), inset 0 1px 0 rgba(255,255,255,0.98); } .ds-pane-clear:focus-visible { outline: 2px solid var(--accent, #1652b8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Pane",
+      "kind": "card",
+      "refersTo": "glass-pane-quiet",
+      "description": "Calm frost for upcoming Semester 2/2569 content and empty states.",
+      "html": "<div class=\"ds-pane-quiet\">ภาคเรียนที่ 2/2569 · กำลังจัดเตรียมเอกสาร</div>",
+      "css": ".ds-pane-quiet { padding: 40px; border-radius: 24px; background: var(--pane-quiet, rgba(255,255,255,0.56)); color: var(--ink-3, #526c8f); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(14px) saturate(120%); box-shadow: 0 10px 24px -18px rgba(14,42,92,0.12), inset 0 1px 0 rgba(255,255,255,0.85); font-family: Sarabun, sans-serif; text-align: center; }"
+    },
+    {
+      "name": "Glass-Tile Facade",
+      "kind": "custom",
+      "refersTo": "glass-tile",
+      "description": "Stepped 3px frosted tiles over a backlit cobalt/sky/gold field, veiled over the reading zone, with a coordinate baseline.",
+      "html": "<div class=\"ds-facade\"><div class=\"ds-facade-field\"></div><div class=\"ds-facade-tiles\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"x\"></i><i></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i class=\"x\"></i><i></i><i></i></div><div class=\"ds-facade-veil\"></div><div class=\"ds-facade-copy\"><strong>วิชาชีพครู</strong><span>SEMESTER 1–2 / 2569 · W01–W48 · CDTI</span></div></div>",
+      "css": ".ds-facade { position: relative; overflow: hidden; height: 240px; border-radius: 32px; border: 1px solid var(--hairline, rgba(14,42,92,0.1)); box-shadow: 0 30px 64px -32px rgba(14,42,92,0.34); } .ds-facade-field { position: absolute; inset: 0; background: radial-gradient(56% 70% at 22% 92%, rgba(22,82,184,0.8) 0%, rgba(52,152,240,0.52) 42%, rgba(220,235,255,0.12) 100%), radial-gradient(44% 62% at 88% 86%, rgba(240,180,41,0.74) 0%, rgba(240,180,41,0.26) 50%, transparent 100%), linear-gradient(180deg, #fbfcfe 0%, #eef5ff 56%, #dcebff 100%); } .ds-facade-tiles { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(12, 1fr); } .ds-facade-tiles i { aspect-ratio: 1; border-radius: 3px; border: 1px solid rgba(255,255,255,0.5); background: linear-gradient(145deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.2) 55%, rgba(255,255,255,0.36) 100%); backdrop-filter: blur(18px) saturate(145%); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.68), inset -1.5px -1.5px 4px rgba(14,42,92,0.08), 0 6px 16px -10px rgba(14,42,92,0.14); } .ds-facade-tiles i.x { visibility: hidden; } .ds-facade-veil { position: absolute; inset: 0; background: radial-gradient(72% 78% at 24% 36%, rgba(247,249,252,0.92) 0%, rgba(247,249,252,0.74) 42%, rgba(247,249,252,0.18) 72%, rgba(247,249,252,0) 88%); } .ds-facade-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 32px; box-sizing: border-box; } .ds-facade-copy strong { font-family: Prompt, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.2; letter-spacing: -0.015em; color: var(--accent, #1652b8); } .ds-facade-copy span { font-family: Archivo, sans-serif; font-stretch: 87.5%; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--ink-3, #526c8f); }"
+    },
+    {
+      "name": "Portrait Bevel Frame",
+      "kind": "custom",
+      "refersTo": "portrait-frame",
+      "description": "Square photo seated in a 10px bevelled glass block with a caption row.",
+      "html": "<figure class=\"ds-portrait\"><div class=\"ds-portrait-img\"></div><figcaption><b>ปีการศึกษา 2569</b><span>คอมพิวเตอร์ศึกษา มจพ.</span></figcaption></figure>",
+      "css": ".ds-portrait { width: 200px; margin: 0; padding: 10px; border-radius: 1.6rem; background: linear-gradient(145deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.2) 55%, rgba(255,255,255,0.36) 100%), var(--pane, rgba(255,255,255,0.78)); border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(18px) saturate(145%); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.68), inset -1.5px -1.5px 4px rgba(14,42,92,0.08), 0 28px 50px -24px rgba(14,42,92,0.42); } .ds-portrait-img { aspect-ratio: 1; border-radius: 1.1rem; background: linear-gradient(160deg, #dcebff, #3498f0); } .ds-portrait figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding: 0 6px 2px; font-family: Prompt, sans-serif; font-size: 12px; } .ds-portrait b { font-weight: 600; color: var(--ink, #0b1f44); } .ds-portrait span { padding: 2px 10px; border-radius: 9999px; background: rgba(22,82,184,0.1); color: var(--accent, #1652b8); font-weight: 500; }"
+    },
+    {
+      "name": "Hairline Block Panel",
+      "kind": "nav",
+      "refersTo": "glass-pane",
+      "description": "One frosted panel cut into hairline-divided cells; carries the home route strip, teaching-log KPI row and lesson-plan list (cells wrap on phones: title min 12rem, actions ml-auto); icon well floods navy on hover.",
+      "html": "<nav class=\"ds-blocks\"><a href=\"#\"><span class=\"ds-well\"></span><b>เกี่ยวกับโรงเรียน</b><small>เข้าชม</small></a><a href=\"#\"><span class=\"ds-well\"></span><b>ตารางสอน</b><small>เข้าชม</small></a><a href=\"#\"><span class=\"ds-well\"></span><b>แบบประเมิน</b><small>เข้าชม</small></a></nav>",
+      "css": ".ds-blocks { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; border-radius: 24px; background: var(--pane, rgba(255,255,255,0.78)); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(20px) saturate(145%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), inset 0 1px 0 rgba(255,255,255,0.9); } .ds-blocks a { display: flex; flex-direction: column; gap: 6px; padding: 20px; text-decoration: none; color: var(--ink, #0b1f44); box-shadow: -1px 0 0 var(--hairline, rgba(14,42,92,0.1)), 0 -1px 0 var(--hairline, rgba(14,42,92,0.1)); transition: background-color 0.3s ease; } .ds-blocks a:hover { background: var(--pane-strong, rgba(255,255,255,0.92)); } .ds-blocks a:focus-visible { outline: 2px solid var(--accent, #1652b8); outline-offset: -3px; } .ds-well { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--hairline, rgba(14,42,92,0.1)); background: var(--ice, #dcebff); transition: background-color 0.3s ease; } .ds-blocks a:hover .ds-well { background: var(--navy, #0e2a5c); border-color: transparent; } .ds-blocks b { font-family: Prompt, sans-serif; font-size: 16px; font-weight: 700; } .ds-blocks small { font-family: Prompt, sans-serif; font-size: 12px; font-weight: 600; color: var(--accent, #1652b8); }"
+    },
+    {
+      "name": "Footer Glass Course",
+      "kind": "custom",
+      "refersTo": "footer-chip",
+      "description": "Navy footer capped by a 24-block cobalt-sky-gold glass course, with glass chips.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-course\"></div><a class=\"ds-fchip\" href=\"#\">08X-XXX-XXXX</a></footer>",
+      "css": ".ds-footer { position: relative; padding: 40px 24px 24px; background: radial-gradient(48% 80% at 12% 100%, rgba(52,152,240,0.24) 0%, transparent 72%), radial-gradient(36% 70% at 92% 0%, rgba(240,180,41,0.18) 0%, transparent 70%), #0b1f44; color: #ffffff; } .ds-course { position: absolute; left: 0; right: 0; top: 0; height: 12px; opacity: 0.9; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 24 - 1px), rgba(255,255,255,0.45) calc(100% / 24 - 1px), rgba(255,255,255,0.45) calc(100% / 24)), linear-gradient(90deg, #1652b8 0%, #3498f0 45%, #f0b429 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 3px rgba(5,13,29,0.35); } .ds-fchip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.18); border-radius: 9999px; background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); color: #ffffff; font-size: 14px; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-fchip:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.32); } .ds-fchip:focus-visible { outline: 2px solid #f0b429; outline-offset: 3px; }"
+    },
+    {
+      "name": "Coordinate Plate",
       "kind": "chip",
-      "refersTo": "glass-pane",
-      "description": "CDTI gold-tinted placement or status pill.",
-      "html": "<span class=\"ds-chip-gold\">โรงเรียนจิตรลดาวิชาชีพ · ปีการศึกษา 2569</span>",
-      "css": ".ds-chip-gold { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,248,225,0.92); color: #7a5200; border: 1px solid rgba(240,180,41,0.45); border-radius: 9999px; padding: 6px 14px; font-family: Prompt, sans-serif; font-weight: 600; font-size: 12px; }"
+      "refersTo": "coord-plate",
+      "description": "Bottom-baseline coordinate row on facade glass, set on a frosted pane-strong pill in ink-2 so 11px labels clear AA.",
+      "html": "<p class=\"ds-coord-plate\"><span>SEMESTER 1–2 / 2569</span><i></i><span>W01–W48</span><i></i><span>CDTI · BANGKOK</span></p>",
+      "css": ".ds-coord-plate { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: fit-content; margin: 0; padding: 0.35rem 0.85rem; border: 1px solid var(--hairline, rgba(14,42,92,0.1)); border-radius: 9999px; background: var(--pane-strong, rgba(255,255,255,0.92)); backdrop-filter: blur(12px); font-family: Archivo, sans-serif; font-stretch: 87.5%; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--ink-2, #334e73); } .ds-coord-plate i { width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 1px; opacity: 0.5; }"
     },
     {
-      "name": "Search Input",
-      "kind": "input",
-      "refersTo": "glass-pane",
-      "description": "Frosted pill search input for filtering teaching logs.",
-      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"ค้นหากิจกรรม วิชา หรือวันที่...\" />",
-      "css": ".ds-input { width: 100%; background: rgba(255,255,255,0.85); color: #0b1f44; border: 1px solid rgba(14,42,92,0.15); border-radius: 9999px; padding: 10px 16px; font-family: Sarabun, sans-serif; font-size: 14px; } .ds-input:focus { outline: none; border-color: #1652b8; box-shadow: 0 0 0 3px rgba(22,82,184,0.15); }"
+      "name": "Evidence Field",
+      "kind": "custom",
+      "refersTo": "evidence-course-tile",
+      "description": "Three-light CDTI glow (sky 0.5, gold 0.42, cobalt base 0.22) plus a 6-column, 4-row stepped glass course (72px tiles, 44px on phones) at bottom 6%, behind evidence zones; clear-frost panes above read it through.",
+      "html": "<section class=\"ds-ev\"><div class=\"ds-ev-glow\"></div><div class=\"ds-ev-course\"><i class=\"c\"></i><i class=\"c\"></i><b></b><b></b><b></b><b></b><i class=\"c\"></i><i class=\"c\"></i><i class=\"s\"></i><b></b><b></b><b></b><i class=\"c\"></i><i class=\"c\"></i><i class=\"s\"></i><i class=\"s\"></i><i class=\"s\"></i><b></b><i class=\"c\"></i><i class=\"c\"></i><i class=\"s\"></i><i class=\"s\"></i><i class=\"s\"></i><i class=\"s\"></i></div><div class=\"ds-ev-pane\">แผนการจัดการเรียนรู้ · หน่วยที่ 1.1</div></section>",
+      "css": ".ds-ev { position: relative; isolation: isolate; min-height: 340px; padding: 48px 32px; } .ds-ev-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(48% 70% at 10% 72%, rgba(52,152,240,0.5) 0%, transparent 72%), radial-gradient(40% 60% at 92% 24%, rgba(240,180,41,0.42) 0%, transparent 70%), radial-gradient(30% 40% at 50% 100%, rgba(22,82,184,0.22) 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } .ds-ev-course { position: absolute; left: 0; bottom: 6%; z-index: -1; display: grid; grid-template-columns: repeat(6, 72px); } .ds-ev-course i { width: 72px; height: 72px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.5); background: linear-gradient(145deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.2) 55%, rgba(255,255,255,0.36) 100%); backdrop-filter: blur(18px) saturate(145%); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.68), inset -1.5px -1.5px 4px rgba(14,42,92,0.08), 0 6px 16px -10px rgba(14,42,92,0.14); } .ds-ev-course i.c { background-color: rgba(22,82,184,0.12); } .ds-ev-course i.s { background-color: rgba(52,152,240,0.12); } .ds-ev-course b { width: 72px; height: 72px; } .ds-ev-pane { padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.58); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(22px) saturate(165%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), inset 0 1px 0 rgba(255,255,255,0.9); font-family: Prompt, sans-serif; font-weight: 700; color: var(--ink, #0b1f44); } @media (max-width: 639px) { .ds-ev-course { grid-template-columns: repeat(6, 44px); } .ds-ev-course i, .ds-ev-course b { width: 44px; height: 44px; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Daylight Glazier Archive",
-    "overview": "This visual system frames a year of IT teaching practicum at Chitralada Vocational School (CDTI) inside a sunlit architectural glass pavilion. Rather than relying on dark neon slabs or the legacy Minecraft/Voxel brutalist look, every route rests on an airy daylight alabaster canvas pierced by frosted, beveled square glass tiles refracting Chitralada Technology Institute's royal navy, cerulean sky, and warm sun-gold light fields.",
+    "northStar": "The Sunlit Glass-Block Facade",
+    "overview": "The portfolio is built like a CDTI glass-block facade in daylight. A pale ice-alabaster ground is ruled by a fixed 1px hairline column grid that fades down the page. On the hero and on every page banner, square frosted tiles step up from the lower corners. Behind them sits a luminous field of cobalt, sky, ice, and Chitralada gold, so colour always reads as light coming through glass and never as paint on top of it. Real evidence (portraits, timetables, Drive PDFs, the live teaching log) rests in frosted panes in front of that facade.\n\nThe system is for university supervisors and a mentor teacher who check evidence on a phone or a laptop. So the glass stays calm and the reading surfaces stay crisp. Ambition shows in the facade, the portrait bevel, and the light that follows the pointer. On the Operate routes (teaching log, lesson plans, schedule, evaluation) it shows as precision: tabular coordinates, hairline-divided cells, and numbers that count to their value.\n\nThis world replaced the earlier \"Daylight Glazier Archive\" rendition, which had a single diffuse mosaic, Prompt-only labels, and generic rounded panes. It is not a seeded catalog world, so this file carries no world: provenance. It rejects both the uniform student-portfolio card grid and dark neon glass theatre. Light and dark themes both ship, driven by one set of semantic tokens.",
     "keyCharacteristics": [
-      "Daylight alabaster ground with subtle sky-and-gold atmospheric refraction, never dark-mode theater.",
-      "Signature stepped mosaic of frosted beveled square glass tiles framing Hero and Banner surfaces.",
-      "Full-perimeter translucent hairlines and layered refractive depth, never hard offset shadows or one-sided accent strips.",
-      "Strict tabular coordinate rhythm across calendar cells, week codes (W01–W48), and CDTI historical years (2498 / 2547 / 2561)."
+      "Ice-alabaster canvas ruled by a fixed 1px grid-line column grid (4 columns on phones, 12 from 640px) that fades downward.",
+      "Stepped 3px-cornered frosted tiles over a backlit CDTI colour field, on a 12-column hero facade and a 24-column banner facade. Below the hero, an evidence field puts light and a short glass course behind the evidence zones too.",
+      "Readability veils that clear the reading zone while the rest of the facade keeps glowing.",
+      "Archivo semi-condensed uppercase tabular coordinate labels on bottom baselines, the only uppercase voice in the system.",
+      "Full-perimeter hairlines, frosted blur, specular top rims, and diffuse navy-tinted shadows, never hard offsets.",
+      "One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. All of it switches off under reduced motion."
     ],
     "rules": [
       {
-        "name": "The Institutional Spectrum Rule",
-        "body": "Saturated CDTI blue, sky, and gold refract through architectural glass fields and functional status dots, while reading panels remain crisp frosted white so evidence stays legible.",
+        "name": "The Light-Behind-Glass Rule",
+        "body": "Saturated cobalt, sky, and gold appear as backlit fields, tile tints, spotlights, and small status marks. They are never large flat panels behind reading text. Reading surfaces stay frosted pane with ink text. The rule holds below the hero as well: evidence zones (the home directory, galleries, the weekly photo archive, lesson plans) sit on an EvidenceField, so their frosted panes always have real light behind them to frost. Those panes use Clear Frost so the light shows through.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Token Rule",
+        "body": "Components use the semantic tokens (ink, pane, hairline, accent, and so on) so dark mode follows automatically. The only literal hex values allowed are the documented scrims and category colours.",
         "section": "colors"
       },
       {
         "name": "The Heading Speaks Alone Rule",
-        "body": "Headings never carry an uppercase kicker or eyebrow label above them; hierarchy comes from scale, weight, and spacing alone.",
+        "body": "Headings never carry an uppercase kicker or eyebrow label above them. Hierarchy comes from scale, weight, luminance, and spacing alone. Chips, status pills, and badges come *after* their heading, never above it. This holds on the home bento, the evaluation cards, and the teaching-log day pane alike.",
         "section": "typography"
+      },
+      {
+        "name": "The Coordinate Baseline Rule",
+        "body": "Uppercase belongs only to coord labels, and coordinates sit on the *bottom* edge of a facade or pane. They hold real metadata (semester, week range, year, place, course). Never move them above a heading. When a coordinate row sits over facade glass (the hero and every banner), it goes on a coord-plate: a frosted pane-strong pill with a hairline border, 12px blur, and ink-2 text, so 11px labels clear 4.5:1 and stay clear of tile seams. On plain panes the row stays bare in ink-3.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every date, week code (W01–W48), booklet index, phone number, and KPI uses tabular-nums.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stepped Facade Rule",
+        "body": "Tiles always rise from the lower corners and leave the reading zone open. Banners use the denser 24-column grid so tiles stay square inside a short band.",
+        "section": "layout"
+      },
+      {
+        "name": "The Readability Veil Rule",
+        "body": "Text that crosses the facade always has a veil behind it. On phones a vertical wash covers the whole facade. From 1024px, the hero uses a radial ellipse over the left reading zone, research uses a centred ellipse, and banners use a left-to-right linear fade. Each veil is tinted with canvas (or dark-canvas) so it inverts with the theme.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Offset Rule",
+        "body": "No hard offset shadows (4px 4px 0), ever. Depth is blur, hairline, specular rim, and diffuse ambient.",
+        "section": "elevation"
       }
     ],
     "dos": [
+      "Do put CDTI colour *behind* frosted glass (backlit field, tile tints, spotlights) and keep reading surfaces on pane with ink text.",
+      "Do use the semantic tokens (canvas, ink, ink-2, ink-3, accent, pane, hairline, gold-ink) so both themes stay correct. Literal hex is only for the documented photo and modal scrims and the CATEGORY_META category colours.",
+      "Do give every inner route a PageBanner with real coordinates on its bottom baseline.",
+      "Do put a readability veil behind any text that crosses the facade, and set coordinate rows over facade glass on a coord-plate.",
+      "Do place an EvidenceField (at inset-x-0 on the content column) behind evidence zones, and use glass-pane--clear for the panes over it so their frost reads real light.",
+      "Do put chips and status pills after their heading.",
       "Do use tabular-nums on every date, week code (W01–W48), booklet index, and KPI counter.",
-      "Do keep upcoming Semester 2/2569 and Research states in calm frosted translucency (glass-pane-upcoming).",
-      "Do pair every embedded Google Drive PDF modal with a direct \"เปิดในแท็บใหม่\" button for mobile ergonomics."
+      "Do keep upcoming Semester 2/2569 and Research states quiet: glass-pane-quiet frost for panels, and a gold outline status chip on the research facade.",
+      "Do pair every embedded Google Drive PDF modal with a direct \"เปิดในแท็บใหม่\" (open in new tab) button for mobile ergonomics.",
+      "Do use lucide-react icons at stroke 1.75, marked aria-hidden.",
+      "Do animate with --ease-expo and honour reduced motion."
     ],
     "donts": [
-      "Don't place uppercase kickers or eyebrows above headings.",
+      "Don't place uppercase kickers, eyebrows, or chips above headings. Uppercase belongs only to bottom-baseline coord labels.",
       "Don't use gradient text, hard offset shadows (4px 4px 0), purple accents, or one-sided thick borders on rounded boxes.",
-      "Don't use Unicode emojis as UI icons; use lucide-react icons consistently."
+      "Don't use Unicode emoji as UI icons. Use lucide-react icons consistently.",
+      "Don't lay saturated cobalt, sky, or gold as flat fills under body text.",
+      "Don't use Clear Frost (glass-pane--clear) on panes that have no EvidenceField behind them, and don't widen an evidence field past the container.",
+      "Don't put filter on reveal wrappers or other ancestors of backdrop-filter panes.",
+      "Don't build uniform equal-size card grids for the evidence directory. Use the featured 7/5 split and the hairline-divided block panel."
     ]
   }
 }
