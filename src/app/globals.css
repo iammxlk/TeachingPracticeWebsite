@@ -671,6 +671,57 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* =========================================================
+   Operate surfaces: teaching log
+   ========================================================= */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Content that swaps on a choice (month, day, week) settles in */
+.swap-in {
+  animation: swap-in var(--dur-base) var(--ease-expo) both;
+}
+
+/* Calendar days read as small glass blocks; the chosen one floods navy */
+.cell-log {
+  box-shadow: inset 1px 1px 0 var(--tile-specular), 0 4px 10px -8px rgba(14, 42, 92, 0.35);
+}
+
+.cell-log:hover {
+  transform: translateY(-1px);
+}
+
+.cell-selected {
+  transform: scale(1.04);
+  box-shadow:
+    0 12px 22px -12px rgba(14, 42, 92, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-enter {
+  animation: lightbox-in 0.35s var(--ease-expo) both;
+}
+
+/* =========================================================
    Controls
    ========================================================= */
 .btn-primary,

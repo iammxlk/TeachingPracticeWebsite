@@ -11,6 +11,7 @@ import {
   Sheet,
 } from 'lucide-react';
 import { ActivityCalendar } from '@/components/ActivityCalendar';
+import { CountUp } from '@/components/motion/CountUp';
 import { DriveImage } from '@/components/DriveImage';
 import { ImageLightbox, type LightboxItem } from '@/components/ImageLightbox';
 import { WeeklyGalleryPanel } from '@/components/WeeklyGalleryPanel';
@@ -266,8 +267,8 @@ export function TeachingLogDashboard({
     <div className="space-y-10">
       {/* Error Notice */}
       {error ? (
-        <div className="glass-pane flex items-start gap-3 rounded-2xl border-[#f0b429]/50 bg-[#fff8e1]/90 p-5 text-[#7a5200] dark:border-[#f0b429]/35 dark:bg-[#3a2a07]/85 dark:text-[#fde68a]">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+        <div className="glass-pane flex items-start gap-3 rounded-2xl border-gold/50 bg-gold-soft p-5 text-gold-ink">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <div className="text-sm">
             <p className="font-display font-bold">ไม่สามารถดึงข้อมูลล่าสุดจาก Google ชั่วคราว</p>
             <p className="mt-1">{error}</p>
@@ -280,7 +281,7 @@ export function TeachingLogDashboard({
         <div
           role="tablist"
           aria-label="เลือกภาคเรียน"
-          className="inline-flex flex-wrap rounded-full border border-[#0e2a5c]/14 bg-white/80 p-1 backdrop-blur-md dark:border-sky-200/15 dark:bg-[#0c1b36]/90"
+          className="flex max-w-full overflow-x-auto rounded-full border border-hairline bg-pane p-1 backdrop-blur-md [scrollbar-width:none] md:inline-flex"
         >
           {(
             [
@@ -295,10 +296,10 @@ export function TeachingLogDashboard({
               role="tab"
               aria-selected={semesterFilter === tab.key}
               onClick={() => setSemesterFilter(tab.key)}
-              className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
+              className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-display text-xs font-semibold transition-colors duration-300 sm:text-sm ${
                 semesterFilter === tab.key
-                  ? 'bg-[#0e2a5c] text-white shadow-sm dark:bg-[#1652b8]'
-                  : 'text-[#334e73] hover:text-[#0e2a5c] dark:text-[#b4c8e4] dark:hover:text-white'
+                  ? 'bg-navy text-white shadow-[0_6px_14px_-8px_rgba(14,42,92,0.6)] dark:bg-cobalt'
+                  : 'text-ink-2 hover:text-ink'
               }`}
             >
               {tab.label}
@@ -311,34 +312,32 @@ export function TeachingLogDashboard({
             href={PORTFOLIO_DATA.googleSources.sheetUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cdti-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-xs font-semibold"
+            className="btn-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-xs font-semibold"
           >
             <Sheet
-              className="h-3.5 w-3.5 text-[#0d9488] dark:text-[#2dd4bf]"
-              aria-hidden="true"
+              className="h-3.5 w-3.5 text-teal-600 dark:text-teal-300" strokeWidth={1.75} aria-hidden="true"
             />
             Google Sheet ต้นฉบับ
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
           </a>
           <a
             href={PORTFOLIO_DATA.googleSources.weeklyRootFolderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-cdti-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-xs font-semibold"
+            className="btn-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-xs font-semibold"
           >
             <FolderOpen
-              className="h-3.5 w-3.5 text-[#1652b8] dark:text-[#64b2f6]"
-              aria-hidden="true"
+              className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true"
             />
             โฟลเดอร์ภาพทั้งหมด
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
       </div>
 
       {/* Summary Statistics & Category Distribution Bar */}
       <section className="glass-pane rounded-3xl p-6 sm:p-8">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-hairline bg-pane-strong/60 sm:grid-cols-3 lg:grid-cols-5">
           {[
             {
               label: 'วันปฏิบัติงานจริง',
@@ -365,17 +364,17 @@ export function TeachingLogDashboard({
               value: semesterWeeks.length,
               unit: 'สัปดาห์',
             },
-          ].map((item) => (
+          ].map((item, idx) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-[#0e2a5c]/10 bg-white/75 p-4 dark:border-sky-200/12 dark:bg-[#102447]/70"
+              className={`block-cell p-4 sm:p-5 ${idx === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
             >
-              <p className="text-xs font-medium text-[#526c8f] dark:text-[#96b0d2]">
+              <p className="text-xs font-medium text-ink-3">
                 {item.label}
               </p>
-              <p className="mt-1.5 font-display text-2xl font-extrabold text-[#0b1f44] tabular-nums dark:text-[#f2f6fc] sm:text-3xl">
-                {item.value}
-                <span className="ml-1.5 text-sm font-medium text-[#526c8f] dark:text-[#96b0d2]">
+              <p className="mt-1.5 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                <CountUp value={item.value} />
+                <span className="ml-1.5 text-sm font-medium text-ink-3">
                   {item.unit}
                 </span>
               </p>
@@ -385,12 +384,12 @@ export function TeachingLogDashboard({
 
         {/* Proportional Category Distribution Bar */}
         {stats.totalRows > 0 ? (
-          <div className="mt-6 border-t border-[#0e2a5c]/10 pt-5 dark:border-sky-200/12">
+          <div className="mt-6 border-t border-hairline pt-5">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-display font-semibold text-[#0b1f44] dark:text-[#f2f6fc]">
+              <span className="font-display font-semibold text-ink">
                 สัดส่วนภาระงานทั้งหมด ({stats.totalRows} บันทึก)
               </span>
-              <span className="text-[#526c8f] dark:text-[#96b0d2]">
+              <span className="text-ink-3">
                 แหล่งข้อมูล:{' '}
                 {source === 'apps-script'
                   ? 'Google Apps Script API'
@@ -398,7 +397,7 @@ export function TeachingLogDashboard({
               </span>
             </div>
 
-            <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#e4eefc] dark:bg-[#102447]">
+            <div className="flex h-3 w-full overflow-hidden rounded-full bg-ice">
               {(
                 ['teaching', 'prep', 'activity', 'meeting', 'holiday', 'other'] as ActivityCategory[]
               ).map((cat) => {
@@ -416,7 +415,7 @@ export function TeachingLogDashboard({
               })}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-[#334e73] tabular-nums dark:text-[#c2d4ee]">
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-2 tabular-nums">
               {(
                 ['teaching', 'prep', 'activity', 'meeting', 'holiday', 'other'] as ActivityCategory[]
               ).map((cat) => {
@@ -426,7 +425,7 @@ export function TeachingLogDashboard({
                 return (
                   <span key={cat} className="inline-flex items-center gap-1.5">
                     <span className={`h-2.5 w-2.5 rounded-full ${CATEGORY_META[cat].dotClass}`} />
-                    {CATEGORY_META[cat].label}: <strong className="dark:text-white">{count}</strong> ({pct}%)
+                    {CATEGORY_META[cat].label}: <strong className="text-ink">{count}</strong> ({pct}%)
                   </span>
                 );
               })}
@@ -450,17 +449,17 @@ export function TeachingLogDashboard({
 
         {/* Selected Day Inspector */}
         <div className="glass-pane rounded-3xl p-6 sm:p-7 lg:col-span-5">
-          <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#0e2a5c]/10 pb-4 dark:border-sky-200/12">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-hairline pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0e2a5c] text-[#f0b429] dark:bg-[#1652b8]">
-                <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-gold dark:bg-cobalt">
+                <Calendar className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="font-display text-lg font-bold text-[#0b1f44] tabular-nums dark:text-[#f2f6fc]">
+                <h3 className="font-display text-lg font-bold text-ink tabular-nums">
                   {selectedDayEntries[0]?.displayThai ?? 'เลือกวันที่ในปฏิทิน'}
                 </h3>
                 {selectedDayEntries[0] ? (
-                  <p className="text-xs text-[#526c8f] dark:text-[#96b0d2]">
+                  <p className="text-xs text-ink-3">
                     ภาคเรียนที่ {selectedDayEntries[0].semester}
                     {matchedWeekForSelectedDay
                       ? ` · ${matchedWeekForSelectedDay.label}`
@@ -471,8 +470,9 @@ export function TeachingLogDashboard({
             </div>
           </div>
 
+          <div key={selectedDateIso ?? 'none'} className="swap-in">
           {selectedDayEntries.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#526c8f] dark:text-[#96b0d2]">
+            <p className="py-8 text-center text-sm text-ink-3">
               คลิกวันที่ที่มีจุดสีในปฏิทินด้านซ้ายเพื่ออ่านรายละเอียดการปฏิบัติงาน
             </p>
           ) : (
@@ -480,7 +480,7 @@ export function TeachingLogDashboard({
               {selectedDayEntries.map((entry) => (
                 <div
                   key={entry.id}
-                  className="rounded-2xl border border-[#0e2a5c]/10 bg-white/80 p-4 dark:border-sky-200/12 dark:bg-[#102447]/70"
+                  className="rounded-2xl border border-hairline bg-pane-strong p-4"
                 >
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-display text-xs font-semibold ${CATEGORY_META[entry.category].pillClass}`}
@@ -491,18 +491,18 @@ export function TeachingLogDashboard({
                     {CATEGORY_META[entry.category].label}
                   </span>
 
-                  <h4 className="mt-2.5 font-display text-base font-bold text-[#0b1f44] dark:text-[#f2f6fc]">
+                  <h4 className="mt-2.5 font-display text-base font-bold text-ink">
                     {entry.activity}
                   </h4>
 
                   {entry.details ? (
-                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#334e73] dark:text-[#c2d4ee]">
+                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-2">
                       {entry.details}
                     </p>
                   ) : null}
 
                   {entry.note ? (
-                    <p className="mt-2 rounded-xl bg-[#eef4fc] px-3 py-2 text-xs text-[#334e73] dark:bg-[#0b1933] dark:text-[#c2d4ee]">
+                    <p className="mt-2 rounded-xl bg-canvas-tint px-3 py-2 text-xs text-ink-2">
                       <strong>หมายเหตุ:</strong> {entry.note}
                     </p>
                   ) : null}
@@ -511,12 +511,11 @@ export function TeachingLogDashboard({
 
               {/* Auto-matched Day Photos */}
               {selectedDayEntries.some((e) => e.photoFilenames.length > 0) ? (
-                <div className="rounded-2xl border border-[#1652b8]/16 bg-[#f2f7ff]/85 p-4 dark:border-sky-300/20 dark:bg-[#0e2245]/85">
+                <div className="rounded-2xl border border-hairline-strong/50 bg-ice/45 p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-[#0e2a5c] dark:text-[#f2f6fc]">
+                    <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-ink">
                       <Camera
-                        className="h-3.5 w-3.5 text-[#1652b8] dark:text-[#64b2f6]"
-                        aria-hidden="true"
+                        className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true"
                       />
                       ภาพถ่ายประกอบประจำวัน
                     </span>
@@ -529,7 +528,7 @@ export function TeachingLogDashboard({
                             .getElementById('weekly-photo-archive')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="font-display text-xs font-semibold text-[#1652b8] hover:underline dark:text-[#64b2f6]"
+                        className="font-display text-xs font-semibold text-accent hover:underline"
                       >
                         ดูทั้งหมดใน {matchedWeekForSelectedDay.label}
                       </button>
@@ -539,8 +538,8 @@ export function TeachingLogDashboard({
                   {matchedWeekForSelectedDay &&
                   loadingWeek === matchedWeekForSelectedDay.week ? (
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="aspect-[4/3] animate-pulse rounded-xl bg-[#dce9fa] dark:bg-[#173363]" />
-                      <div className="aspect-[4/3] animate-pulse rounded-xl bg-[#dce9fa] dark:bg-[#173363]" />
+                      <div className="aspect-[4/3] animate-pulse rounded-xl bg-ice" />
+                      <div className="aspect-[4/3] animate-pulse rounded-xl bg-ice" />
                     </div>
                   ) : matchedDayPhotos.length > 0 ? (
                     <div className="grid grid-cols-2 gap-2.5">
@@ -555,7 +554,7 @@ export function TeachingLogDashboard({
                               selectedDayEntries[0]?.displayThai ?? '',
                             )
                           }
-                          className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-[#0e2a5c]/12 bg-white dark:border-sky-200/18 dark:bg-[#102447]"
+                          className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-hairline bg-ice"
                         >
                           <DriveImage
                             src={photo.thumbnailUrl}
@@ -566,7 +565,7 @@ export function TeachingLogDashboard({
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#526c8f] dark:text-[#96b0d2]">
+                    <p className="text-xs text-ink-3">
                       อ้างอิงไฟล์:{' '}
                       {selectedDayEntries
                         .flatMap((e) => e.photoFilenames)
@@ -583,17 +582,17 @@ export function TeachingLogDashboard({
                       .getElementById('weekly-photo-archive')
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="btn-cdti-glass inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display text-xs font-semibold"
+                  className="btn-glass inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 font-display text-xs font-semibold"
                 >
                   <FolderOpen
-                    className="h-4 w-4 text-[#1652b8] dark:text-[#64b2f6]"
-                    aria-hidden="true"
+                    className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true"
                   />
                   เปิดดูภาพทั้งหมดของ {matchedWeekForSelectedDay.label}
                 </button>
               ) : null}
             </div>
           )}
+          </div>
         </div>
       </section>
 
@@ -615,18 +614,17 @@ export function TeachingLogDashboard({
       <section className="glass-pane rounded-3xl p-5 sm:p-8">
         <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <h3 className="font-display text-xl font-bold text-[#0b1f44] dark:text-[#f2f6fc] sm:text-2xl">
+            <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
               ตารางบันทึกการปฏิบัติงานทั้งหมด
             </h3>
-            <p className="mt-1 text-sm text-[#526c8f] tabular-nums dark:text-[#96b0d2]">
+            <p className="mt-1 text-sm text-ink-3 tabular-nums">
               แสดง {filteredTimelineEntries.length} จาก {semesterEntries.length} รายการ (คลิกแถวใดก็ได้เพื่อดูบนปฏิทิน)
             </p>
           </div>
 
           <div className="relative w-full lg:w-80">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#526c8f] dark:text-[#96b0d2]"
-              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" strokeWidth={1.75} aria-hidden="true"
             />
             <input
               type="search"
@@ -634,7 +632,7 @@ export function TeachingLogDashboard({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหากิจกรรม วิชา หรือวันที่..."
               aria-label="ค้นหาบันทึกการฝึกสอน"
-              className="w-full rounded-full border border-[#0e2a5c]/15 bg-white/85 py-2.5 pl-10 pr-4 text-sm text-[#0b1f44] placeholder:text-[#6b82a1] focus:border-[#1652b8] focus:outline-none dark:border-sky-200/18 dark:bg-[#102447]/85 dark:text-[#f2f6fc] dark:placeholder:text-[#8ea7c9] dark:focus:border-[#64b2f6]"
+              className="w-full rounded-full min-h-11 border border-hairline bg-pane-strong py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
             />
           </div>
         </div>
@@ -646,8 +644,8 @@ export function TeachingLogDashboard({
             onClick={() => setCategoryFilter('all')}
             className={`rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors ${
               categoryFilter === 'all'
-                ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white dark:border-[#1652b8] dark:bg-[#1652b8]'
-                : 'border-[#0e2a5c]/14 bg-white/80 text-[#334e73] hover:border-[#1652b8]/35 dark:border-sky-200/15 dark:bg-[#102447]/75 dark:text-[#c2d4ee] dark:hover:border-sky-300/40'
+                ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
+                : 'border-hairline bg-pane text-ink-2 hover:border-hairline-strong'
             }`}
           >
             ทุกหมวด ({semesterEntries.length})
@@ -661,13 +659,13 @@ export function TeachingLogDashboard({
               onClick={() => setCategoryFilter(cat)}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors tabular-nums ${
                 categoryFilter === cat
-                  ? 'border-[#0e2a5c] bg-[#0e2a5c] text-white dark:border-[#1652b8] dark:bg-[#1652b8]'
-                  : 'border-[#0e2a5c]/14 bg-white/80 text-[#334e73] hover:border-[#1652b8]/35 dark:border-sky-200/15 dark:bg-[#102447]/75 dark:text-[#c2d4ee] dark:hover:border-sky-300/40'
+                  ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
+                  : 'border-hairline bg-pane text-ink-2 hover:border-hairline-strong'
               }`}
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  categoryFilter === cat ? 'bg-[#f0b429]' : CATEGORY_META[cat].dotClass
+                  categoryFilter === cat ? 'bg-gold' : CATEGORY_META[cat].dotClass
                 }`}
               />
               {CATEGORY_META[cat].shortLabel} ({stats.counts[cat]})
@@ -677,11 +675,11 @@ export function TeachingLogDashboard({
 
         {/* Responsive Records List */}
         {filteredTimelineEntries.length === 0 ? (
-          <div className="rounded-2xl border border-[#0e2a5c]/10 bg-white/65 py-10 text-center text-sm text-[#526c8f] dark:border-sky-200/12 dark:bg-[#102447]/60 dark:text-[#96b0d2]">
+          <div className="rounded-2xl border border-hairline bg-pane-quiet py-10 text-center text-sm text-ink-3">
             ไม่พบรายการที่ตรงกับคำค้นหาหรือตัวกรองที่เลือก
           </div>
         ) : (
-          <div className="max-h-[540px] divide-y divide-[#0e2a5c]/10 overflow-y-auto rounded-2xl border border-[#0e2a5c]/10 bg-white/75 dark:divide-sky-200/10 dark:border-sky-200/12 dark:bg-[#0d1f3e]/80">
+          <div className="max-h-[540px] divide-y divide-hairline overflow-y-auto rounded-2xl border border-hairline bg-pane-strong">
             {filteredTimelineEntries.map((entry) => {
               const isSelected = selectedDateIso === entry.dateIso;
               return (
@@ -691,30 +689,30 @@ export function TeachingLogDashboard({
                   onClick={() => handleJumpToDate(entry)}
                   className={`grid w-full grid-cols-1 gap-2 px-4 py-3.5 text-left transition-colors sm:grid-cols-12 sm:items-start sm:gap-4 ${
                     isSelected
-                      ? 'bg-[#eaf3ff] dark:bg-[#163466]'
-                      : 'hover:bg-[#f4f8ff] dark:hover:bg-[#122a54]'
+                      ? 'bg-ice/70'
+                      : 'hover:bg-ice/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 sm:col-span-3 sm:block">
-                    <span className="font-display text-sm font-bold text-[#0b1f44] tabular-nums dark:text-[#f2f6fc]">
+                    <span className="font-display text-sm font-bold text-ink tabular-nums">
                       {entry.displayThai}
                     </span>
-                    <span className="block text-xs text-[#526c8f] dark:text-[#8ea7c9]">
+                    <span className="block text-xs text-ink-3">
                       เทอม {entry.semester}
                     </span>
                   </div>
 
                   <div className="sm:col-span-6">
-                    <p className="font-display text-sm font-semibold text-[#0b1f44] dark:text-[#f2f6fc]">
+                    <p className="font-display text-sm font-semibold text-ink">
                       {entry.activity}
                     </p>
                     {entry.details ? (
-                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#526c8f] dark:text-[#9cb4d4]">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-ink-3">
                         {entry.details}
                       </p>
                     ) : null}
                     {entry.note ? (
-                      <p className="mt-1 text-xs text-[#7a5200] dark:text-[#fde68a]">
+                      <p className="mt-1 text-xs text-gold-ink">
                         หมายเหตุ: {entry.note}
                       </p>
                     ) : null}
@@ -727,8 +725,8 @@ export function TeachingLogDashboard({
                       {CATEGORY_META[entry.category].shortLabel}
                     </span>
                     {entry.photoFilenames.length > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#1652b8]/20 bg-white px-2 py-0.5 text-[11px] font-medium text-[#1652b8] tabular-nums dark:border-sky-300/25 dark:bg-[#102447] dark:text-[#64b2f6]">
-                        <Camera className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-hairline-strong bg-pane-strong px-2 py-0.5 text-[11px] font-medium text-accent tabular-nums">
+                        <Camera className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
                         {entry.photoFilenames.length}
                       </span>
                     ) : null}

@@ -59,7 +59,7 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={active.caption}
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0b1f44]/85 p-4 backdrop-blur-xl sm:p-6"
+      className="lightbox-enter fixed inset-0 z-50 flex flex-col justify-between bg-[#0b1f44]/85 p-4 backdrop-blur-xl sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -82,9 +82,9 @@ export function ImageLightbox({
               href={active.viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 min-h-11 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
             >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               เปิดต้นฉบับ
             </a>
           ) : null}
@@ -92,9 +92,9 @@ export function ImageLightbox({
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่างแสดงภาพ"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white transition-colors hover:bg-white/25"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/12 text-white transition-colors hover:bg-white/25"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -110,7 +110,7 @@ export function ImageLightbox({
             aria-label="ภาพก่อนหน้า"
             className="absolute left-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-[#1652b8] sm:left-2"
           >
-            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+            <ChevronLeft className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </button>
         ) : null}
 
@@ -132,7 +132,7 @@ export function ImageLightbox({
             aria-label="ภาพถัดไป"
             className="absolute right-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0b1f44]/70 text-white backdrop-blur-md transition-colors hover:bg-[#1652b8] sm:right-2"
           >
-            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+            <ChevronRight className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </button>
         ) : null}
       </div>
