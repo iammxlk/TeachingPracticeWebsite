@@ -608,7 +608,7 @@ export function TeachingLogDashboard({
 
       {/* Weekly Google Drive Photo Gallery */}
       <section id="weekly-photo-archive" className="relative isolate scroll-mt-24">
-        <EvidenceField side="right" className="-inset-x-6 -bottom-10 top-10" />
+        <EvidenceField side="right" className="inset-x-0 -bottom-10 top-10" />
         <WeeklyGalleryPanel
           weeks={semesterWeeks}
           selectedWeek={selectedWeek}

@@ -139,7 +139,7 @@ export default function HomePage() {
 
       {/* 2. Evidence directory */}
       <section className="relative isolate mt-20 sm:mt-24">
-        <EvidenceField side="left" className="-inset-x-6 -bottom-10 top-16" />
+        <EvidenceField side="left" className="inset-x-0 -bottom-10 top-16" />
         <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             สารบัญหลักฐานการฝึกประสบการณ์
@@ -288,7 +288,7 @@ export default function HomePage() {
 
       {/* 4. Practicum galleries */}
       <section className="relative isolate mt-20 sm:mt-24">
-        <EvidenceField side="right" className="-inset-x-6 -bottom-10 top-16" />
+        <EvidenceField side="right" className="inset-x-0 -bottom-10 top-16" />
         <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             ประมวลภาพการฝึกสอน

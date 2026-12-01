@@ -87,12 +87,12 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
 
       {/* Individual lesson plans: one glass panel, cells divided by hairlines */}
       <div className="relative isolate">
-      <EvidenceField side="left" className="-inset-x-6 -bottom-10 -top-6" />
+      <EvidenceField side="left" className="inset-x-0 -bottom-10 -top-6" />
       <div className="glass-pane grid grid-cols-1 overflow-hidden rounded-3xl sm:grid-cols-2">
         {units.map((unit) => (
           <div
             key={unit.id}
-            className={`block-cell flex items-center gap-4 p-5 transition-colors duration-300 hover:bg-pane-strong ${
+            className={`block-cell flex flex-wrap items-center gap-x-4 gap-y-3 p-5 transition-colors duration-300 hover:bg-pane-strong ${
               unit.isProject ? 'bg-gold-soft/60' : ''
             }`}
           >
@@ -110,14 +110,14 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
               )}
             </span>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[12rem] flex-1">
               <h4 className="font-display text-base font-bold leading-[1.35] text-ink">
                 {unit.title}
               </h4>
               <p className="mt-0.5 text-sm text-ink-3">{unit.subtitle}</p>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="ml-auto flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() =>
