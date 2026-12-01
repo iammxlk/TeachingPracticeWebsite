@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { DriveImage } from '@/components/DriveImage';
+import { EvidenceField } from '@/components/EvidenceField';
 import { GlassTileBackdrop } from '@/components/GlassTileBackdrop';
 import { HomeGalleries } from '@/components/HomeGalleries';
 import { Reveal } from '@/components/motion/Reveal';
@@ -107,7 +108,7 @@ export default function HomePage() {
 
           {/* Portrait seated on the lower-right steps */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:items-end lg:justify-end">
-            <figure className="portrait-frame w-52 sm:w-72 lg:w-80">
+            <figure className="portrait-frame w-56 sm:w-72 lg:w-80">
               <div className="aspect-square overflow-hidden rounded-[1.1rem]">
                 <DriveImage
                   fileId={student.portraitId}
@@ -117,7 +118,7 @@ export default function HomePage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-2.5 flex items-center justify-between gap-2 px-1.5 pb-0.5 text-xs">
+              <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-1.5 pb-0.5 text-xs [&>span]:whitespace-nowrap">
                 <span className="font-display font-semibold text-ink">
                   {student.academicYearLabel}
                 </span>
@@ -129,7 +130,7 @@ export default function HomePage() {
             </figure>
           </div>
 
-          <CoordRow
+          <CoordRow onGlass
             items={[`Semester 1–2 / ${academicYear}`, 'W01–W48', 'CDTI · Bangkok']}
             className="order-3 lg:col-span-12"
           />
@@ -137,7 +138,8 @@ export default function HomePage() {
       </section>
 
       {/* 2. Evidence directory */}
-      <section className="mt-20 sm:mt-24">
+      <section className="relative isolate mt-20 sm:mt-24">
+        <EvidenceField side="left" className="-inset-x-6 -bottom-10 top-16" />
         <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             สารบัญหลักฐานการฝึกประสบการณ์
@@ -155,12 +157,9 @@ export default function HomePage() {
               className="glass-pane glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-6">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cobalt text-white shadow-[0_10px_20px_-10px_rgba(22,82,184,0.7)]">
                     <CalendarCheck2 className="h-6 w-6" {...ICON} />
-                  </span>
-                  <span className="chip-outline !min-h-0 !py-1 text-xs whitespace-nowrap">
-                    เชื่อมต่อ Google Sheet & Drive สด
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-bold leading-[1.3] text-ink sm:text-2xl">
@@ -170,6 +169,9 @@ export default function HomePage() {
                 <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-ink-2 sm:text-base">
                   ปฏิทินสถิติการปฏิบัติงานครบทั้งภาคเรียนที่ 1 และ 2/2569 แยกหมวดหมู่กิจกรรมอัตโนมัติ พร้อมจับคู่ภาพถ่ายจากโฟลเดอร์ Google Drive ครบทั้ง 48 สัปดาห์
                 </p>
+                <span className="chip-outline mt-4 !min-h-0 !py-1 text-xs">
+                  เชื่อมต่อ Google Sheet & Drive สด
+                </span>
               </div>
               <div className="flex items-end justify-between gap-4">
                 <span className="inline-flex items-center gap-2 font-display text-sm font-semibold text-accent">
@@ -188,12 +190,9 @@ export default function HomePage() {
               className="glass-pane glass-pane-interactive flex h-full flex-col justify-between gap-8 rounded-3xl p-7 sm:p-9"
             >
               <div>
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-6">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-gold/45 bg-gold-soft text-gold-ink">
                     <BookOpen className="h-6 w-6" {...ICON} />
-                  </span>
-                  <span className="chip-outline chip-outline--gold !min-h-0 !py-1 text-xs whitespace-nowrap tabular-nums">
-                    รหัสวิชา 21901-2002 · 8 เล่ม + รวมเล่ม
                   </span>
                 </div>
                 <h3 className="font-display text-xl font-bold leading-[1.3] text-ink sm:text-2xl">
@@ -203,6 +202,9 @@ export default function HomePage() {
                 <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
                   รวมเอกสารแผนการสอนฉบับสมบูรณ์ หน่วยที่ 1.1–3.2 และแผนมินิโปรเจกต์นักเรียน พร้อมตัวอ่านไฟล์ PDF ในเว็บทันที
                 </p>
+                <span className="chip-outline chip-outline--gold mt-4 !min-h-0 !py-1 text-xs tabular-nums">
+                  รหัสวิชา 21901-2002 · 8 เล่ม + รวมเล่ม
+                </span>
               </div>
               <span className="inline-flex items-center gap-2 font-display text-sm font-semibold text-ink">
                 เปิดคลังแผนการสอน
@@ -285,7 +287,8 @@ export default function HomePage() {
       </Reveal>
 
       {/* 4. Practicum galleries */}
-      <section className="mt-20 sm:mt-24">
+      <section className="relative isolate mt-20 sm:mt-24">
+        <EvidenceField side="right" className="-inset-x-6 -bottom-10 top-16" />
         <Reveal variant="fade" className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <h2 className="font-display text-2xl font-bold leading-[1.25] text-ink sm:text-3xl">
             ประมวลภาพการฝึกสอน

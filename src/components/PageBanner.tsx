@@ -43,7 +43,7 @@ export function PageBanner({ title, description, icon: Icon, coords, children }:
           </div>
         </div>
 
-        <CoordRow items={coords} />
+        <CoordRow onGlass items={coords} />
       </div>
     </section>
   );

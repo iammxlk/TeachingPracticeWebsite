@@ -43,10 +43,7 @@ export default function ResearchPage() {
               href="/teaching-log"
               className="btn-glass inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold"
             >
-              <CalendarCheck2
-                className="h-4 w-4 text-accent"
-                aria-hidden="true"
-              />
+              <CalendarCheck2 className="h-4 w-4 text-accent" strokeWidth={1.75} aria-hidden="true" />
               ดูบันทึกการฝึกสอน
             </Link>
           </div>

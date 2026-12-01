@@ -3,6 +3,14 @@
 import { buildStaircase, type FacadeColumns, type TileCell } from '@/lib/tile-pattern';
 import { usePointerLight } from '@/components/motion/usePointerLight';
 
+type CourseCell = 'clear' | 'sky' | 'gold' | null;
+
+/** Phone-only course behind the hero portrait, top row first. */
+const PHONE_COURSE: CourseCell[][] = [
+  [null, null, null, null, 'clear', 'gold'],
+  ['sky', null, null, 'clear', 'gold', 'gold'],
+];
+
 interface GlassTileBackdropProps {
   variant?: 'hero' | 'banner' | 'subtle';
   className?: string;
@@ -77,8 +85,26 @@ export function GlassTileBackdrop({
         <TileGrid cells={buildStaircase(variant, narrow)} cols={narrow} className="grid sm:hidden" />
       </div>
 
+
       <div className="facade-light" />
       <div className="facade-veil absolute inset-0" />
+
+      {variant === 'hero' ? (
+        // Phones: a short stepped course rising from the lower right behind
+        // the portrait, so the facade is present in the first viewport. It sits
+        // above the veil: it only crosses the portrait band, never text.
+        <div className="facade-phone-course absolute inset-x-0 grid grid-cols-6 sm:hidden">
+          {PHONE_COURSE.flatMap((row, r) =>
+            row.map((tint, c) =>
+              tint ? (
+                <div key={`p-${r}-${c}`} className="glass-tile aspect-square" data-tint={tint === 'clear' ? undefined : tint} />
+              ) : (
+                <div key={`p-${r}-${c}`} className="aspect-square" />
+              ),
+            ),
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

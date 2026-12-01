@@ -13,6 +13,7 @@ import {
 import { ActivityCalendar } from '@/components/ActivityCalendar';
 import { CountUp } from '@/components/motion/CountUp';
 import { DriveImage } from '@/components/DriveImage';
+import { EvidenceField } from '@/components/EvidenceField';
 import { ImageLightbox, type LightboxItem } from '@/components/ImageLightbox';
 import { WeeklyGalleryPanel } from '@/components/WeeklyGalleryPanel';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -492,18 +493,17 @@ export function TeachingLogDashboard({
                   key={entry.id}
                   className="rounded-2xl border border-hairline bg-pane-strong p-4"
                 >
+                  <h4 className="font-display text-base font-bold leading-[1.35] text-ink">
+                    {entry.activity}
+                  </h4>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-display text-xs font-semibold ${CATEGORY_META[entry.category].pillClass}`}
+                    className={`mt-2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-display text-xs font-semibold ${CATEGORY_META[entry.category].pillClass}`}
                   >
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${CATEGORY_META[entry.category].dotClass}`}
                     />
                     {CATEGORY_META[entry.category].label}
                   </span>
-
-                  <h4 className="mt-2.5 font-display text-base font-bold text-ink">
-                    {entry.activity}
-                  </h4>
 
                   {entry.details ? (
                     <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-2">
@@ -607,7 +607,8 @@ export function TeachingLogDashboard({
       </section>
 
       {/* Weekly Google Drive Photo Gallery */}
-      <section id="weekly-photo-archive" className="scroll-mt-24">
+      <section id="weekly-photo-archive" className="relative isolate scroll-mt-24">
+        <EvidenceField side="right" className="-inset-x-6 -bottom-10 top-10" />
         <WeeklyGalleryPanel
           weeks={semesterWeeks}
           selectedWeek={selectedWeek}
