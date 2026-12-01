@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T16:40:00+07:00",
+  "generatedAt": "2026-12-01T19:00:00+07:00",
   "title": "Design System: Teaching Practice Portfolio — CDTI Frosted-Tile",
   "extensions": {
     "colorMeta": {
@@ -308,6 +308,11 @@
         "role": "neutral",
         "displayName": "Navy Clear Frost Hover",
         "canonical": "rgba(18, 39, 76, 0.72)"
+      },
+      "wipe-gold": {
+        "role": "tertiary",
+        "displayName": "Route-Wipe Gold Foot (literal, wipe gradient only)",
+        "canonical": "#c99520"
       }
     },
     "typographyMeta": {
@@ -405,6 +410,36 @@
         "name": "coord-plate",
         "value": "none; 1px hairline border + backdrop-filter blur(12px) on pane-strong",
         "purpose": "Frosted plate under coordinate rows on facade glass."
+      },
+      {
+        "name": "schedule-lens",
+        "value": "inset 1.5px 1.5px 0 var(--tile-specular), 0 0 0 4px rgba(255, 255, 255, 0.35), 0 22px 40px -16px rgba(14, 42, 92, 0.55)",
+        "purpose": "Glass magnifier rim, ring and drop."
+      },
+      {
+        "name": "eval-seal",
+        "value": "0 0 0 3px var(--pane-strong), 0 0 0 5px var(--gold), 0 14px 26px -12px rgba(14, 42, 92, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
+        "purpose": "Double ring (frost then gold) and navy drop on the evaluation seal."
+      },
+      {
+        "name": "roadmap-node-lit",
+        "value": "0 0 0 4px rgba(240, 180, 41, 0.25), 0 0 22px rgba(240, 180, 41, 0.6)",
+        "purpose": "Gold glow on a lit roadmap node."
+      },
+      {
+        "name": "roadmap-orb",
+        "value": "0 0 0 6px rgba(240, 180, 41, 0.18), 0 0 30px 8px rgba(240, 180, 41, 0.45)",
+        "purpose": "Halo on the travelling roadmap orb."
+      },
+      {
+        "name": "roadmap-fill-glow",
+        "value": "0 0 18px rgba(240, 180, 41, 0.45)",
+        "purpose": "Glow along the lit roadmap fill."
+      },
+      {
+        "name": "tilt-holo",
+        "value": "calc(var(--px) * -18px) calc(20px + var(--py) * -10px) 44px -18px rgba(14, 42, 92, 0.45)",
+        "purpose": "Pointer-following drop under the tilting ID card."
       }
     ],
     "motion": [
@@ -462,6 +497,91 @@
         "name": "reduced-motion",
         "value": "animation and transition 0.01ms; pointer light disabled",
         "purpose": "prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "ease-stamp",
+        "value": "cubic-bezier(0.3, 1.7, 0.5, 1)",
+        "purpose": "The only overshoot in the system: the evaluation seal stamp."
+      },
+      {
+        "name": "route-wipe",
+        "value": "6 panels scaleY 1 to 0 from top, 0.72s ease-expo, 45ms stagger",
+        "purpose": "Client navigation only, never first load."
+      },
+      {
+        "name": "route-enter",
+        "value": "0.85s ease-expo, 0.12s delay; from opacity 0, translateY 28px, rotateX 5deg at perspective 1400px",
+        "purpose": "New page settling in behind the wipe."
+      },
+      {
+        "name": "theme-sweep",
+        "value": "clip-path circle from the toggle, 0.8s ease-expo via startViewTransition",
+        "purpose": "Theme change; instant fallback without View Transitions or under reduced motion."
+      },
+      {
+        "name": "tile-rise",
+        "value": "1s ease-expo; from translate3d(0,54px,0) rotateX(-72deg) scale(0.92), perspective 1100px, stagger --ti by column and row",
+        "purpose": "Hero and banner facade assembly on load."
+      },
+      {
+        "name": "line-rise",
+        "value": "0.95s ease-expo; from translateY 0.5em rotateX(-60deg), perspective 700px, 110ms apart",
+        "purpose": "Hero headline lines tipping up."
+      },
+      {
+        "name": "depth-layer",
+        "value": "translate +-14px x / +-10px y against the pointer, 1.1s ease-expo",
+        "purpose": "Hero portrait parallax across its section."
+      },
+      {
+        "name": "float-soft",
+        "value": "translate 0 to -8px, 7s ease-in-out infinite",
+        "purpose": "Hero portrait float; the only loop."
+      },
+      {
+        "name": "tilt-3d",
+        "value": "rotateX +-3.5deg, rotateY +-4.5deg, lift 3px, perspective 1100px",
+        "purpose": "Featured home panes toward the pointer."
+      },
+      {
+        "name": "tilt-holo",
+        "value": "rotateX +-9deg, rotateY +-11deg, perspective 900px, 0.7s ease-expo; glare to 0.9 opacity over 0.5s",
+        "purpose": "Profile ID card with holographic glare."
+      },
+      {
+        "name": "reveal-deal",
+        "value": "from translate3d(0,-26px,0) rotateX(42deg) rotate(-2.5deg), perspective 900px",
+        "purpose": "Lesson booklets dealt onto the panel."
+      },
+      {
+        "name": "reveal-stamp",
+        "value": "from scale(2) rotate(-30deg); transform 0.62s ease-stamp, opacity 0.2s",
+        "purpose": "Evaluation seal pressing in."
+      },
+      {
+        "name": "flip-grid",
+        "value": "0.6s ease-expo from rotateX(-85deg) translateY -8px, perspective 900px, 11ms per index, fill-mode backwards",
+        "purpose": "Calendar days and weekly photos turning over after the visitor's own change; keeps the selected-day scale."
+      },
+      {
+        "name": "schedule-lens",
+        "value": "opacity 0.25s, scale 0.6 to 1 over 0.35s ease-expo; 2.2x zoom",
+        "purpose": "Timetable magnifier on fine pointers."
+      },
+      {
+        "name": "scroll-parallax",
+        "value": "animation-timeline view(): evidence course +60px to -60px, evidence glow -30px to +30px (range cover); hero backlit field 0 to 40px (range exit)",
+        "purpose": "Scroll depth; only with @supports and no reduced-motion preference."
+      },
+      {
+        "name": "roadmap",
+        "value": "fill scaleY by scroll progress (reading line 60% vh); node ripple 1.2s scale 0.5 to 2.4; digit reels 1.3s, 90ms per digit; blocks 0.8s, 110ms per block; unlit cards 0.28 opacity, rotateY 10deg",
+        "purpose": "Scroll-lit history road; complete at page end, in print, without JS and under reduced motion."
+      },
+      {
+        "name": "reduced-motion-depth",
+        "value": "route wipe hidden; float-soft off; depth-layer, tilt-3d and tilt-holo transforms removed",
+        "purpose": "Reduced-motion handling for the depth layer."
       }
     ],
     "breakpoints": [
@@ -587,6 +707,46 @@
       "description": "Evidence Field variant held inside the weekly photo archive pane: header band only (h-44 / sm:h-40), 30px course (22px on phones), own unmasked gold and sky glow, contained by the pane's overflow-hidden.",
       "html": "<div class=\"ds-arch\"><div class=\"ds-arch-field\"><div class=\"ds-arch-glow\"></div><div class=\"ds-arch-course\"><b></b><b></b><b></b><b></b><i class=\"g\"></i><i class=\"g\"></i><b></b><b></b><b></b><i class=\"g\"></i><i class=\"g\"></i><i class=\"g\"></i><b></b><i class=\"s\"></i><i class=\"s\"></i><i class=\"g\"></i><i class=\"g\"></i><i class=\"g\"></i><i class=\"s\"></i><i class=\"s\"></i><i class=\"s\"></i><i class=\"g\"></i><i class=\"g\"></i><i class=\"g\"></i></div></div><div class=\"ds-arch-head\"><strong>คลังภาพรายสัปดาห์</strong><span class=\"ds-arch-chip\">W01–W48</span></div></div>",
       "css": ".ds-arch { position: relative; isolation: isolate; overflow: hidden; padding: 32px; border-radius: 24px; background: rgba(255,255,255,0.58); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(22px) saturate(165%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), inset 0 1px 0 rgba(255,255,255,0.9); } .ds-arch-field { position: absolute; left: 0; right: 0; top: 0; height: 10rem; z-index: -1; pointer-events: none; } .ds-arch-glow { position: absolute; inset: 0; background: radial-gradient(34% 90% at 70% 40%, rgba(240,180,41,0.34) 0%, transparent 72%), radial-gradient(28% 80% at 92% 20%, rgba(52,152,240,0.3) 0%, transparent 72%); } .ds-arch-course { position: absolute; right: 30%; bottom: 18%; display: grid; grid-template-columns: repeat(6, 30px); } .ds-arch-course i { width: 30px; height: 30px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.5); background: linear-gradient(145deg, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0.2) 55%, rgba(255,255,255,0.36) 100%); backdrop-filter: blur(18px) saturate(145%); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.68), inset -1.5px -1.5px 4px rgba(14,42,92,0.08), 0 6px 16px -10px rgba(14,42,92,0.14); } .ds-arch-course i.s { background-color: rgba(52,152,240,0.12); } .ds-arch-course i.g { background-color: rgba(240,180,41,0.18); } .ds-arch-course b { width: 30px; height: 30px; } .ds-arch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 96px; } .ds-arch-head strong { font-family: Prompt, sans-serif; font-size: 22px; font-weight: 700; color: var(--ink, #0b1f44); } .ds-arch-chip { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; border: 1px solid var(--hairline-strong, rgba(22,82,184,0.34)); border-radius: 9999px; background: var(--pane-quiet, rgba(255,255,255,0.56)); font-family: Prompt, sans-serif; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink, #0b1f44); } @media (max-width: 639px) { .ds-arch-field { height: 11rem; } .ds-arch-course { right: 6%; bottom: 8%; grid-template-columns: repeat(6, 22px); } .ds-arch-course i, .ds-arch-course b { width: 22px; height: 22px; } }"
+    },
+    {
+      "name": "Route Wipe",
+      "kind": "custom",
+      "refersTo": "route-wipe-panel",
+      "description": "Six navy-cobalt-gold glass panels scale up off the screen on client navigation (0.72s, 45ms stagger).",
+      "html": "<div class=\"ds-wipe\"><span></span><span></span><span></span><span></span><span></span><span></span></div>",
+      "css": ".ds-wipe { position: relative; height: 200px; display: grid; grid-template-columns: repeat(6, 1fr); border-radius: 16px; overflow: hidden; background: var(--canvas, #f7f9fc); } .ds-wipe span { background: linear-gradient(180deg, var(--navy, #0e2a5c) 0%, var(--cobalt, #1652b8) 72%, #c99520 100%); border-right: 1px solid rgba(255,255,255,0.18); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.25); transform-origin: 50% 0; animation: ds-wipe 2.4s cubic-bezier(0.16,1,0.3,1) infinite alternate; } .ds-wipe span:nth-child(2){animation-delay:45ms} .ds-wipe span:nth-child(3){animation-delay:90ms} .ds-wipe span:nth-child(4){animation-delay:135ms} .ds-wipe span:nth-child(5){animation-delay:180ms} .ds-wipe span:nth-child(6){animation-delay:225ms} @keyframes ds-wipe { 0%,30% { transform: scaleY(1); } 70%,100% { transform: scaleY(0); } } @media (prefers-reduced-motion: reduce) { .ds-wipe span { animation: none; transform: scaleY(0); } }"
+    },
+    {
+      "name": "History Roadmap",
+      "kind": "custom",
+      "refersTo": "roadmap-track",
+      "description": "Scroll-lit glass road: gold gradient fill, travelling orb, gold nodes, rolling years, glass monuments by era, dimmed unlit cards.",
+      "html": "<div class=\"ds-road\"><div class=\"ds-road-track\"><div class=\"ds-road-fill\"></div><div class=\"ds-road-orb\"></div></div><div class=\"ds-road-stop lit\"><span class=\"ds-road-node\"></span><div class=\"ds-road-card\"><p class=\"ds-road-year\"><small>พ.ศ.</small>2498</p><p>ก่อตั้งโรงเรียนจิตรลดา</p></div></div><div class=\"ds-road-stop\"><span class=\"ds-road-node\"></span><div class=\"ds-road-card\"><p class=\"ds-road-year\"><small>พ.ศ.</small>2547</p><p>โรงเรียนจิตรลดาวิชาชีพ</p></div></div></div>",
+      "css": ".ds-road { position: relative; padding: 16px 0; --tx: 22px; } .ds-road-track { position: absolute; top: 0; bottom: 0; left: var(--tx); width: 6px; transform: translateX(-50%); border-radius: 9999px; background: var(--pane-strong, rgba(255,255,255,0.92)); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); box-shadow: inset 0 1px 2px rgba(14,42,92,0.12); } .ds-road-fill { position: absolute; inset: 0 0 50% 0; border-radius: inherit; background: linear-gradient(180deg, var(--sky, #3498f0), var(--cobalt, #1652b8) 45%, var(--gold, #f0b429)); box-shadow: 0 0 18px rgba(240,180,41,0.45); } .ds-road-orb { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle at 35% 30%, #fff 0 18%, rgba(255,255,255,0.6) 30%, #f0b429 62%, rgba(240,180,41,0) 72%); box-shadow: 0 0 0 6px rgba(240,180,41,0.18), 0 0 30px 8px rgba(240,180,41,0.45); } .ds-road-stop { position: relative; padding: 12px 0 12px calc(var(--tx) + 34px); } .ds-road-node { position: absolute; left: var(--tx); top: 2.4rem; width: 18px; height: 18px; border-radius: 50%; transform: translate(-50%,-50%); background: var(--pane-strong, rgba(255,255,255,0.92)); border: 2px solid var(--hairline-strong, rgba(22,82,184,0.34)); } .ds-road-stop.lit .ds-road-node { background: var(--gold, #f0b429); border-color: var(--pane-strong, #fff); box-shadow: 0 0 0 4px rgba(240,180,41,0.25), 0 0 22px rgba(240,180,41,0.6); } .ds-road-card { padding: 24px 28px; border-radius: 24px; background: var(--pane, rgba(255,255,255,0.78)); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(20px) saturate(145%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), inset 0 1px 0 rgba(255,255,255,0.9); font-family: Sarabun, sans-serif; color: var(--ink-2, #334e73); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); } .ds-road-card p { margin: 0; } .ds-road-stop:not(.lit) .ds-road-card { opacity: 0.28; transform: perspective(1000px) translate3d(-18px,0,0) rotateY(10deg); } .ds-road-year { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px !important; font-family: Prompt, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent, #1652b8); } .ds-road-year small { font-size: 16px; font-weight: 600; color: var(--ink-3, #526c8f); }"
+    },
+    {
+      "name": "Evaluation Seal",
+      "kind": "custom",
+      "refersTo": "eval-seal",
+      "description": "Navy seal with gold icon and frost-then-gold double ring; enters with the stamp overshoot, the only overshoot in the system.",
+      "html": "<span class=\"ds-seal\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span>",
+      "css": ".ds-seal { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 16px; border-radius: 50%; color: var(--gold, #f0b429); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.28), transparent 55%), var(--navy, #0e2a5c); box-shadow: 0 0 0 3px var(--pane-strong, rgba(255,255,255,0.92)), 0 0 0 5px var(--gold, #f0b429), 0 14px 26px -12px rgba(14,42,92,0.6), inset 0 1px 0 rgba(255,255,255,0.3); transform: rotate(-12deg); animation: ds-stamp 0.62s cubic-bezier(0.3,1.7,0.5,1) both; } @keyframes ds-stamp { from { transform: scale(2) rotate(-30deg); opacity: 0; } to { transform: rotate(-12deg); opacity: 1; } } @media (prefers-reduced-motion: reduce) { .ds-seal { animation: none; } }"
+    },
+    {
+      "name": "Schedule Magnifier",
+      "kind": "custom",
+      "refersTo": "schedule-lens",
+      "description": "180px round glass lens at 2.2x that follows a fine pointer over the timetable.",
+      "html": "<div class=\"ds-lens-wrap\"><div class=\"ds-lens\"></div></div>",
+      "css": ".ds-lens-wrap { position: relative; height: 220px; border-radius: 16px; background: repeating-linear-gradient(0deg, var(--canvas-tint, #eef3fa) 0 27px, var(--hairline, rgba(14,42,92,0.1)) 27px 28px), repeating-linear-gradient(90deg, transparent 0 79px, var(--hairline, rgba(14,42,92,0.1)) 79px 80px); } .ds-lens { position: absolute; left: calc(50% - 90px); top: 20px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: var(--pane-strong, rgba(255,255,255,0.92)); box-shadow: inset 1.5px 1.5px 0 rgba(255,255,255,0.68), 0 0 0 4px rgba(255,255,255,0.35), 0 22px 40px -16px rgba(14,42,92,0.55); transform: scale(0.6); opacity: 0; transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-lens-wrap:hover .ds-lens { opacity: 1; transform: scale(1); }"
+    },
+    {
+      "name": "Holographic ID Card",
+      "kind": "card",
+      "refersTo": "roadmap-card",
+      "description": "Profile ID card that tilts toward the pointer (+-9/11deg) with a white, gold and sky holographic glare.",
+      "html": "<div class=\"ds-holo\"><strong>อนุพงศ์ พลายรักษา</strong><span>คอมพิวเตอร์ศึกษา มจพ.</span><i class=\"ds-holo-glare\"></i></div>",
+      "css": ".ds-holo { position: relative; display: flex; flex-direction: column; gap: 6px; width: 260px; padding: 24px; border-radius: 24px; background: var(--pane, rgba(255,255,255,0.78)); border: 1px solid var(--hairline, rgba(14,42,92,0.1)); backdrop-filter: blur(20px) saturate(145%); box-shadow: 0 18px 40px -22px rgba(14,42,92,0.16), inset 0 1px 0 rgba(255,255,255,0.9); font-family: Prompt, sans-serif; color: var(--ink, #0b1f44); overflow: hidden; transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), box-shadow 0.7s cubic-bezier(0.16,1,0.3,1); } .ds-holo strong { font-size: 18px; font-weight: 700; } .ds-holo span { font-size: 13px; color: var(--ink-3, #526c8f); } .ds-holo-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: overlay; background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.75) 38%, rgba(240,180,41,0.6) 46%, rgba(52,152,240,0.6) 54%, rgba(255,255,255,0.6) 62%, transparent 80%); background-size: 220% 220%; transition: opacity 0.5s ease; } .ds-holo:hover { transform: perspective(900px) rotateX(-6deg) rotateY(9deg); box-shadow: -12px 26px 44px -18px rgba(14,42,92,0.45); } .ds-holo:hover .ds-holo-glare { opacity: 0.9; } @media (prefers-reduced-motion: reduce) { .ds-holo:hover { transform: none; } }"
     }
   ],
   "narrative": {
@@ -598,7 +758,7 @@
       "Readability veils that clear the reading zone while the rest of the facade keeps glowing.",
       "Archivo semi-condensed uppercase tabular coordinate labels on bottom baselines, the only uppercase voice in the system.",
       "Full-perimeter hairlines, frosted blur, specular top rims, and diffuse navy-tinted shadows, never hard offsets.",
-      "One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. All of it switches off under reduced motion."
+      "One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. It is extended by a depth layer: route wipe, theme sweep, facade assembly, 3D tilt, flip grids, scroll parallax, and a lit history roadmap. All of it switches off under reduced motion."
     ],
     "rules": [
       {
@@ -640,6 +800,16 @@
         "name": "The No Offset Rule",
         "body": "No hard offset shadows (4px 4px 0), ever. Depth is blur, hairline, specular rim, and diffuse ambient.",
         "section": "elevation"
+      },
+      {
+        "name": "The One Overshoot Rule",
+        "body": "Everything eases out with --ease-expo. The single deliberate exception is the stamp reveal on the evaluation seal (cubic-bezier(0.3, 1.7, 0.5, 1)), because it is a physical stamp pressing down. No other element overshoots.",
+        "section": "motion"
+      },
+      {
+        "name": "The Depth Is Earned Rule",
+        "body": "3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, magnifier, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float.",
+        "section": "motion"
       }
     ],
     "dos": [
@@ -653,7 +823,8 @@
       "Do keep upcoming Semester 2/2569 and Research states quiet: glass-pane-quiet frost for panels, and a gold outline status chip on the research facade.",
       "Do pair every embedded Google Drive PDF modal with a direct \"เปิดในแท็บใหม่\" (open in new tab) button for mobile ergonomics.",
       "Do use lucide-react icons at stroke 1.75, marked aria-hidden.",
-      "Do animate with --ease-expo and honour reduced motion."
+      "Do animate with --ease-expo and honour reduced motion. Depth motion uses transform, opacity, or clip-path only, and every animated surface (roadmap, reveals, count-ups) must read complete in print, without JS, and under reduced motion.",
+      "Do give dense pills a hit-44 target, and keep the phone hero at or under 18 blurred tiles."
     ],
     "donts": [
       "Don't place uppercase kickers, eyebrows, or chips above headings. Uppercase belongs only to bottom-baseline coord labels.",
@@ -662,6 +833,8 @@
       "Don't lay saturated cobalt, sky, or gold as flat fills under body text.",
       "Don't let an evidence glow show past a pane's bottom edge as a halo. End the field inside its zone (bottom-6), or contain it inside the pane as the archive field does.",
       "Don't use Clear Frost (glass-pane--clear) on panes that have no EvidenceField behind them, and don't widen an evidence field past the container.",
+      "Don't use overshoot or spring easing anywhere except the evaluation stamp.",
+      "Don't play the route wipe on first load, or run flip grids and swap-ins on anything but the visitor's own change.",
       "Don't put filter on reveal wrappers or other ancestors of backdrop-filter panes.",
       "Don't build uniform equal-size card grids for the evidence directory. Use the featured 7/5 split and the hairline-divided block panel."
     ]

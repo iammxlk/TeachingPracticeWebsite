@@ -28,6 +28,7 @@ colors:
   tile-specular: "rgba(255, 255, 255, 0.68)"
   tile-shade: "rgba(14, 42, 92, 0.08)"
   footer-ground: "#0b1f44"
+  wipe-gold: "#c99520"
   dark-canvas: "#071226"
   dark-canvas-tint: "#0c1b36"
   dark-pane-solid: "#0f2142"
@@ -114,6 +115,14 @@ spacing:
   course-tile: "72px"
   course-tile-phone: "44px"
   title-min: "12rem"
+  hit-target: "44px"
+  lens: "180px"
+  roadmap-block: "40px"
+  roadmap-node: "18px"
+  roadmap-orb: "26px"
+  roadmap-track: "6px"
+  roadmap-track-x-phone: "22px"
+  seal: "52px"
   archive-course-tile: "30px"
   archive-course-tile-phone: "22px"
   archive-band: "11rem"
@@ -224,6 +233,48 @@ components:
     rounded: "{rounded.pill}"
     padding: "0 16px"
     height: "44px"
+  route-wipe-panel:
+    backgroundColor: "{colors.navy}"
+    height: "100vh"
+  schedule-lens:
+    backgroundColor: "{colors.pane-strong}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.lens}"
+  eval-seal:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.gold}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.seal}"
+  roadmap-card:
+    backgroundColor: "{colors.pane}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pane}"
+    padding: "24px 28px"
+  roadmap-track:
+    backgroundColor: "{colors.pane-strong}"
+    rounded: "{rounded.pill}"
+    width: "{spacing.roadmap-track}"
+  roadmap-node:
+    backgroundColor: "{colors.pane-strong}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.roadmap-node}"
+  roadmap-node-lit:
+    backgroundColor: "{colors.gold}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.roadmap-node}"
+  roadmap-orb:
+    backgroundColor: "{colors.gold}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.roadmap-orb}"
+  roadmap-year:
+    textColor: "{colors.accent}"
+    typography: "{typography.display}"
+  roadmap-block:
+    rounded: "{rounded.tile}"
+    height: "{spacing.roadmap-block}"
+  hit-44:
+    height: "{spacing.hit-target}"
+    width: "{spacing.hit-target}"
 ---
 
 # Design System: Teaching Practice Portfolio — CDTI Frosted-Tile
@@ -244,7 +295,7 @@ This world replaced the earlier "Daylight Glazier Archive" rendition, which had 
 - Readability veils that clear the reading zone while the rest of the facade keeps glowing.
 - Archivo semi-condensed uppercase tabular coordinate labels on bottom baselines, the only uppercase voice in the system.
 - Full-perimeter hairlines, frosted blur, specular top rims, and diffuse navy-tinted shadows, never hard offsets.
-- One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. All of it switches off under reduced motion.
+- One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. It is extended by a depth layer: route wipe, theme sweep, facade assembly, 3D tilt, flip grids, scroll parallax, and a lit history roadmap. All of it switches off under reduced motion.
 
 ## Colors
 
@@ -271,6 +322,7 @@ The palette is Chitralada Technology Institute's royal blue, sky, and gold, set 
 
 ### Documented exceptions
 - **Photo and modal scrims.** Literal navy scrims (`#0b1f44`, `#08152e`, and `#0e2a5c` at /85) appear only over photographs (gallery and school captions, the schedule zoom badge) and behind the image lightbox and the PDF modal. They must not invert in dark mode, so they stay literal and are not themed tokens.
+- **Route-wipe gold foot.** `wipe-gold` is a literal colour used only at the gold foot of the route-wipe panels' gradient (navy, then cobalt, then wipe-gold). It is deeper than `gold`, so the panels end in warm glass rather than a flat yellow band.
 - **Activity categories.** The teaching log's category colours (teaching, prep, activity, meeting `meeting-teal`, holiday, other) live in `CATEGORY_META` in `src/lib/teaching-log-parser.ts`, with paired dark variants. They are data colours for dots, pills, and bars only.
 
 **The Light-Behind-Glass Rule.** Saturated cobalt, sky, and gold appear as backlit fields, tile tints, spotlights, and small status marks. They are never large flat panels behind reading text. Reading surfaces stay frosted `pane` with `ink` text. The rule holds below the hero as well: evidence zones (the home directory, galleries, the weekly photo archive, lesson plans) sit on an `EvidenceField` (the weekly archive holds one inside its own pane), so their frosted panes always have real light behind them to frost. Those panes use Clear Frost so the light shows through.
@@ -305,7 +357,7 @@ The palette is Chitralada Technology Institute's royal blue, sky, and gold, set 
 Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutter-tablet` (from 640px), and `gutter-desktop` (from 1024px) side padding. A fixed `body::before` grid draws 1px `grid-line` columns aligned to that container: 4 columns on phones and 12 from 640px, capped at 1216px wide. It fades from full strength to transparent down the viewport.
 
 - **Hero facade (home, research):** A full-width `facade` frame on a 12-column grid. Copy takes the left 7 columns. The portrait in its bevel frame sits in the right 5, seated on the lower-right steps, and the coordinate row spans all 12 at the bottom. Phones stack the portrait first, then the headline and copy. Tile profile: 12 columns × 5 rows stepping 4-4-3-3-2-2-1-1-1-2-3-3, so the upper right stays open. Phones use 6 columns (4-3-2-1-2-3). Research uses the same facade with a centred veil.
-- **Phone hero course:** Below 640px, a 6-column × 2-row lit glass course rises from the lower right behind the portrait's lower edge (gold and clear tiles, one sky tile at the left). It has its own gold and sky light behind it. It sits *above* the veil, because it only crosses the portrait band and never crosses text. This keeps the facade visible in the phone's first viewport.
+- **Phone hero course:** Below 640px, a 6-column × 2-row lit glass course rises from the lower right behind the portrait's lower edge. It has three tiles: gold on top, then clear and gold below. It has its own gold and sky light behind it. The tile count is capped by the phone blur budget: the staircase plus this course must stay at or under 18 blurred tiles, and `tests/facade-budget.test.ts` enforces that. It sits *above* the veil, because it only crosses the portrait band and never crosses text. This keeps the facade visible in the phone's first viewport.
 - **Evidence zones:** The home directory, home galleries, and lesson plans each sit in a `relative isolate` section over an `EvidenceField`. The field sits at `inset-x-0` on the content column, never wider than the container, and ends at `bottom-6` inside the zone so no light reaches below the panes. A stepped glass course rises from one side (`course-tile` blocks, `course-tile-phone` on phones) and reads through the panes above it, which use Clear Frost. The teaching log's weekly photo archive is different: it holds an `archive-field` *inside* its own pane, in the header band.
 - **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
 - **Banner facade (every inner route):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. The icon plinth, `headline`, description at 65ch, and optional actions sit top-left. The coordinate row rests on the bottom edge.
@@ -387,6 +439,28 @@ A square photo inside a 10px bevelled glass block. The block layers the tile gra
 ### Signature Component: Footer Glass Course
 The footer is a navy ground (`footer-ground`, or `dark-footer-ground` in dark mode) with sky and gold glows. It is capped by a 12px course of glass blocks: a cobalt-to-sky-to-gold gradient cut into 24 blocks by white/45 joints, with an inset rim and an inset shade. Gold Prompt headings, footer chips, and a coordinate row at sky-200/60 close the page.
 
+### Signature Component: History Roadmap (`HistoryRoadmap`)
+The school route's history, set as a lit glass road.
+- **Track:** A `roadmap-track` rail in `pane-strong` with a hairline border, at the left on phones (`roadmap-track-x-phone`) and centred from 1024px. Stops alternate sides there, with a monument on the side opposite each card.
+- **Fill and orb:** As the visitor scrolls, measured against a reading line at 60% of viewport height, a gradient fill (sky, then cobalt, then gold, with a gold glow) scales down the rail. A glass orb with a white core and gold halo (`roadmap-orb`) travels with it.
+- **Nodes:** `roadmap-node` dots turn gold when lit (`roadmap-node-lit`, with a gold ring and glow) and ripple once, scaling 0.5 to 2.4 over 1.2s.
+- **Year numerals:** Prompt 800, `accent`, clamp 2.25–3.25rem, tabular, after a `ink-3` "พ.ศ." era label. They roll digit by digit on reels (1.3s, 90ms per digit).
+- **Monuments (from 1024px):** Each stop raises a monument of `glass-tile` blocks, `roadmap-block` tall. Era one has 2 blocks and each later era adds one (up to 5). Widths step down from the base by 26px (52px plus 26px per block above). The top block is tinted sky, cobalt, or gold by era. A gold-to-sky glow sits behind each monument. Blocks rise in 110ms apart.
+- **Cards:** `roadmap-card` frosted panes. Unlit cards dim to 0.28 opacity and turn 10deg rotateY away (mirrored on the right).
+- **Complete without motion:** At the end of the page, without JS, under reduced motion, and in print, every stop shows lit and every card and block sits in place.
+
+### Signature Component: Evaluation Seal
+A `seal` circle in navy with a gold lucide icon, a white highlight, a `pane-strong` ring inside a gold ring, and a navy drop. It sits at rest rotated -12deg and enters with the `stamp` reveal.
+
+### Signature Component: Holographic ID Card (`TiltHolo`)
+The profile identity card. It tilts deeply toward the pointer, its shadow follows the pointer, and a white, gold, and sky holographic glare (overlay blend) slides across it. At rest, and under reduced motion, it is flat.
+
+### Schedule Magnifier
+A round glass lens on the timetable image for fine pointers only. It is `lens` wide with a `pane-strong` fill, tile-bevel rim, and white/35 ring, and shows the timetable at 2.2× under the pointer. Touch devices keep the existing zoom and open-in-new-tab actions.
+
+### Tap targets (`hit-44`)
+Dense pills (nav links, calendar month pills, log filters) keep their visual size. An invisible centred layer extends their pointer and touch target to at least `hit-target` in both directions. `tests/tap-targets.test.ts` guards this.
+
 ### Coordinate Row (`CoordRow`)
 A row of `coord` items separated by 6px outlined squares. Used on the hero, every banner, featured panes, and the footer. With `onGlass`, which the hero and banners use, the row sits on a `coord-plate`.
 
@@ -398,6 +472,32 @@ A row of `coord` items separated by 6px outlined squares. Used on the hero, ever
 - **Swap-in:** Runs only after the visitor's own choice (month, day, week), never on load. The new content settles in from 6px. The selected calendar day scales to 1.04 and floods navy.
 - **Pointer light:** Only on fine-pointer devices with motion allowed. The facade light (560px) and the pane spotlight (640px) are fixed-size circles moved by transform from `--mx`/`--my`, so pointer moves only composite. Tile drift reads `--px`/`--py`.
 - **Reduced motion:** Every animation and transition drops to 0.01ms, and the pointer light and drift are disabled.
+
+### Depth and choreography (overdrive layer)
+The depth layer extends the same grammar. Everything below moves only by transform, opacity, or clip-path, and uses `--ease-expo` unless noted.
+- **Route wipe:** On client navigation only, never on first load, six glass panels cover the screen (`route-wipe-panel`: navy to cobalt to `wipe-gold`, white/18 joints, a specular inset). They scale up and away from the top over 0.72s, 45ms apart. The new page then enters over 0.85s after a 0.12s delay, from opacity 0 with a 28px rise and a 5deg rotateX at 1400px perspective.
+- **Theme sweep:** The theme toggle uses `startViewTransition`. The new theme spreads as a `clip-path` circle from the button over 0.8s. Without View Transitions, or under reduced motion, the theme switches instantly.
+- **Facade assembly:** On load, hero and banner tiles rise from `translate3d(0, 54px, 0) rotateX(-72deg) scale(0.92)` over 1s at 1100px perspective. They are staggered by column and row through `--ti`. The hero headline lines tip up from rotateX(-60deg) (`line-rise`, 0.95s, 110ms apart).
+- **Depth layer and float:** The hero portrait is a `DepthLayer`: it shifts up to ±14px horizontally and ±10px vertically against the pointer across its section, over 1.1s. It also floats 8px on a 7s ease-in-out loop (`float-soft`).
+- **3D tilt:**
+  - Featured home spotlight panes (`tilt-3d`) tilt toward the pointer: ±3.5deg rotateX and ±4.5deg rotateY, with a 3px lift.
+  - The profile ID card (`TiltHolo`) tilts deeper (±9deg rotateX and ±11deg rotateY) at 900px perspective. Its shadow follows the pointer.
+  - A holographic overlay glare (white, gold, sky) slides across the card at 0.9 opacity while the pointer is on it.
+- **Reveal variants:** In addition to `rise` and `fade`:
+  - `deal` drops lesson booklets onto the panel from `translate3d(0, -26px, 0) rotateX(42deg) rotate(-2.5deg)`.
+  - `stamp` presses the evaluation seal in from `scale(2) rotate(-30deg)` over 0.62s using the overshoot curve `cubic-bezier(0.3, 1.7, 0.5, 1)`.
+- **Flip grid:** After the visitor's own change only (month, week), calendar days and weekly photos turn over from rotateX(-85deg) at 900px perspective. Each takes 0.6s and they are staggered 11ms per index. The animation uses fill-mode `backwards` so the selected day's 1.04 scale survives once it finishes.
+- **Schedule magnifier:** On fine pointers, a `schedule-lens` glass lens (`lens` wide, `pane-strong`, tile bevel, white/35 ring) follows the pointer over the timetable at 2.2× zoom. It scales in from 0.6.
+- **Scroll parallax:** Only when the browser supports `animation-timeline: view()` and reduced motion is not requested:
+  - The evidence course rises from +60px to -60px across the zone's view.
+  - The evidence glow sinks from -30px to +30px.
+  - The hero backlit field sinks from 0 to 40px only while the hero exits, so its lower edge never opens a gap at rest.
+- **Roadmap motion:** Covered under History Roadmap in Components.
+- **Reduced motion and print:** The route wipe is hidden, `float-soft` stops, and the depth-layer, tilt, and holo transforms are removed. In print, the wipe is hidden and every roadmap card and block shows lit and in place.
+
+**The One Overshoot Rule.** Everything eases out with `--ease-expo`. The single deliberate exception is the `stamp` reveal on the evaluation seal (`cubic-bezier(0.3, 1.7, 0.5, 1)`), because it is a physical stamp pressing down. No other element overshoots.
+
+**The Depth Is Earned Rule.** 3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, magnifier, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float.
 
 ## Do's and Don'ts
 
@@ -412,7 +512,8 @@ A row of `coord` items separated by 6px outlined squares. Used on the hero, ever
 - **Do** keep upcoming Semester 2/2569 and Research states quiet: `glass-pane-quiet` frost for panels, and a gold outline status chip on the research facade.
 - **Do** pair every embedded Google Drive PDF modal with a direct "เปิดในแท็บใหม่" (open in new tab) button for mobile ergonomics.
 - **Do** use lucide-react icons at stroke 1.75, marked `aria-hidden`.
-- **Do** animate with `--ease-expo` and honour reduced motion.
+- **Do** animate with `--ease-expo` and honour reduced motion. Depth motion uses transform, opacity, or clip-path only, and every animated surface (roadmap, reveals, count-ups) must read complete in print, without JS, and under reduced motion.
+- **Do** give dense pills a `hit-44` target, and keep the phone hero at or under 18 blurred tiles.
 
 ### Don't:
 - **Don't** place uppercase kickers, eyebrows, or chips above headings. Uppercase belongs only to bottom-baseline `coord` labels.
@@ -421,5 +522,7 @@ A row of `coord` items separated by 6px outlined squares. Used on the hero, ever
 - **Don't** lay saturated cobalt, sky, or gold as flat fills under body text.
 - **Don't** let an evidence glow show past a pane's bottom edge as a halo. End the field inside its zone (`bottom-6`), or contain it inside the pane as the archive field does.
 - **Don't** use Clear Frost (`glass-pane--clear`) on panes that have no `EvidenceField` behind them, and don't widen an evidence field past the container.
+- **Don't** use overshoot or spring easing anywhere except the evaluation `stamp`.
+- **Don't** play the route wipe on first load, or run flip grids and swap-ins on anything but the visitor's own change.
 - **Don't** put `filter` on reveal wrappers or other ancestors of `backdrop-filter` panes.
 - **Don't** build uniform equal-size card grids for the evidence directory. Use the featured 7/5 split and the hairline-divided block panel.
