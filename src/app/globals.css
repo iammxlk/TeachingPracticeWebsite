@@ -605,6 +605,26 @@ h1, h2, h3, h4, .font-display {
   animation: glass-settle 0.55s var(--ease-expo) both;
 }
 
+/* Scroll reveal: frost clears as the block settles into place.
+   Hidden state applies only once MotionGate has set html.motion-ok. */
+[data-reveal] {
+  transition:
+    opacity var(--dur-slow) var(--ease-expo),
+    transform var(--dur-slow) var(--ease-expo),
+    filter var(--dur-slow) var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.motion-ok [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(4px);
+}
+
+[data-reveal][data-shown="instant"] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Archivo, Prompt, Sarabun } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { MotionGate } from '@/components/motion/MotionGate';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { getDriveThumbnailUrl } from '@/lib/google-drive';
 import './globals.css';
@@ -63,6 +64,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
+        <MotionGate />
         <Navbar />
         <main className="relative flex-grow">{children}</main>
         <Footer />
