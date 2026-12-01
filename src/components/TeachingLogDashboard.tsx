@@ -300,7 +300,7 @@ export function TeachingLogDashboard({
               role="tab"
               aria-selected={semesterFilter === tab.key}
               onClick={() => setSemesterFilter(tab.key)}
-              className={`min-h-10 shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-display text-xs font-semibold transition-colors duration-300 sm:text-sm ${
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-display text-xs font-semibold transition-colors duration-300 sm:text-sm ${
                 semesterFilter === tab.key
                   ? 'bg-navy text-white shadow-[0_6px_14px_-8px_rgba(14,42,92,0.6)] dark:bg-cobalt'
                   : 'text-ink-2 hover:text-ink'
@@ -537,7 +537,7 @@ export function TeachingLogDashboard({
                             .getElementById('weekly-photo-archive')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="font-display text-xs font-semibold text-accent hover:underline"
+                        className="hit-44 font-display text-xs font-semibold text-accent hover:underline"
                       >
                         ดูทั้งหมดใน {matchedWeekForSelectedDay.label}
                       </button>
@@ -651,7 +651,7 @@ export function TeachingLogDashboard({
           <button
             type="button"
             onClick={() => setCategoryFilter('all')}
-            className={`rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors ${
+            className={`hit-44 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors ${
               categoryFilter === 'all'
                 ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
                 : 'border-hairline bg-pane text-ink-2 hover:border-hairline-strong'
@@ -666,7 +666,7 @@ export function TeachingLogDashboard({
               key={cat}
               type="button"
               onClick={() => setCategoryFilter(cat)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors tabular-nums ${
+              className={`hit-44 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors tabular-nums ${
                 categoryFilter === cat
                   ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
                   : 'border-hairline bg-pane text-ink-2 hover:border-hairline-strong'

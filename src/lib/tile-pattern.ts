@@ -46,3 +46,14 @@ export function buildStaircase(variant: FacadeVariant, cols: FacadeColumns): Til
     });
   });
 }
+
+export type CourseCell = 'clear' | 'sky' | 'gold' | null;
+
+/**
+ * Phone-only course behind the hero portrait, top row first. Together with the
+ * 6-column staircase it stays within the 18-tile blur budget for phones.
+ */
+export const PHONE_HERO_COURSE: CourseCell[][] = [
+  [null, null, null, null, null, 'gold'],
+  [null, null, null, null, 'clear', 'gold'],
+];

@@ -56,7 +56,7 @@ export function HomeGalleries() {
                 setActiveTab('teaching');
                 setLightboxIndex(null);
               }}
-              className={`inline-flex items-center gap-2 min-h-10 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
+              className={`inline-flex items-center gap-2 min-h-11 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
                 activeTab === 'teaching'
                   ? 'bg-navy text-white shadow-[0_6px_14px_-8px_rgba(14,42,92,0.6)] dark:bg-cobalt'
                   : 'text-ink-2 hover:text-ink'
@@ -73,7 +73,7 @@ export function HomeGalleries() {
                 setActiveTab('activities');
                 setLightboxIndex(null);
               }}
-              className={`inline-flex items-center gap-2 min-h-10 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
+              className={`inline-flex items-center gap-2 min-h-11 rounded-full px-4 py-2 font-display text-xs font-semibold transition-all sm:text-sm ${
                 activeTab === 'activities'
                   ? 'bg-navy text-white shadow-[0_6px_14px_-8px_rgba(14,42,92,0.6)] dark:bg-cobalt'
                   : 'text-ink-2 hover:text-ink'
@@ -100,7 +100,7 @@ export function HomeGalleries() {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className={`group relative overflow-hidden rounded-2xl border border-hairline bg-ice text-left ${spanClass}`}
+                className={`group relative min-h-11 overflow-hidden rounded-2xl border border-hairline bg-ice text-left ${spanClass}`}
               >
                 <DriveImage
                   fileId={photo.fileId}

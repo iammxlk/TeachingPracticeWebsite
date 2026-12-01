@@ -900,6 +900,22 @@ h1, h2, h3, h4, .font-display {
     inset 0 1px 0 rgba(186, 224, 255, 0.16);
 }
 
+/* Dense pills keep their visual size; this invisible layer makes the
+   pointer/touch target at least 44px tall and wide */
+.hit-44 {
+  position: relative;
+}
+
+.hit-44::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 /* Outline pill chip */
 .chip-outline {
   display: inline-flex;

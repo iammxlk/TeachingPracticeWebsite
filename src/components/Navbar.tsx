@@ -103,7 +103,7 @@ export function Navbar() {
         {/* Brand: CDTI crest + owner */}
         <Link
           href="/"
-          className="group flex min-w-0 items-center gap-3 rounded-full py-1 pr-2"
+          className="group flex min-h-11 min-w-0 items-center gap-3 rounded-full py-1 pr-2"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-hairline bg-white p-1 shadow-[0_4px_10px_-6px_rgba(14,42,92,0.35)] transition-transform duration-300 group-hover:-translate-y-px">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,7 +145,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative z-10 inline-flex min-h-10 items-center rounded-full px-3.5 font-display text-sm font-medium transition-colors duration-300 ${
+                  className={`hit-44 relative z-10 inline-flex min-h-10 items-center rounded-full px-3.5 font-display text-sm font-medium transition-colors duration-300 ${
                     isActive
                       ? 'text-white'
                       : 'text-ink-2 hover:bg-cobalt/8 hover:text-ink'
@@ -166,7 +166,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 xl:hidden">
           <Link
             href="/teaching-log"
-            className={`hidden min-h-10 rounded-full border px-3.5 font-display text-xs font-semibold transition-colors sm:inline-flex sm:items-center sm:gap-1.5 ${
+            className={`hidden min-h-11 rounded-full border px-3.5 font-display text-xs font-semibold transition-colors sm:inline-flex sm:items-center sm:gap-1.5 ${
               pathname.startsWith('/teaching-log')
                 ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
                 : 'border-hairline-strong bg-pane-quiet text-ink hover:bg-pane-strong'

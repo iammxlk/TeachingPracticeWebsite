@@ -84,7 +84,7 @@ export function ActivityCalendar({
               if (canPrev) onChangeMonth(availableMonths[currentIdx - 1]);
             }}
             aria-label="เดือนก่อนหน้า"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -96,7 +96,7 @@ export function ActivityCalendar({
               if (canNext) onChangeMonth(availableMonths[currentIdx + 1]);
             }}
             aria-label="เดือนถัดไป"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-pane text-ink transition-colors hover:border-hairline-strong hover:bg-pane-strong disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
@@ -116,7 +116,7 @@ export function ActivityCalendar({
                   userNav.current = true;
                   onChangeMonth(m);
                 }}
-                className={`min-h-9 shrink-0 rounded-full border px-3 py-1 font-display text-xs font-medium transition-colors tabular-nums ${
+                className={`hit-44 min-h-9 shrink-0 rounded-full border px-3 py-1 font-display text-xs font-medium transition-colors tabular-nums ${
                   active
                     ? 'border-navy bg-navy text-white dark:border-cobalt dark:bg-cobalt'
                     : 'border-hairline bg-pane text-ink-2 hover:border-hairline-strong hover:text-ink'

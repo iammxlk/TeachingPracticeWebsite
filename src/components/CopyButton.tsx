@@ -26,7 +26,7 @@ export function CopyButton({ value, label }: CopyButtonProps) {
       type="button"
       onClick={handleCopy}
       aria-label={`คัดลอก${label}`}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline bg-pane text-ink-2 transition-colors hover:border-hairline-strong hover:text-accent"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline bg-pane text-ink-2 transition-colors hover:border-hairline-strong hover:text-accent"
     >
       {copied ? (
         <Check className="h-4 w-4 text-teal-600 dark:text-teal-300" strokeWidth={1.75} aria-hidden="true" />

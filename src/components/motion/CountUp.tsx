@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { countAt, countBetween } from '@/lib/motion';
+import { createCountController, type CountController } from '@/lib/count-controller';
 
 interface CountUpProps {
   value: number;
@@ -9,92 +9,64 @@ interface CountUpProps {
   className?: string;
 }
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /**
- * A tabular number that counts toward its value.
+ * A tabular number that counts toward its value (logic in count-controller).
  * - Server render and no-JS show the final value.
- * - Below the fold, it counts up from 0 the first time it scrolls into view.
- * - When `value` changes (e.g. a semester filter), it counts from the old
- *   value to the new one.
+ * - Below the fold, it counts up from 0 the first time it scrolls into view,
+ *   always to the latest value even if it changed while off screen.
+ * - When `value` changes after reveal, it counts from the old value.
  * - Already on screen at first load, it does not replay, so nothing flashes.
+ * - Before printing it settles on the final value.
  */
 export function CountUp({ value, durationMs = 700, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(value);
-  const shownRef = useRef(value);
-  const frame = useRef(0);
-  const mounted = useRef(false);
+  const ctl = useRef<CountController | null>(null);
 
-  const run = (from: number, to: number) => {
-    cancelAnimationFrame(frame.current);
-    if (from === to || prefersReducedMotion()) {
-      shownRef.current = to;
-      setShown(to);
-      return;
-    }
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
-      const next = from === 0 ? countAt(to, t) : countBetween(from, to, t);
-      shownRef.current = next;
-      setShown(next);
-      if (t < 1) frame.current = requestAnimationFrame(tick);
-    };
-    frame.current = requestAnimationFrame(tick);
-  };
-
-  // First mount: count up from 0 only if the number starts off screen.
+  // Mount: build the controller, decide whether it starts off screen.
   useEffect(() => {
     const el = ref.current;
-    mounted.current = true;
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
 
-    shownRef.current = 0;
-    setShown(0);
+    const controller = createCountController({
+      initial: value,
+      startHidden: !onScreen && !reduced,
+      duration: reduced ? 0 : durationMs,
+      now: () => performance.now(),
+      schedule: (cb) => requestAnimationFrame(cb),
+      cancel: (id) => cancelAnimationFrame(id),
+      onChange: setShown,
+    });
+    ctl.current = controller;
+    setShown(controller.shown);
+
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         observer.disconnect();
-        run(0, value);
+        controller.reveal();
       }
     });
-    observer.observe(el);
+    if (!onScreen) observer.observe(el);
+
+    const settle = () => controller.settle();
+    window.addEventListener('beforeprint', settle);
+
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame.current);
-    };
-    // Mount-only: later changes are handled below.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Value changes after mount: count from what is on screen now.
-  const lastValue = useRef(value);
-  useEffect(() => {
-    if (!mounted.current || lastValue.current === value) return;
-    lastValue.current = value;
-    run(shownRef.current, value);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
-
-  // Printing never scrolls, so a number still waiting off screen would print 0.
-  const latest = useRef(value);
-  latest.current = value;
-  useEffect(() => {
-    const settle = () => {
-      cancelAnimationFrame(frame.current);
-      shownRef.current = latest.current;
-      setShown(latest.current);
-    };
-    window.addEventListener('beforeprint', settle);
-    return () => {
       window.removeEventListener('beforeprint', settle);
-      cancelAnimationFrame(frame.current);
+      controller.dispose();
+      ctl.current = null;
     };
+    // Mount-only: later value changes go through setValue below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    ctl.current?.setValue(value);
+  }, [value]);
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ''}`}>
