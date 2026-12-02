@@ -1571,25 +1571,78 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   box-shadow: var(--shadow-quiet);
 }
 
-/* /schedule: the real timetable pinned slightly askew, squared up on hover */
-.timetable-plate-sheet {
-  padding: 10px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 16px;
-  background: var(--pane-strong);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: var(--shadow-pane);
-  transform: rotate(-1.6deg);
-  transition:
-    transform var(--dur-base) var(--ease-expo),
-    box-shadow var(--dur-base) var(--ease-expo);
+/* /schedule: the teaching week as glass blocks, lunch break as a gap.
+   Cells light in steps under the pointer: morning sky, afternoon gold. */
+.week-grid {
+  --c: 22px;
+  display: grid;
+  grid-template-columns: auto repeat(8, auto);
+  align-items: center;
+  gap: 5px;
 }
 
-.timetable-plate:hover .timetable-plate-sheet,
-.timetable-plate:focus-visible .timetable-plate-sheet {
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: var(--shadow-pane-hover);
+@media (min-width: 640px) {
+  .week-grid {
+    --c: 30px;
+    gap: 6px;
+  }
+}
+
+.week-grid-row {
+  display: contents;
+}
+
+.week-grid-head {
+  font-family: var(--font-coord);
+  font-stretch: 87.5%;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.week-grid-day {
+  padding-right: 4px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color 0.2s ease;
+}
+
+.week-grid [data-after-lunch] {
+  margin-left: 10px;
+}
+
+.week-grid-cell {
+  display: block;
+  width: var(--c);
+  height: var(--c);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+  /* Daylight across the school day: sky in the morning, gold by the last period */
+  background-color: color-mix(in srgb, rgba(240, 180, 41, 0.3) calc(var(--p, 0) * 14.28%), rgba(52, 152, 240, 0.22));
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 3px var(--tile-shade);
+  transition:
+    background-color 0.42s steps(3, end),
+    border-color 0.42s steps(3, end);
+}
+
+.week-grid-cell:hover {
+  border-color: rgba(22, 82, 184, 0.5);
+  background-color: rgba(52, 152, 240, 0.7);
+  transition-duration: 0.12s;
+}
+
+.week-grid-cell[data-pm]:hover {
+  border-color: rgba(143, 96, 0, 0.45);
+  background-color: rgba(240, 180, 41, 0.78);
+}
+
+.week-grid-row:has(.week-grid-cell:hover) .week-grid-day {
+  color: var(--accent);
 }
 
 /* /lesson-plans: the course code set like a printed course number */

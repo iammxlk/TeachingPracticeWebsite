@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
 import { Clock, Hourglass } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
-import { TimetablePlate } from '@/components/RouteEvidence';
+import { WeekGrid } from '@/components/RouteEvidence';
 import { ScheduleViewerClient } from '@/components/ScheduleViewerClient';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
@@ -19,13 +19,7 @@ export default function SchedulePage() {
       <PageBanner
         title="ตารางปฏิบัติการสอน"
         description="ตารางคาบสอนและการปฏิบัติหน้าที่ในสถานศึกษา โรงเรียนจิตรลดาวิชาชีพ ปีการศึกษา 2569"
-        aside={
-          <TimetablePlate
-            imageId={schedule.semester1.imageId}
-            alt={schedule.semester1.alt}
-            label={schedule.semester1.label}
-          />
-        }
+        aside={<WeekGrid />}
       />
 
       {/* Semester 1/2569 */}

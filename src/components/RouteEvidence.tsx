@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
-import { ArrowDown, ClipboardCheck } from 'lucide-react';
-import { DriveImage } from '@/components/DriveImage';
+import { ClipboardCheck } from 'lucide-react';
 import type { EvaluationBook, LessonPlanUnit } from '@/data/portfolio';
 import type { WeeklyFolderGroup } from '@/lib/teaching-log-parser';
 
@@ -9,29 +8,47 @@ import type { WeeklyFolderGroup } from '@/lib/teaching-log-parser';
  * real artifact of that route, not an icon standing in for it.
  */
 
-/** /schedule: the actual timetable, pinned to the facade like a sheet. */
-export function TimetablePlate({ imageId, alt, label }: { imageId: string; alt: string; label: string }) {
+// The school day as printed on the CDTI timetable: eight periods with a
+// lunch break between the fourth and the fifth.
+const DAYS = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.'];
+const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+/**
+ * /schedule: the shape of the teaching week as glass blocks, five days by
+ * eight periods with the lunch break as a gap. The cells claim no lessons;
+ * a pointer lights them one block at a time.
+ */
+export function WeekGrid() {
   return (
-    <a href="#semester-1" className="timetable-plate group block">
-      <figure className="timetable-plate-sheet">
-        <div className="aspect-[16/10] overflow-hidden rounded-[10px] border border-hairline bg-pane-solid">
-          <DriveImage
-            fileId={imageId}
-            alt={alt}
-            width={900}
-            priority
-            className="h-full w-full object-cover object-left-top"
-          />
-        </div>
-        <figcaption className="mt-3 flex items-center justify-between gap-3 px-1 text-sm">
-          <span className="font-display font-semibold text-ink">{label}</span>
-          <span className="inline-flex items-center gap-1 font-display font-semibold text-accent">
-            ดูฉบับเต็ม
-            <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+    <figure className="banner-plate lg:ml-auto lg:w-fit">
+      <div className="week-grid" aria-hidden="true">
+        <span />
+        {PERIODS.map((p) => (
+          <span key={p} className="week-grid-head tabular-nums" data-after-lunch={p === 5 ? '' : undefined}>
+            {p}
           </span>
-        </figcaption>
-      </figure>
-    </a>
+        ))}
+        {DAYS.map((day) => (
+          <div key={day} className="week-grid-row">
+            <span className="week-grid-day">{day}</span>
+            {PERIODS.map((p) => (
+              <span
+                key={p}
+                className="week-grid-cell"
+                data-after-lunch={p === 5 ? '' : undefined}
+                data-pm={p >= 5 ? '' : undefined}
+                style={{ '--p': p - 1 } as CSSProperties}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-4 text-sm leading-relaxed text-ink-2">
+        <span className="font-display font-semibold text-ink">คาบที่ 1–8</span>{' '}
+        <span className="tabular-nums">08.30–17.30 น.</span>
+        <span className="block tabular-nums">พักกลางวัน 12.30–13.30 น.</span>
+      </figcaption>
+    </figure>
   );
 }
 
