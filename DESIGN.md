@@ -360,7 +360,13 @@ Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutt
 - **Phone hero course:** Below 640px, a 6-column × 2-row lit glass course rises from the lower right behind the portrait's lower edge. It has three tiles: gold on top, then clear and gold below. It has its own gold and sky light behind it. The tile count is capped by the phone blur budget: the staircase plus this course must stay at or under 18 blurred tiles, and `tests/facade-budget.test.ts` enforces that. It sits *above* the veil, because it only crosses the portrait band and never crosses text. This keeps the facade visible in the phone's first viewport.
 - **Evidence zones:** The home directory, home galleries, and lesson plans each sit in a `relative isolate` section over an `EvidenceField`. The field sits at `inset-x-0` on the content column, never wider than the container, and ends at `bottom-6` inside the zone so no light reaches below the panes. A stepped glass course rises from one side (`course-tile` blocks, `course-tile-phone` on phones) and reads through the panes above it, which use Clear Frost. The teaching log's weekly photo archive is different: it holds an `archive-field` *inside* its own pane, in the header band.
 - **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
-- **Banner facade (every inner route):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. The icon plinth, `headline`, description at 65ch, and optional actions sit top-left. The coordinate row rests on the bottom edge.
+- **Banner facade (inner routes):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. It carries only the `headline` and the description (60ch). Each route passes its own evidence (`src/components/RouteEvidence.tsx`), so no two routes open alike:
+  - `/schedule`: the real timetable pinned askew (`TimetablePlate`).
+  - `/lesson-plans`: the course code at display size in Archivo (`CourseMark`), plus a shelf of glass spines that jump to each plan (`PlanShelf`).
+  - `/evaluation`: the two evaluator seals (`EvaluatorSeals`).
+  - `/teaching-log`: one glass cell per practicum week, lit by semester where a photo folder exists (`WeekStrip`).
+  - `/profile`: no band. The student card is the header, the name is the h1, and details are a `dl` record, not cards.
+  - Text evidence over facade tiles sits on a `banner-plate` frost.
 - **Evidence directory (home):** A 7/5 split of two featured spotlight panes, then one glass panel cut into five hairline-divided cells (1 column, then 2 at sm, then 5 at lg).
 - **Rhythm:** Sections are `section` apart, or `section-wide` from 640px. Cards are `card-gap` apart. Panes pad `pane-pad`, or `pane-pad-wide` from 640px. Facades pad 24px, then `facade-pad`, then `facade-pad-hero` at lg.
 - **Operate routes:** `/teaching-log` keeps its calendar and day-inspector working pattern. It stacks to one column at 390px with no horizontal overflow.
@@ -511,7 +517,7 @@ The depth layer extends the same grammar. Everything below moves only by transfo
 ### Do:
 - **Do** put CDTI colour *behind* frosted glass (backlit field, tile tints, spotlights) and keep reading surfaces on `pane` with `ink` text.
 - **Do** use the semantic tokens (`canvas`, `ink`, `ink-2`, `ink-3`, `accent`, `pane`, `hairline`, `gold-ink`) so both themes stay correct. Literal hex is only for the documented photo and modal scrims and the `CATEGORY_META` category colours.
-- **Do** give every inner route a `PageBanner` with real coordinates on its bottom baseline.
+- **Do** open every inner route with that route's own evidence. Never use an icon plinth or a coordinate row that only translates the heading.
 - **Do** put a readability veil behind any text that crosses the facade, and set coordinate rows over facade glass on a `coord-plate`.
 - **Do** place an `EvidenceField` (at `inset-x-0` on the content column) behind evidence zones, and use `glass-pane--clear` for the panes over it so their frost reads real light.
 - **Do** put chips and status pills after their heading.

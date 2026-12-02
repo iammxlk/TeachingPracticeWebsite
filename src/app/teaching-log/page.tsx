@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { CalendarCheck2 } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
+import { WeekStrip } from '@/components/RouteEvidence';
 import { TeachingLogDashboard } from '@/components/TeachingLogDashboard';
 import { getTeachingLogData } from '@/lib/teaching-log';
 
@@ -17,13 +17,8 @@ export default async function TeachingLogPage() {
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:px-8">
       <PageBanner
         title="บันทึกผลการฝึกสอนและสถิติปฏิทิน"
-        icon={CalendarCheck2}
         description="ซิงก์ข้อมูลบันทึกการปฏิบัติงานจริงจาก Google Sheet ครบทั้ง 2 ภาคเรียน พร้อมคลังภาพถ่ายแยกตามโฟลเดอร์รายสัปดาห์ใน Google Drive"
-        coords={[
-          'Semester 1–2 / 2569',
-          `${data.weeklyFolders.length} weekly folders`,
-          'Sheet + Drive · refreshed every 5 min',
-        ]}
+        foot={<WeekStrip folders={data.weeklyFolders} />}
       />
 
       {/* Interactive Dashboard */}

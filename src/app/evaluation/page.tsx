@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
-import { ClipboardCheck, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { EvaluationBooksClient } from '@/components/DocumentGridClient';
 import { PageBanner } from '@/components/PageBanner';
+import { EvaluatorSeals } from '@/components/RouteEvidence';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
 export const metadata: Metadata = {
@@ -17,9 +18,8 @@ export default function EvaluationPage() {
       {/* Header */}
       <PageBanner
         title="แบบประเมินสมรรถนะวิชาชีพครู"
-        icon={ClipboardCheck}
         description="เอกสารผลการประเมินการปฏิบัติการสอนในสถานศึกษาจากครูพี่เลี้ยงและอาจารย์นิเทศก์"
-        coords={['Mentor teacher', 'University supervisor', `Academic Year ${PORTFOLIO_DATA.academicYear}`]}
+        aside={<EvaluatorSeals books={semester1Books} />}
       />
 
       {/* Semester 1/2569 */}

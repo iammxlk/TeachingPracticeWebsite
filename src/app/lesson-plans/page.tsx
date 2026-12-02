@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
-import { BookOpen, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
+import { CourseMark, PlanShelf } from '@/components/RouteEvidence';
 import { LessonPlansClient } from '@/components/DocumentGridClient';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
@@ -17,13 +18,9 @@ export default function LessonPlansPage() {
       {/* Header */}
       <PageBanner
         title="แผนการจัดการเรียนรู้"
-        icon={BookOpen}
         description="รวบรวมเอกสารแผนการสอนฉบับรวมเล่มและรายหน่วย เปิดอ่านไฟล์ PDF ได้โดยตรงภายในหน้าเว็บ"
-        coords={[
-          `Course ${semester1.courseCode}`,
-          `${semester1.units.length} plans + bundle`,
-          `Academic Year ${PORTFOLIO_DATA.academicYear}`,
-        ]}
+        aside={<CourseMark code={semester1.courseCode} name={semester1.courseName} />}
+        foot={<PlanShelf units={semester1.units} bundleLabel={semester1.fullBundle.title} />}
       />
 
       {/* Semester 1/2569 */}

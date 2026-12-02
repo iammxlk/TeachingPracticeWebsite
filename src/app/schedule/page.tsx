@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
-import { CalendarDays, Clock, Hourglass } from 'lucide-react';
+import { Clock, Hourglass } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
+import { TimetablePlate } from '@/components/RouteEvidence';
 import { ScheduleViewerClient } from '@/components/ScheduleViewerClient';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 
@@ -17,13 +18,18 @@ export default function SchedulePage() {
       {/* Page Header */}
       <PageBanner
         title="ตารางปฏิบัติการสอน"
-        icon={CalendarDays}
         description="ตารางคาบสอนและการปฏิบัติหน้าที่ในสถานศึกษา โรงเรียนจิตรลดาวิชาชีพ ปีการศึกษา 2569"
-        coords={['Semester 1 / 2569', 'Semester 2 / 2569', 'CDTI · IT Department']}
+        aside={
+          <TimetablePlate
+            imageId={schedule.semester1.imageId}
+            alt={schedule.semester1.alt}
+            label={schedule.semester1.label}
+          />
+        }
       />
 
       {/* Semester 1/2569 */}
-      <Reveal as="section" className="mt-10">
+      <Reveal as="section" id="semester-1" className="mt-10 scroll-mt-24">
         <div className="glass-pane rounded-3xl p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5">
             <div className="flex items-center gap-3">

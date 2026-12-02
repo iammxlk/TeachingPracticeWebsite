@@ -9,6 +9,7 @@ interface RevealProps {
   /** Stagger offset in ms (ignored on phones). */
   delay?: number;
   className?: string;
+  id?: string;
   children: ReactNode;
 }
 
@@ -22,6 +23,7 @@ export function Reveal({
   variant = 'rise',
   delay = 0,
   className,
+  id,
   children,
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
@@ -53,6 +55,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
+      id={id}
       data-reveal={variant === 'rise' ? '' : variant}
       className={className}
       style={delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}

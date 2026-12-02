@@ -8,8 +8,6 @@ import {
   ExternalLink,
   Eye,
   FileText,
-  UserCheck,
-  UsersRound,
 } from 'lucide-react';
 import { EvidenceField } from '@/components/EvidenceField';
 import { Reveal } from '@/components/motion/Reveal';
@@ -38,7 +36,7 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
   return (
     <>
       {/* Featured Complete Bundle */}
-      <div className="glass-pane glass-pane-interactive mb-8 rounded-3xl p-6 sm:p-8">
+      <div id="plan-bundle" className="glass-pane glass-pane-interactive mb-8 scroll-mt-24 rounded-3xl p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold/45 bg-gold-soft text-gold-ink">
@@ -94,9 +92,10 @@ export function LessonPlansClient({ fullBundle, units }: LessonPlansClientProps)
         {units.map((unit, idx) => (
           <Reveal
             key={unit.id}
+            id={unit.id}
             variant="deal"
             delay={idx * 60}
-            className={`block-cell flex flex-wrap items-center gap-x-4 gap-y-3 p-5 transition-colors duration-300 hover:bg-pane-strong ${
+            className={`block-cell flex scroll-mt-24 flex-wrap items-center gap-x-4 gap-y-3 p-5 transition-colors duration-300 hover:bg-pane-strong ${
               unit.isProject ? 'bg-gold-soft/60' : ''
             }`}
           >
@@ -173,11 +172,11 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
     <>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {books.map((book, idx) => {
-          const isMentor = idx === 0;
           return (
             <div
               key={book.id}
-              className="glass-pane glass-pane-interactive relative flex flex-col justify-between overflow-clip rounded-3xl p-6 sm:p-8"
+              id={book.id}
+              className="glass-pane glass-pane-interactive relative scroll-mt-24 flex flex-col justify-between overflow-clip rounded-3xl p-6 sm:p-8"
             >
               <Reveal
                 variant="stamp"
@@ -188,38 +187,14 @@ export function EvaluationBooksClient({ books }: EvaluationBooksClientProps) {
                   <ClipboardCheck className="h-6 w-6" strokeWidth={1.75} />
                 </span>
               </Reveal>
-              <div>
-                <div className="mb-5">
-                  <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border ${
-                      isMentor
-                        ? 'border-hairline-strong bg-cobalt/12 text-accent'
-                        : 'border-gold/45 bg-gold-soft text-gold-ink'
-                    }`}
-                  >
-                    {isMentor ? (
-                      <UsersRound className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-                    ) : (
-                      <UserCheck className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-                    )}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-xl font-bold leading-[1.3] text-ink">
-                  {book.title}
+              <div className="pr-20">
+                <h3 className="font-display text-2xl font-bold leading-[1.25] text-ink">
+                  {book.evaluatorRole}
                 </h3>
-                <span className="chip-outline mt-3 !min-h-0 !py-1 text-xs">
-                  {book.bookLabel} · ดำเนินการแล้ว
-                </span>
-
-                <div className="mt-4 rounded-2xl border border-hairline bg-canvas-tint p-4">
-                  <p className="font-display text-sm font-semibold text-ink">
-                    ผู้ประเมิน: {book.evaluatorRole}
-                  </p>
-                  <p className="mt-0.5 text-sm text-ink-3">
-                    {book.evaluatorName}
-                  </p>
-                </div>
+                <p className="mt-1 text-base text-ink-2">{book.evaluatorName}</p>
+                <p className="mt-4 text-sm text-ink-3">
+                  {book.bookLabel} · {book.title}
+                </p>
               </div>
 
               <div className="mt-6 flex items-center gap-2.5">

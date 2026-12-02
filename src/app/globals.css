@@ -1556,6 +1556,205 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 }
 }
 
+/* =========================================================
+   Route evidence: each inner header shows its own artifact
+   ========================================================= */
+@layer components {
+/* Frosted plate that keeps text legible over facade tiles */
+.banner-plate {
+  padding: 18px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background: var(--pane-strong);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--shadow-quiet);
+}
+
+/* /schedule: the real timetable pinned slightly askew, squared up on hover */
+.timetable-plate-sheet {
+  padding: 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  background: var(--pane-strong);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--shadow-pane);
+  transform: rotate(-1.6deg);
+  transition:
+    transform var(--dur-base) var(--ease-expo),
+    box-shadow var(--dur-base) var(--ease-expo);
+}
+
+.timetable-plate:hover .timetable-plate-sheet,
+.timetable-plate:focus-visible .timetable-plate-sheet {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: var(--shadow-pane-hover);
+}
+
+/* /lesson-plans: the course code set like a printed course number */
+.course-code {
+  font-family: var(--font-coord);
+  font-stretch: 87.5%;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* A shelf of glass spines standing on one hairline */
+.plan-shelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  border-bottom: 2px solid var(--hairline-strong);
+}
+
+.plan-shelf > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+}
+
+@media (min-width: 640px) {
+  .plan-shelf > li,
+  .plan-shelf > li:first-child {
+    flex: 0 0 48px;
+  }
+
+  .plan-spine-label {
+    font-size: 0.75rem;
+  }
+}
+
+.plan-spine {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--spine-h, 80px);
+  padding-bottom: 8px;
+  border: 1px solid var(--hairline-strong);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--pane);
+  color: var(--accent);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 4px var(--tile-shade);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* The printed band near the top of a spine */
+.plan-spine::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 7px;
+  right: 7px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+}
+
+.plan-spine:hover {
+  background-color: var(--pane-strong);
+}
+
+.plan-spine:hover::before {
+  opacity: 0.9;
+}
+
+.plan-spine[data-project] {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  border-color: rgba(240, 180, 41, 0.55);
+}
+
+.plan-spine--bundle {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: transparent;
+}
+
+.dark .plan-spine--bundle {
+  background: var(--cobalt);
+}
+
+.plan-spine--bundle:hover {
+  background: var(--navy);
+}
+
+.dark .plan-spine--bundle:hover {
+  background: var(--cobalt);
+}
+
+.plan-shelf > li:first-child {
+  flex-grow: 1.6;
+}
+
+.plan-spine-label {
+  font-family: var(--font-coord);
+  font-stretch: 87.5%;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* /evaluation: header seals, larger and laid at two angles */
+.eval-seal--lg {
+  width: 76px;
+  height: 76px;
+  transition: transform var(--dur-base) var(--ease-expo);
+}
+
+.eval-seal--lg[data-tilt="right"] {
+  transform: rotate(9deg);
+}
+
+.group:hover .eval-seal--lg,
+.group:focus-visible .eval-seal--lg {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* /teaching-log: one glass cell per practicum week */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+}
+
+@media (min-width: 640px) {
+  .week-strip {
+    grid-template-columns: repeat(var(--weeks, 48), minmax(0, 1fr));
+    gap: 3px;
+  }
+}
+
+.week-cell {
+  aspect-ratio: 1 / 1.7;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+}
+
+.week-cell[data-lit="1/2569"] {
+  border-color: rgba(22, 82, 184, 0.45);
+  background: rgba(52, 152, 240, 0.6);
+  box-shadow: inset 1px 1px 0 var(--tile-specular);
+}
+
+.week-cell[data-lit="2/2569"] {
+  border-color: rgba(143, 96, 0, 0.4);
+  background: rgba(240, 180, 41, 0.7);
+  box-shadow: inset 1px 1px 0 var(--tile-specular);
+}
+}
+
 @media print {
   .route-wipe { display: none; }
   .roadmap-card,
