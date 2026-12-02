@@ -424,6 +424,13 @@ The facade layers, from back to front:
 
 A `subtle` variant for in-page panels keeps only the colour glow and an 11rem run of hairlines.
 
+### Signature Component: 8-bit Pixel Field (`PixelField`)
+The glass blocks are the building's pixels, so the site ground is drawn the same way. A fixed canvas (`.pixel-field-canvas`, z -2, under the hairline grid) replaces the smooth body washes with a 12px pixel light field. The pixels are 10px squares with a 1px gap, quantised to four levels with a 4x4 Bayer dither.
+- **Light sources:** cobalt rises from the lower-left, gold from the lower-right, and a small sky wash sits under the header. Maths lives in `src/lib/pixel-field.ts`.
+- **Faint under the content column:** inside the centred 1232px column the alpha tops out at 0.05 light / 0.16 dark, so `ink-3` keeps 4.5:1. `tests/pixel-field.test.ts` guards this. The stronger levels live in the open gutters.
+- **Lit pixels:** a mouse leaves a short gold trail with sky plus-arms. Any tap or click sends out a square ripple of four rings. A pixel in the glow twinkles about every 700ms. Every lit pixel steps down through the levels; none fades smoothly.
+- **Off states:** reduced motion and hidden tabs keep only the still field. Print hides the canvas.
+
 ### Signature Component: Evidence Field (`EvidenceField`)
 This component carries the facade's light and glass down into the evidence zones. It is decorative (`aria-hidden`), sits at `-z-10` inside a `relative isolate` section, and is placed at `inset-x-0` on the content column. It is never wider than the container, so phones get no horizontal scroll. Vertically it starts a little above the panes and ends at `bottom-6` inside the zone, so the light stops before the pane edges. It has two layers:
 1. **Glow:** Three radial lights: sky (0.5) at the lower left, gold (0.42) at the upper right, and a cobalt base (0.22) at the bottom centre. With `side="right"` it flips to gold (0.48) at the lower right, sky (0.46) at the upper left, and cobalt (0.2). A tight elliptical mask (`radial-gradient(ellipse at center, #000 40%, transparent 78%)`) fades it out well before the field's edges. It drops to 0.8 opacity in dark mode.
@@ -497,7 +504,7 @@ The depth layer extends the same grammar. Everything below moves only by transfo
 
 **The One Overshoot Rule.** Everything eases out with `--ease-expo`. The single deliberate exception is the `stamp` reveal on the evaluation seal (`cubic-bezier(0.3, 1.7, 0.5, 1)`), because it is a physical stamp pressing down. No other element overshoots.
 
-**The Depth Is Earned Rule.** 3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, magnifier, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float.
+**The Depth Is Earned Rule.** 3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, magnifier, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float and the pixel field's stepped twinkle.
 
 ## Do's and Don'ts
 
@@ -518,7 +525,8 @@ The depth layer extends the same grammar. Everything below moves only by transfo
 ### Don't:
 - **Don't** place uppercase kickers, eyebrows, or chips above headings. Uppercase belongs only to bottom-baseline `coord` labels.
 - **Don't** use gradient text, hard offset shadows (`4px 4px 0`), purple accents, or one-sided thick borders on rounded boxes.
-- **Don't** use Unicode emoji as UI icons. Use `lucide-react` icons consistently.
+- **Don't** use Unicode emoji anywhere in the design: not as icons, bullets, decoration, or in UI copy. Use `lucide-react` icons consistently.
+- **Don't** raise pixel-field alpha under the content column, smooth its pixels with blur or easing, or add pixel sprites, characters, or pixel fonts. The 8-bit voice lives only in the ground light.
 - **Don't** lay saturated cobalt, sky, or gold as flat fills under body text.
 - **Don't** let an evidence glow show past a pane's bottom edge as a halo. End the field inside its zone (`bottom-6`), or contain it inside the pane as the archive field does.
 - **Don't** use Clear Frost (`glass-pane--clear`) on panes that have no `EvidenceField` behind them, and don't widen an evidence field past the container.

@@ -182,6 +182,22 @@ body::before {
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
 }
 
+/* 8-bit light field (PixelField): sits under the hairline grid. Once it is
+   drawing, it replaces the smooth corner washes with dithered pixels. */
+.pixel-field-canvas {
+  z-index: -2;
+}
+
+html.pixel-field body {
+  background-image: none;
+}
+
+@media print {
+  .pixel-field-canvas {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   body::before {
     width: calc(100% - 48px);
