@@ -3,7 +3,6 @@ import { Reveal } from '@/components/motion/Reveal';
 import {
   Crown,
   ExternalLink,
-  Lightbulb,
   MapPin,
   Palette,
   TreeDeciduous,
@@ -18,9 +17,32 @@ export const metadata: Metadata = {
   title: 'เกี่ยวกับโรงเรียน — สถาบันเทคโนโลยีจิตรลดา',
 };
 
+// A short stepped course of glass blocks rising from one lower corner.
+const VISION_STEPS = [1, 2, 3, 4];
+
+function VisionCourse({ side }: { side: 'left' | 'right' }) {
+  return (
+    <div aria-hidden="true" className="vision-course" data-side={side}>
+      {VISION_STEPS.map((count, row) => (
+        <div key={row} className="flex gap-1.5" style={{ justifyContent: side === 'left' ? 'flex-start' : 'flex-end' }}>
+          {Array.from({ length: count }, (_, i) => (
+            <span
+              key={i}
+              className="vision-tile"
+              data-tint={(i + row) % 3 === 0 ? (side === 'left' ? 'sky' : 'gold') : undefined}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function SchoolPage() {
   const { school } = PORTFOLIO_DATA;
   const symbolIcons = [Palette, TreeDeciduous, Crown];
+  const halves = school.visionQuote.trim().split(' ');
+  const mottoHalves = halves.length === 2 ? halves : null;
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pt-10 lg:px-8">
@@ -79,68 +101,84 @@ export default function SchoolPage() {
         </div>
       </Reveal>
 
-      {/* Vision & Institutional Symbols */}
-      <Reveal as="section" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Philosophy / Vision */}
-        <div className="glass-pane flex flex-col rounded-3xl p-7 sm:p-9 lg:col-span-5">
-          <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/45 bg-gold-soft text-gold-ink">
-                <Lightbulb className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <h2 className="font-display text-2xl font-bold text-ink">
-                วิสัยทัศน์และปรัชญา
-              </h2>
-            </div>
+      {/* Vision: a symmetric band. The motto mirrors itself, so its two halves
+          sit either side of a centre column of glass blocks. */}
+      <Reveal as="section" className="mt-12">
+        <div className="vision-band relative overflow-hidden rounded-[2rem] px-6 pb-28 pt-12 text-center sm:px-12 sm:py-16">
+          <VisionCourse side="left" />
+          <VisionCourse side="right" />
 
-            <div className="rounded-2xl border border-hairline bg-navy px-6 py-10 text-center shadow-inner">
-              <p className="font-display text-2xl font-bold tracking-wide text-gold sm:text-3xl">
-                &ldquo;{school.visionQuote}&rdquo;
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <h2 className="font-display text-lg font-semibold text-sky-100 sm:text-xl">วิสัยทัศน์และปรัชญา</h2>
+
+            {mottoHalves ? (
+              <p className="vision-motto mt-8">
+                <span className="vision-motto-half text-right">{mottoHalves[0]}</span>
+                <span aria-hidden="true" className="vision-motto-axis">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span className="vision-motto-half text-left">{mottoHalves[1]}</span>
               </p>
-            </div>
-          </div>
+            ) : (
+              <p className="vision-motto-single mt-8">{school.visionQuote}</p>
+            )}
 
-          <p className="mt-6 text-base leading-relaxed text-ink-2">
-            {school.visionDescription}
-          </p>
+            <p className="mx-auto mt-9 max-w-[56ch] text-base leading-relaxed text-sky-100/90 sm:text-lg">
+              {school.visionDescription}
+            </p>
+          </div>
         </div>
+      </Reveal>
 
-        {/* Institutional Symbols */}
-        <div className="glass-pane rounded-3xl p-7 sm:p-9 lg:col-span-7">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-bold text-ink">
-              สัญลักษณ์ประจำสถาบัน
-            </h2>
-            <span className="inline-flex items-center gap-2 rounded-full border border-hairline bg-pane px-3.5 py-1.5 text-xs font-semibold text-ink">
-              <span className="h-3 w-3 rounded-full bg-gold" aria-hidden="true" />
-              <span className="h-3 w-3 rounded-full bg-sky" aria-hidden="true" />
-              สีเหลือง – สีฟ้า
-            </span>
+      {/* Institutional symbols: the emblem itself on backlit glass, then the symbols */}
+      <Reveal as="section" className="mt-10">
+        <div className="glass-pane grid grid-cols-1 gap-8 rounded-3xl p-6 sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <figure className="lg:col-span-5">
+            <div className="emblem-stage">
+              <span aria-hidden="true" className="emblem-tile emblem-tile--a" />
+              <span aria-hidden="true" className="emblem-tile emblem-tile--b" />
+              <span aria-hidden="true" className="emblem-tile emblem-tile--c" />
+              <span aria-hidden="true" className="emblem-tile emblem-tile--d" />
+              <div className="emblem-plate">
+                <DriveImage
+                  fileId={school.logoId}
+                  alt="ตราสัญลักษณ์สถาบันเทคโนโลยีจิตรลดา"
+                  width={800}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+            <figcaption className="mt-5 flex items-center justify-center gap-3">
+              <span className="emblem-swatch" data-tone="gold">
+                <span aria-hidden="true" className="emblem-swatch-chip" />
+                สีเหลือง · วันจันทร์
+              </span>
+              <span className="emblem-swatch" data-tone="sky">
+                <span aria-hidden="true" className="emblem-swatch-chip" />
+                สีฟ้า · วันศุกร์
+              </span>
+            </figcaption>
+          </figure>
+
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">สัญลักษณ์ประจำสถาบัน</h2>
+            <ul className="mt-5 divide-y divide-hairline">
+              {school.symbols.map((symbol, idx) => {
+                const Icon = symbolIcons[idx] ?? Palette;
+                return (
+                  <li key={symbol.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 py-5">
+                    <Icon className="mt-1 h-5 w-5 text-gold-ink" strokeWidth={1.75} aria-hidden="true" />
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-ink">{symbol.title}</h3>
+                      <p className="mt-1 text-base leading-relaxed text-ink-2">{symbol.description}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-
-          <ul className="space-y-4">
-            {school.symbols.map((symbol, idx) => {
-              const Icon = symbolIcons[idx] ?? Palette;
-              return (
-                <li
-                  key={symbol.title}
-                  className="flex items-start gap-4 rounded-2xl border border-hairline bg-pane p-4"
-                >
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline-strong bg-cobalt/10 text-accent">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base font-bold text-ink">
-                      {symbol.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-3 sm:text-base">
-                      {symbol.description}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </Reveal>
 

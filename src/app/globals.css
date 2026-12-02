@@ -1825,6 +1825,231 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 }
 }
 
+/* =========================================================
+   /school: vision band and emblem stage
+   ========================================================= */
+@layer components {
+.vision-band {
+  isolation: isolate;
+  background:
+    radial-gradient(50% 80% at 50% 118%, rgba(240, 180, 41, 0.34) 0%, transparent 70%),
+    radial-gradient(40% 70% at 0% 100%, rgba(52, 152, 240, 0.4) 0%, transparent 72%),
+    radial-gradient(40% 70% at 100% 100%, rgba(52, 152, 240, 0.4) 0%, transparent 72%),
+    linear-gradient(180deg, #0e2a5c 0%, #0b2150 100%);
+  box-shadow:
+    0 28px 60px -30px rgba(14, 42, 92, 0.6),
+    inset 0 1px 0 rgba(186, 224, 255, 0.25);
+}
+
+.dark .vision-band {
+  box-shadow:
+    0 28px 60px -28px rgba(2, 6, 18, 0.85),
+    inset 0 0 0 1px rgba(186, 224, 255, 0.14);
+}
+
+/* Mirrored glass staircases at both lower corners */
+.vision-course {
+  position: absolute;
+  bottom: 18px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.9;
+}
+
+.vision-course[data-side="left"] {
+  left: 18px;
+}
+
+.vision-course[data-side="right"] {
+  right: 18px;
+}
+
+.vision-tile {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(186, 224, 255, 0.28);
+  border-radius: 3px;
+  background: rgba(220, 235, 255, 0.1);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset -1.5px -1.5px 3px rgba(2, 8, 22, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.vision-tile[data-tint="sky"] {
+  background: rgba(52, 152, 240, 0.62);
+}
+
+.vision-tile[data-tint="gold"] {
+  border-color: rgba(255, 226, 150, 0.5);
+  background: rgba(240, 180, 41, 0.82);
+}
+
+@media (max-width: 639px) {
+  .vision-tile {
+    width: 16px;
+    height: 16px;
+  }
+
+  .vision-course {
+    gap: 4px;
+    bottom: 12px;
+  }
+
+  .vision-course[data-side="left"] {
+    left: 12px;
+  }
+
+  .vision-course[data-side="right"] {
+    right: 12px;
+  }
+}
+
+/* The motto split on its own axis: two halves and a column of glass */
+.vision-motto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+
+.vision-motto-single {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5.2vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.vision-motto-axis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vision-motto-axis > span {
+  width: clamp(10px, 1.6vw, 16px);
+  height: clamp(10px, 1.6vw, 16px);
+  border: 1px solid rgba(186, 224, 255, 0.35);
+  border-radius: 2px;
+  background: rgba(220, 235, 255, 0.16);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.vision-motto-axis > span:nth-child(2) {
+  background: var(--gold);
+  border-color: transparent;
+}
+
+/* Emblem: the logo on a glass plate, lit gold and sky from behind */
+.emblem-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  max-width: 400px;
+  margin-inline: auto;
+  border-radius: 28px;
+  isolation: isolate;
+  background:
+    radial-gradient(58% 58% at 26% 24%, rgba(240, 180, 41, 0.55) 0%, transparent 70%),
+    radial-gradient(60% 60% at 78% 80%, rgba(52, 152, 240, 0.55) 0%, transparent 72%),
+    var(--canvas-tint);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.dark .emblem-stage {
+  background:
+    radial-gradient(58% 58% at 26% 24%, rgba(240, 180, 41, 0.36) 0%, transparent 70%),
+    radial-gradient(60% 60% at 78% 80%, rgba(52, 152, 240, 0.42) 0%, transparent 72%),
+    #0b1d40;
+}
+
+/* Hairline grid on the stage, fading toward the centre */
+.emblem-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 30%, #000 75%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 30%, #000 75%);
+}
+
+.emblem-plate {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  padding: 7%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 1.5px 1.5px 0 #ffffff,
+    0 0 0 8px rgba(255, 255, 255, 0.28),
+    0 26px 48px -20px rgba(14, 42, 92, 0.5);
+}
+
+/* Glass tiles stepping around the plate, two per corner */
+.emblem-tile {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--tile-border, var(--hairline-strong));
+  border-radius: 3px;
+  background: var(--pane);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  box-shadow:
+    inset 1.5px 1.5px 0 var(--tile-specular),
+    inset -1.5px -1.5px 4px var(--tile-shade),
+    var(--tile-drop);
+}
+
+.emblem-tile--a { left: 8%; top: 8%; background-color: rgba(240, 180, 41, 0.3); }
+.emblem-tile--b { left: 8%; top: 25%; width: 10%; }
+.emblem-tile--c { right: 8%; bottom: 8%; background-color: rgba(52, 152, 240, 0.28); }
+.emblem-tile--d { right: 25%; bottom: 8%; width: 10%; }
+
+.emblem-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 9999px;
+  background: var(--pane-strong);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.emblem-swatch-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), inset -1px -1px 2px rgba(14, 42, 92, 0.2);
+}
+
+.emblem-swatch[data-tone="gold"] .emblem-swatch-chip { background: var(--gold); }
+.emblem-swatch[data-tone="sky"] .emblem-swatch-chip { background: var(--sky); }
+}
+
 @media print {
   .route-wipe { display: none; }
   .roadmap-card,

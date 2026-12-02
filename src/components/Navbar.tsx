@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { SoundToggle } from '@/components/ClickSound';
 import { PORTFOLIO_DATA, type NavItem } from '@/data/portfolio';
 import { getDriveThumbnailUrl } from '@/lib/google-drive';
 
@@ -157,7 +158,8 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="ml-1 border-l border-hairline pl-2">
+          <div className="ml-1 flex items-center gap-2 border-l border-hairline pl-2">
+            <SoundToggle />
             <ThemeToggle />
           </div>
         </div>
@@ -176,6 +178,7 @@ export function Navbar() {
             บันทึกการฝึกสอน
           </Link>
 
+          <SoundToggle className="hidden sm:inline-flex" />
           <ThemeToggle />
 
           <button
@@ -242,6 +245,10 @@ export function Navbar() {
               );
             })}
           </nav>
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 border-t border-hairline px-4 py-3 sm:hidden">
+            <span className="font-display text-sm font-semibold text-ink-2">เสียงคลิก</span>
+            <SoundToggle />
+          </div>
         </div>
       ) : null}
     </header>

@@ -4,6 +4,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MotionGate } from '@/components/motion/MotionGate';
 import { PixelField } from '@/components/motion/PixelField';
+import { ClickSound } from '@/components/ClickSound';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { getDriveThumbnailUrl } from '@/lib/google-drive';
 import './globals.css';
@@ -67,6 +68,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col antialiased">
         <MotionGate />
         <PixelField />
+        <ClickSound />
         <Navbar />
         <main className="relative flex-grow">{children}</main>
         <Footer />
