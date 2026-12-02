@@ -28,7 +28,7 @@ export function EvidenceField({ side = 'left', className = '' }: EvidenceFieldPr
     >
       <div className="evidence-glow absolute inset-0" />
       <div
-        className="evidence-course absolute bottom-0 grid"
+        className="evidence-course absolute grid"
         style={{ gridTemplateColumns: `repeat(${heights.length}, var(--course-tile))` }}
       >
         {Array.from({ length: rows }, (_, r) =>

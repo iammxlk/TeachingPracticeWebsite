@@ -94,6 +94,7 @@ export default function ProfilePage() {
                   <div className="flex items-center gap-2 text-xs font-semibold text-ink-3">
                     <Building2
                       className="h-4 w-4 text-accent"
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     สถานที่ฝึกประสบการณ์

@@ -215,6 +215,11 @@ body::before {
   outline-color: var(--gold);
 }
 
+/* Cells inside clipped (overflow-hidden) panels draw their ring inside the cell */
+.block-cell :focus-visible {
+  outline-offset: -3px;
+}
+
 a {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
@@ -251,9 +256,10 @@ h1, h2, h3, h4, .font-display {
   text-wrap: balance;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+/* Component classes live in the components layer so Tailwind utilities on the
+   same element win. Reveal, print and reduced-motion rules stay unlayered
+   below: they must beat transition utilities on the elements they animate. */
+@layer components {
 
 /* Architectural coordinate label: the only uppercase voice in the system,
    used on bottom baselines for real metadata (semester, week, year). */
@@ -285,14 +291,6 @@ h1, h2, h3, h4, .font-display {
     box-shadow var(--dur-base) var(--ease-expo),
     border-color 0.25s ease,
     background-color 0.25s ease;
-}
-
-.glass-pane-strong {
-  background: var(--pane-strong);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--shadow-pane);
 }
 
 .glass-pane-interactive:hover {
@@ -957,6 +955,7 @@ h1, h2, h3, h4, .font-display {
 .animate-glass-settle {
   animation: glass-settle 0.55s var(--ease-expo) both;
 }
+}
 
 /* Scroll reveal. Hidden state applies only once MotionGate has set
    html.motion-ok, and hiding is instant: only the reveal itself animates.
@@ -1010,6 +1009,7 @@ html.motion-ok [data-reveal="fade"]:not([data-shown]) {
   }
 }
 
+@layer components {
 /* Centred compositions (e.g. the research placeholder) clear the middle */
 @media (min-width: 1024px) {
   .facade--centered .facade-veil {
@@ -1179,6 +1179,7 @@ html.motion-ok [data-reveal="fade"]:not([data-shown]) {
 .tilt-holo[data-pointer="on"] .tilt-holo-glare {
   opacity: 0.9;
 }
+}
 
 /* Lesson booklets are dealt onto the panel */
 html.motion-ok [data-reveal="deal"]:not([data-shown]) {
@@ -1212,6 +1213,7 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   transform: scale(1.4) rotate(-20deg);
 }
 
+@layer components {
 .eval-seal {
   display: inline-flex;
   align-items: center;
@@ -1535,6 +1537,7 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 @keyframes field-sink {
   from { translate: 0 0; }
   to { translate: 0 40px; }
+}
 }
 
 @media print {

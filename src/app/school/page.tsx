@@ -53,7 +53,7 @@ export default function SchoolPage() {
             </p>
             <CoordRow onGlass
               items={school.timeline.map((t) => t.year)}
-              className="mt-6 justify-center md:justify-start"
+              className="mx-auto mt-6 justify-center md:mx-0 md:justify-start"
             />
           </div>
         </div>

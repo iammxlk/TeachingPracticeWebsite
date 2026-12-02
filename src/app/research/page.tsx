@@ -18,7 +18,7 @@ export default function ResearchPage() {
             <FlaskConical className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
           </div>
 
-          <h1 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">
+          <h1 className="font-display text-3xl font-extrabold leading-[1.22] tracking-[-0.015em] text-ink sm:text-4xl">
             วิจัยในชั้นเรียน
           </h1>
 
