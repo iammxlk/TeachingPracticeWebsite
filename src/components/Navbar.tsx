@@ -178,7 +178,9 @@ export function Navbar() {
             บันทึกการฝึกสอน
           </Link>
 
-          <SoundToggle className="hidden sm:inline-flex" />
+          <span className="hidden sm:inline-flex">
+            <SoundToggle />
+          </span>
           <ThemeToggle />
 
           <button

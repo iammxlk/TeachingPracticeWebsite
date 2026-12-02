@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, Prompt, Sarabun } from 'next/font/google';
+import { Noto_Sans_Thai } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MotionGate } from '@/components/motion/MotionGate';
@@ -9,24 +9,12 @@ import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { getDriveThumbnailUrl } from '@/lib/google-drive';
 import './globals.css';
 
-const prompt = Prompt({
+// One family for every Thai and Latin word on the site. Coordinates and codes
+// use VCR OSD Mono, self-hosted from /public/fonts (see globals.css).
+const notoSansThai = Noto_Sans_Thai({
   subsets: ['thai', 'latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-prompt',
-  display: 'swap',
-});
-
-const sarabun = Sarabun({
-  subsets: ['thai', 'latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sarabun',
-  display: 'swap',
-});
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-archivo',
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-noto-thai',
   display: 'swap',
 });
 
@@ -60,7 +48,7 @@ export default function RootLayout({
     <html
       lang="th"
       suppressHydrationWarning
-      className={`${prompt.variable} ${sarabun.variable} ${archivo.variable}`}
+      className={notoSansThai.variable}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

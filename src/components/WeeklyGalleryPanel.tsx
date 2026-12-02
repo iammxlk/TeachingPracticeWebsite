@@ -108,7 +108,7 @@ export function WeeklyGalleryPanel({
                   : 'border-hairline bg-pane text-ink hover:border-hairline-strong hover:bg-pane-strong'
               }`}
             >
-              <span className="font-coord text-xs font-semibold tracking-[0.05em] tabular-nums [font-stretch:87.5%]">
+              <span className="font-coord text-xs tracking-[0.05em] tabular-nums">
                 W{String(week.week).padStart(2, '0')}
               </span>
               <span

@@ -52,39 +52,39 @@ colors:
   meeting-teal: "#0d9488"
 typography:
   display:
-    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3.6rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 800
     lineHeight: 1.22
     letterSpacing: "-0.015em"
   title:
-    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.875rem"
     fontWeight: 700
     lineHeight: 1.25
   subtitle:
-    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.3
   body:
-    fontFamily: "Sarabun, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
   label:
-    fontFamily: "Prompt, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Noto Sans Thai, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.4
   coord:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "VCR OSD Mono, Noto Sans Thai, ui-monospace, monospace"
     fontSize: "0.6875rem"
     fontWeight: 600
     lineHeight: 1.4
@@ -288,7 +288,7 @@ This world replaced the earlier "Daylight Glazier Archive" rendition, which had 
 - Ice-alabaster `canvas` ruled by a fixed 1px `grid-line` column grid (4 columns on phones, 12 from 640px) that fades downward.
 - Stepped 3px-cornered frosted tiles over a backlit CDTI colour field, on a 12-column hero facade and a 24-column banner facade. Below the hero, an evidence field puts light and a short glass course behind the evidence zones too.
 - Readability veils that clear the reading zone while the rest of the facade keeps glowing.
-- Archivo semi-condensed uppercase tabular coordinate labels on bottom baselines, the only uppercase voice in the system.
+- VCR OSD Mono uppercase coordinate labels and codes on bottom baselines: the only uppercase voice in the system, and the type-side echo of the 8-bit pixel field.
 - Full-perimeter hairlines, frosted blur, specular top rims, and diffuse navy-tinted shadows, never hard offsets.
 - One expo-out motion grammar: settle, reveal, count-up, and pointer backlight. It is extended by a depth layer: route wipe, theme sweep, facade assembly, 3D tilt, flip grids, scroll parallax, and a lit history roadmap. All of it switches off under reduced motion.
 
@@ -326,11 +326,10 @@ The palette is Chitralada Technology Institute's royal blue, sky, and gold, set 
 
 ## Typography
 
-**Display Font:** Prompt (Thai + Latin geometric sans, weights 400–800)
-**Body Font:** Sarabun (Thai + Latin reading sans, weights 300–700)
-**Coordinate Font:** Archivo (Latin, width axis, set semi-condensed at 87.5%)
+**Display and Body Font:** Noto Sans Thai (Thai + Latin, weights 300–800, `--font-noto-thai` via next/font)
+**Coordinate Font:** VCR OSD Mono (Latin only, one weight, self-hosted at `public/fonts/VCR_OSD_MONO.ttf`; Thai inside a coordinate falls back to Noto Sans Thai)
 
-**Character:** Prompt gives Thai headings and controls an architectural, well-built voice. Sarabun keeps long practicum prose easy to read. Archivo semi-condensed is the surveyor's annotation on the facade: small, uppercase, and tabular.
+**Character:** One family, Noto Sans Thai, carries every Thai and Latin word, so headings at 800 and prose at 400 read as one voice. VCR OSD Mono is the 8-bit annotation on the facade: course codes, week numbers, spine labels and coordinates. It has one weight, so coordinate rules set `font-weight: 400` and `font-synthesis: none`, because a synthesised bold smears pixel glyphs.
 
 ### Hierarchy
 - **Display** (`display`; 800, 2rem on phones, 3rem at sm, 3.6rem at lg; leading 1.2; tracking -0.015em): Home hero headline only. It is set as three stacked lines whose luminance steps from `ink` to `ink`/80 to `accent`. Leading 1.2 and tracking -0.015em are the system values for Thai lines, because Thai stacked marks need the room. Leading 1.08 and tracking -0.03em are reserved for Latin-only display lines.
@@ -338,8 +337,8 @@ The palette is Chitralada Technology Institute's royal blue, sky, and gold, set 
 - **Title** (`title`; 700, 1.5rem rising to 1.875rem; leading 1.25): Section `h2` headings.
 - **Subtitle** (`subtitle`; 700, 1.25rem rising to 1.5rem; leading 1.3): Featured pane `h3`. Compact directory cells use 1rem at leading 1.35.
 - **Body** (`body`; 400, 1rem rising to 1.125rem in the hero; leading 1.625; max 65ch): Intros, descriptions, and reflections. Supporting text drops to 0.875rem or 0.75rem in `ink-3`.
-- **Label** (`label`; Prompt 600, 0.8125rem–1rem): Buttons, chips, nav links, and inline link affordances.
-- **Coordinate** (`coord`; Archivo 600, 0.6875rem, tracking 0.06em, uppercase, tabular, `ink-3`): Bottom-baseline metadata such as `SEMESTER 1–2 / 2569 · W01–W48 · CDTI · BANGKOK`. Items are separated by a 6px outlined square at 50% opacity.
+- **Label** (`label`; Noto Sans Thai 600, 0.8125rem–1rem): Buttons, chips, nav links, and inline link affordances.
+- **Coordinate** (`coord`; VCR OSD Mono 400, 0.6875rem, tracking 0.06em, uppercase, tabular, `ink-3`): Bottom-baseline metadata such as `SEMESTER 1–2 / 2569 · W01–W48 · CDTI · BANGKOK`. Items are separated by a 6px outlined square at 50% opacity.
 
 **The Heading Speaks Alone Rule.** Headings never carry an uppercase kicker or eyebrow label above them. Hierarchy comes from scale, weight, luminance, and spacing alone. Chips, status pills, and badges come *after* their heading, never above it. This holds on the home bento, the evaluation cards, and the teaching-log day pane alike.
 
@@ -357,7 +356,7 @@ Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutt
 - **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
 - **Banner facade (inner routes):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. It carries only the `headline` and the description (60ch). Each route passes its own evidence (`src/components/RouteEvidence.tsx`), so no two routes open alike:
   - `/schedule`: the teaching week as glass blocks (`WeekGrid`), five days by eight periods with the lunch break as a gap. Cells are tinted by time of day, sky in the morning to gold by period 8, and claim no lessons. A pointer lights a cell in steps. The real timetable stays in the section below, not in the header.
-  - `/lesson-plans`: a course register (`CourseRegister`) listing every course taught by code (Archivo), with its name, semester and status (sky = plans published, gold = กำลังพัฒนา). Each row jumps to that course.
+  - `/lesson-plans`: a course register (`CourseRegister`) listing every course taught by code (VCR OSD Mono), with its name, semester and status (sky = plans published, gold = กำลังพัฒนา). Each row jumps to that course.
     - Below the header, the page divides by semester with a `SemesterRule` (heading on a hairline).
     - Every course block opens with the same `CourseHead`: code, then name.
     - The published course carries its shelf of glass spines (`PlanShelf`) beside its head.
@@ -396,13 +395,13 @@ The geometry pairs crisp glass blocks with soft architectural frames. Glass tile
 ## Components
 
 ### Buttons
-- **Shape:** Full pill (`pill`), minimum 44px tall, with a Prompt semibold label and a lucide icon on the leading side.
+- **Shape:** Full pill (`pill`), minimum 44px tall, with a Noto Sans Thai semibold label and a lucide icon on the leading side.
 - **Primary:** Royal Navy fill, white label, a 1px white/16 border, a specular inset rim, and a navy ambient shadow. On hover it shifts to cobalt, lifts -1px, and blooms cobalt. In dark mode the fill is `dark-cobalt` and the hover is `#2a6fe0`.
 - **Glass:** `pane` frost with 12px blur, a `hairline` border, and `ink` text. On hover it moves to `pane-strong`, picks up the `hairline-strong` border, and lifts -1px.
 - **Focus:** A 2px `accent` outline (gold in dark mode).
 
 ### Chips
-- **Outline chip:** A 32px pill with a `hairline-strong` border and `pane-quiet` frost, in Prompt 600 at 0.8125rem with a 16px lucide icon. It carries identity and placement facts.
+- **Outline chip:** A 32px pill with a `hairline-strong` border and `pane-quiet` frost, in Noto Sans Thai 600 at 0.8125rem with a 16px lucide icon. It carries identity and placement facts.
 - **Gold outline chip:** A gold/55 border on `gold-soft` with `gold-ink` text. It marks the placement, booklet counts, and in-development status.
 - **Footer chip:** A 44px pill in white/8 glass with a white/18 border, brightening on hover.
 
@@ -415,7 +414,7 @@ The geometry pairs crisp glass blocks with soft architectural frames. Glass tile
 
 ### Navigation
 - A sticky 64px header in `pane` frost with `backdrop-blur-xl`. On scroll it turns to `pane-strong` with a hairline bottom border and the scrolled shadow. The brand is the CDTI crest in a white squircle beside the owner's name.
-- **Desktop (from 1280px):** Eight Prompt-medium links at 40px tall. One navy pill (cobalt in dark mode) slides to the current link with expo easing. It does not animate on first placement. A hairline separates the Sun/Moon theme toggle.
+- **Desktop (from 1280px):** Eight Noto Sans Thai medium links at 40px tall. One navy pill (cobalt in dark mode) slides to the current link with expo easing. It does not animate on first placement. A hairline separates the sound toggle and the Sun/Moon theme toggle.
 - **Below 1280px:** A teaching-log shortcut pill, the theme toggle, and a 44px menu button that opens a frosted drawer. The drawer is one column on phones and two from 640px, and the active card floods navy. Escape closes it.
 
 ### Signature Component: Glass-Tile Facade (`GlassTileBackdrop`)
@@ -428,6 +427,22 @@ The facade layers, from back to front:
 6. On phones in the hero only, the lit phone course sits above the veil, behind the portrait band.
 
 A `subtle` variant for in-page panels keeps only the colour glow and an 11rem run of hairlines.
+
+### Glass rim (every frame)
+`glass-pane`, `glass-pane-quiet` and `banner-plate` carry a 1.5px gradient rim just inside the border (`--pane-rim`): cobalt at the top-left fading to gold at the bottom-right, like the edge of thick glass. It is opacity 0.8, 0.45 on quiet panes, and 1 on hover of `glass-pane-interactive`. Dashed `plan-draft` slots hide it. `--shadow-pane` adds a long cobalt-tinted drop under each pane.
+
+### Click sound (`ClickSound`)
+A soft glass tap synthesised with Web Audio (`src/lib/click-sound.ts`), with no audio file.
+- **Sound:** sine partials at 1760 and 2637 Hz, bending down 18% over 80ms, peak gain 0.045.
+- **When it plays:** only when the visitor activates a link, button or control. It never plays on load or on a timer.
+- **Off switch:** `SoundToggle` sits in the navbar, and in the drawer on phones. The choice is stored as `cdti-sound`. `data-no-click-sound` opts an element out.
+
+### /school: vision band and emblem stage
+- **Vision band:** a symmetric navy band (`vision-band`). The motto splits at its space into two gold halves either side of a three-block glass axis, with mirrored glass staircases at both lower corners.
+- **Emblem stage:** the school logo sits on a white glass plate over a gold and sky backlit stage (`emblem-stage`) with a fading hairline grid and stepped glass tiles. The two school colours appear as swatches below it.
+
+### Placeholders
+Anything still to come is a dashed `plan-draft` slot with a gold square status and the empty shape of what will fill it: a ghost shelf for lesson plans, or a dashed seal ring for evaluations. It is never an icon in a rounded square.
 
 ### Signature Component: 8-bit Pixel Field (`PixelField`)
 The glass blocks are the building's pixels, so the site ground is drawn the same way. A fixed canvas (`.pixel-field-canvas`, z -2, under the hairline grid) replaces the smooth body washes with a 12px pixel light field. The pixels are 10px squares with a 1px gap, quantised to four levels with a 4x4 Bayer dither.
@@ -446,17 +461,17 @@ Always pair it with Clear Frost panes above. Use it wherever frosted evidence pa
 **Archive-field variant (`archive-field`).** The weekly photo archive pane on the teaching log (a clear pane that is `relative isolate overflow-hidden`) holds the field *inside* itself. The field fills only the header band (`h-44`, `sm:h-40`) and sits behind the title, chips, and Drive action. The course is smaller: `archive-course-tile` blocks, `archive-course-tile-phone` on phones. It sits at bottom 18% and right 30% (on phones, bottom 8% and right 6%). The glow is its own and unmasked: gold (0.34) near the centre-right and sky (0.3) at the upper right. The pane's `overflow-hidden` contains it. The log page has no field outside this pane.
 
 ### Signature Component: Portrait Bevel Frame
-A square photo inside a 10px bevelled glass block. The block layers the tile gradient over `pane`, uses the tile border, specular, and shade, and casts a deep navy drop. A Prompt caption row holds the academic year and a cobalt department tag.
+A square photo inside a 10px bevelled glass block. The block layers the tile gradient over `pane`, uses the tile border, specular, and shade, and casts a deep navy drop. A Noto Sans Thai caption row holds the academic year and a cobalt department tag.
 
 ### Signature Component: Footer Glass Course
-The footer is a navy ground (`footer-ground`, or `dark-footer-ground` in dark mode) with sky and gold glows. It is capped by a 12px course of glass blocks: a cobalt-to-sky-to-gold gradient cut into 24 blocks by white/45 joints, with an inset rim and an inset shade. Gold Prompt headings, footer chips, and a coordinate row at sky-200/60 close the page.
+The footer is a navy ground (`footer-ground`, or `dark-footer-ground` in dark mode) with sky and gold glows. It is capped by a 12px course of glass blocks: a cobalt-to-sky-to-gold gradient cut into 24 blocks by white/45 joints, with an inset rim and an inset shade. Gold Noto Sans Thai headings, footer chips, and a coordinate row at sky-200/60 close the page.
 
 ### Signature Component: History Roadmap (`HistoryRoadmap`)
 The school route's history, set as a lit glass road.
 - **Track:** A `roadmap-track` rail in `pane-strong` with a hairline border, at the left on phones (`roadmap-track-x-phone`) and centred from 1024px. Stops alternate sides there, with a monument on the side opposite each card.
 - **Fill and orb:** As the visitor scrolls, measured against a reading line at 60% of viewport height, a gradient fill (sky, then cobalt, then gold, with a gold glow) scales down the rail. A glass orb with a white core and gold halo (`roadmap-orb`) travels with it.
 - **Nodes:** `roadmap-node` dots turn gold when lit (`roadmap-node-lit`, with a gold ring and glow) and ripple once, scaling 0.5 to 2.4 over 1.2s.
-- **Year numerals:** Prompt 800, `accent`, clamp 2.25–3.25rem, tabular, after a `ink-3` "พ.ศ." era label. They roll digit by digit on reels (1.3s, 90ms per digit).
+- **Year numerals:** Noto Sans Thai 800, `accent`, clamp 2.25–3.25rem, tabular, after a `ink-3` "พ.ศ." era label. They roll digit by digit on reels (1.3s, 90ms per digit).
 - **Monuments (from 1024px):** Each stop raises a monument of `glass-tile` blocks, `roadmap-block` tall. Era one has 2 blocks and each later era adds one (up to 5). Widths step down from the base by 26px (52px plus 26px per block above). The top block is tinted sky, cobalt, or gold by era. A gold-to-sky glow sits behind each monument. Blocks rise in 110ms apart.
 - **Cards:** `roadmap-card` frosted panes. Unlit cards dim to 0.28 opacity and turn 10deg rotateY away (mirrored on the right).
 - **Complete without motion:** At the end of the page, without JS, under reduced motion, and in print, every stop shows lit and every card and block sits in place.

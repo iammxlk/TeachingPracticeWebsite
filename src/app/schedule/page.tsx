@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
-import { Clock, Hourglass } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 import { WeekGrid } from '@/components/RouteEvidence';
 import { ScheduleViewerClient } from '@/components/ScheduleViewerClient';
@@ -49,24 +49,22 @@ export default function SchedulePage() {
 
       {/* Semester 2/2569 Upcoming Frosted Pane */}
       <Reveal as="section" className="mt-8">
-        <div className="glass-pane-quiet rounded-3xl p-6 sm:p-10">
+        <div className="plan-draft glass-pane-quiet rounded-3xl p-6 sm:p-10">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-5">
             <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">
               {schedule.semester2.label}
             </h2>
-            <span className="rounded-full border border-gold/45 bg-gold-soft px-3.5 py-1 font-display text-xs font-semibold text-gold-ink">
+            <p className="inline-flex items-center gap-2 font-display text-sm font-semibold text-gold-ink">
+              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px] bg-gold" />
               รอการอัปเดต
-            </span>
+            </p>
           </div>
 
-          <div className="flex flex-col items-center justify-center py-10 text-center">
-            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-hairline bg-pane text-ink-3">
-              <Hourglass className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-            </span>
+          <div className="py-4">
             <h3 className="font-display text-xl font-bold text-ink">
               {schedule.semester2.placeholderTitle}
             </h3>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-3 sm:text-base">
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-2 sm:text-base">
               {schedule.semester2.placeholderDescription}
             </p>
           </div>

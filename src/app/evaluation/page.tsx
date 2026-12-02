@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Reveal } from '@/components/motion/Reveal';
-import { Clock } from 'lucide-react';
 import { EvaluationBooksClient } from '@/components/DocumentGridClient';
 import { PageBanner } from '@/components/PageBanner';
 import { EvaluatorSeals } from '@/components/RouteEvidence';
@@ -42,9 +41,10 @@ export default function EvaluationPage() {
           <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
             ภาคเรียนที่ 2 / 2569
           </h2>
-          <span className="rounded-full border border-gold/45 bg-gold-soft px-4 py-1 font-display text-xs font-semibold text-gold-ink">
+          <p className="inline-flex items-center gap-2 font-display text-sm font-semibold text-gold-ink">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-[2px] bg-gold" />
             รอการประเมินปลายภาคเรียน
-          </span>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -60,17 +60,14 @@ export default function EvaluationPage() {
           ].map((item) => (
             <div
               key={item.title}
-              className="glass-pane-quiet flex flex-col items-center justify-center rounded-3xl p-8 text-center"
+              className="plan-draft glass-pane-quiet flex items-start justify-between gap-6 rounded-3xl p-6 sm:p-8"
             >
-              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-hairline bg-pane text-ink-3">
-                <Clock className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <h3 className="font-display text-lg font-bold text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-3">
-                {item.desc}
-              </p>
+              <div className="min-w-0">
+                <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-2 sm:text-base">{item.desc}</p>
+              </div>
+              {/* The seal that will be pressed here at the end of the semester */}
+              <span aria-hidden="true" className="ghost-seal" />
             </div>
           ))}
         </div>

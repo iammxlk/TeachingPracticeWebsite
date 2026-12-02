@@ -1,4 +1,16 @@
 @import "tailwindcss";
+
+/* 8-bit voice for coordinates, codes and numerals. Drop the font file at
+   public/fonts/VCR_OSD_MONO.ttf; until then the stack falls back cleanly. */
+@font-face {
+  font-family: "VCR OSD Mono";
+  src:
+    local("VCR OSD Mono"),
+    url("/fonts/VCR_OSD_MONO.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================================
@@ -32,9 +44,12 @@
   --grid-line: rgba(14, 42, 92, 0.05);
 
   --shadow-pane:
-    0 18px 40px -22px rgba(14, 42, 92, 0.16),
-    0 2px 6px -2px rgba(14, 42, 92, 0.06),
+    0 22px 46px -24px rgba(14, 42, 92, 0.24),
+    0 34px 64px -40px rgba(22, 82, 184, 0.3),
+    0 3px 8px -3px rgba(14, 42, 92, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  /* Glass rim: thick-glass edge, lit white top-left, sky and gold bottom-right */
+  --pane-rim: linear-gradient(135deg, rgba(22, 82, 184, 0.34) 0%, rgba(52, 152, 240, 0.1) 38%, rgba(52, 152, 240, 0.18) 62%, rgba(240, 180, 41, 0.72) 100%);
   --shadow-pane-hover:
     0 26px 50px -22px rgba(22, 82, 184, 0.26),
     0 6px 14px -6px rgba(14, 42, 92, 0.08),
@@ -86,6 +101,7 @@
     0 22px 48px -20px rgba(2, 6, 16, 0.72),
     0 4px 12px -4px rgba(2, 8, 22, 0.4),
     inset 0 1px 0 rgba(186, 224, 255, 0.14);
+  --pane-rim: linear-gradient(135deg, rgba(186, 224, 255, 0.5) 0%, rgba(186, 224, 255, 0.12) 32%, rgba(52, 152, 240, 0.3) 68%, rgba(240, 180, 41, 0.42) 100%);
   --shadow-pane-hover:
     0 26px 56px -18px rgba(14, 65, 156, 0.48),
     0 8px 20px -6px rgba(2, 8, 22, 0.55),
@@ -107,9 +123,10 @@
 }
 
 @theme inline {
-  --font-display: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-sarabun), ui-sans-serif, system-ui, sans-serif;
-  --font-coord: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-noto-thai), ui-sans-serif, system-ui, sans-serif;
+  /* VCR OSD Mono has no Thai glyphs: Thai in a coordinate falls back to Noto */
+  --font-coord: "VCR OSD Mono", var(--font-noto-thai), ui-monospace, monospace;
 
   --color-canvas: var(--canvas);
   --color-canvas-tint: var(--canvas-tint);
@@ -281,9 +298,9 @@ h1, h2, h3, h4, .font-display {
    used on bottom baselines for real metadata (semester, week, year). */
 .coord {
   font-family: var(--font-coord);
-  font-stretch: 87.5%;
+  font-synthesis: none;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -323,6 +340,44 @@ h1, h2, h3, h4, .font-display {
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border: 1px solid var(--hairline);
   box-shadow: var(--shadow-quiet);
+}
+
+/* Every frosted frame carries a glass rim just inside its border */
+.glass-pane,
+.glass-pane-quiet,
+.banner-plate {
+  position: relative;
+}
+
+.glass-pane::after,
+.glass-pane-quiet::after,
+.banner-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--pane-rim);
+  opacity: 0.8;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.3s ease;
+}
+
+.glass-pane-quiet::after {
+  opacity: 0.45;
+}
+
+.glass-pane-interactive:hover::after {
+  opacity: 1;
+}
+
+/* Dashed in-development slots keep their dashed edge */
+.plan-draft::after {
+  display: none;
 }
 
 /* Frosted square glass tile */
@@ -1558,9 +1613,9 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 
 .week-grid-head {
   font-family: var(--font-coord);
-  font-stretch: 87.5%;
+  font-synthesis: none;
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: 400;
   text-align: center;
   color: var(--ink-3);
 }
@@ -1613,8 +1668,8 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 .course-code-sm,
 .course-code-md {
   font-family: var(--font-coord);
-  font-stretch: 87.5%;
-  font-weight: 700;
+  font-synthesis: none;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--accent);
@@ -1747,9 +1802,9 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
 
 .plan-spine-label {
   font-family: var(--font-coord);
-  font-stretch: 87.5%;
+  font-synthesis: none;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.04em;
 }
 
@@ -1774,6 +1829,16 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   border: 1.5px dashed var(--hairline-strong);
   border-bottom: 0;
   border-radius: 3px 3px 0 0;
+}
+
+/* Where an evaluator's seal will be pressed: a dashed ring at the seal's angle */
+.ghost-seal {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 2px dashed var(--hairline-strong);
+  border-radius: 50%;
+  transform: rotate(-12deg);
 }
 
 /* /evaluation: header seals, larger and laid at two angles */
