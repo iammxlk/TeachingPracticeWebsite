@@ -1267,42 +1267,6 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   }
 }
 
-/* Timetable magnifier */
-.schedule-lens {
-  position: absolute;
-  left: calc(var(--mx, 50%) - 90px);
-  top: calc(var(--my, 50%) - 90px);
-  width: 180px;
-  height: 180px;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 1px solid var(--tile-border);
-  background: var(--pane-strong);
-  box-shadow:
-    inset 1.5px 1.5px 0 var(--tile-specular),
-    0 0 0 4px rgba(255, 255, 255, 0.35),
-    0 22px 40px -16px rgba(14, 42, 92, 0.55);
-  opacity: 0;
-  transform: scale(0.6);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.35s var(--ease-expo);
-}
-
-.schedule-lens[data-on] {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.schedule-lens-img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--cw, 100%);
-  height: var(--ch, 100%);
-  transform-origin: 0 0;
-  transform: translate(calc(90px - var(--mx, 0px) * 2.2), calc(90px - var(--my, 0px) * 2.2)) scale(2.2);
-}
-
 /* History roadmap */
 .roadmap {
   position: relative;
@@ -1645,15 +1609,45 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   color: var(--accent);
 }
 
-/* /lesson-plans: the course code set like a printed course number */
-.course-code {
+/* /lesson-plans: course codes set like printed course numbers */
+.course-code-sm,
+.course-code-md {
   font-family: var(--font-coord);
   font-stretch: 87.5%;
-  font-size: clamp(2.6rem, 6vw, 4.25rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.course-code-sm {
+  font-size: 1.125rem;
+}
+
+.course-code-md {
+  font-size: 1.375rem;
+}
+
+/* One line of the course register: code in a fixed column, then name and status */
+.course-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 12px 2px;
+}
+
+@media (min-width: 640px) {
+  .course-row {
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .course-row {
+    min-width: 25rem;
+  }
 }
 
 /* A shelf of glass spines standing on one hairline */
@@ -1757,6 +1751,29 @@ html.motion-ok [data-reveal="stamp"]:not([data-shown]) {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+/* Courses whose plans are still being written: a dashed slot and an empty shelf */
+.plan-draft {
+  border-style: dashed;
+  border-color: var(--hairline-strong);
+}
+
+.ghost-shelf {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 0 2px;
+  border-bottom: 2px dashed var(--hairline-strong);
+}
+
+.ghost-spine {
+  width: 20px;
+  height: var(--spine-h, 50px);
+  border: 1.5px dashed var(--hairline-strong);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
 }
 
 /* /evaluation: header seals, larger and laid at two angles */

@@ -319,9 +319,12 @@ export const PORTFOLIO_DATA = {
     },
     semester2: {
       label: 'ภาคเรียนที่ 2 / 2569',
-      placeholderTitle: 'รอการจัดสรรรายวิชา',
-      placeholderDescription:
-        'ข้อมูลแผนการจัดการเรียนรู้ของภาคเรียนที่ 2/2569 จะถูกนำมาอัปเดตและแสดงผลที่นี่ เมื่อได้รับมอบหมายรายวิชาเรียบร้อยแล้ว',
+      // Assigned courses whose lesson plans are still being written
+      courses: [
+        { code: '21901-2017', name: 'วิชาเทคโนโลยีการนำเข้าข้อมูลเข้าสู่ระบบคอมพิวเตอร์' },
+        { code: '20001-1005', name: 'วิชาการใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ' },
+      ],
+      status: 'กำลังพัฒนา',
     },
   },
 

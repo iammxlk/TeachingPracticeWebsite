@@ -116,7 +116,6 @@ spacing:
   course-tile-phone: "44px"
   title-min: "12rem"
   hit-target: "44px"
-  lens: "180px"
   roadmap-block: "40px"
   roadmap-node: "18px"
   roadmap-orb: "26px"
@@ -236,10 +235,6 @@ components:
   route-wipe-panel:
     backgroundColor: "{colors.navy}"
     height: "100vh"
-  schedule-lens:
-    backgroundColor: "{colors.pane-strong}"
-    rounded: "{rounded.pill}"
-    size: "{spacing.lens}"
   eval-seal:
     backgroundColor: "{colors.navy}"
     textColor: "{colors.gold}"
@@ -362,7 +357,11 @@ Pages sit in a centred 1280px container (`max-w-7xl`) with `gutter-phone`, `gutt
 - **Lesson-plan rows:** Each cell is a wrapping row. The title block has a `title-min` minimum width, and the actions push right with `ml-auto`, so on narrow phones the actions drop below the title instead of crushing it.
 - **Banner facade (inner routes):** `PageBanner` is a short band with a 24-column × 3-row tile profile that dips through the middle, 12 columns on phones. It carries only the `headline` and the description (60ch). Each route passes its own evidence (`src/components/RouteEvidence.tsx`), so no two routes open alike:
   - `/schedule`: the teaching week as glass blocks (`WeekGrid`), five days by eight periods with the lunch break as a gap. Cells are tinted by time of day, sky in the morning to gold by period 8, and claim no lessons. A pointer lights a cell in steps. The real timetable stays in the section below, not in the header.
-  - `/lesson-plans`: the course code at display size in Archivo (`CourseMark`), plus a shelf of glass spines that jump to each plan (`PlanShelf`).
+  - `/lesson-plans`: a course register (`CourseRegister`) listing every course taught by code (Archivo), with its name, semester and status (sky = plans published, gold = กำลังพัฒนา). Each row jumps to that course.
+    - Below the header, the page divides by semester with a `SemesterRule` (heading on a hairline).
+    - Every course block opens with the same `CourseHead`: code, then name.
+    - The published course carries its shelf of glass spines (`PlanShelf`) beside its head.
+    - A course still being written is a dashed `plan-draft` slot with a gold status and an empty ghost shelf, hidden on phones. It is never an icon-tile placeholder.
   - `/evaluation`: the two evaluator seals (`EvaluatorSeals`).
   - `/teaching-log`: one glass cell per practicum week, lit by semester where a photo folder exists (`WeekStrip`).
   - `/profile`: no band. The student card is the header, the name is the h1, and details are a `dl` record, not cards.
@@ -468,8 +467,8 @@ A `seal` circle in navy with a gold lucide icon, a white highlight, a `pane-stro
 ### Signature Component: Holographic ID Card (`TiltHolo`)
 The profile identity card. It tilts deeply toward the pointer, its shadow follows the pointer, and a white, gold, and sky holographic glare (overlay blend) slides across it. At rest, and under reduced motion, it is flat.
 
-### Schedule Magnifier
-A round glass lens on the timetable image for fine pointers only. It is `lens` wide with a `pane-strong` fill, tile-bevel rim, and white/35 ring, and shows the timetable at 2.2× under the pointer. Touch devices keep the existing zoom and open-in-new-tab actions.
+### Schedule viewer
+The timetable image has no hover zoom (removed at the owner's request). Clicking opens it full screen in the lightbox, and a button opens the Drive original.
 
 ### Tap targets (`hit-44`)
 Dense pills (nav links, calendar month pills, log filters) keep their visual size. An invisible centred layer extends their pointer and touch target to at least `hit-target` in both directions. `tests/tap-targets.test.ts` guards this.
@@ -500,7 +499,6 @@ The depth layer extends the same grammar. Everything below moves only by transfo
   - `deal` drops lesson booklets onto the panel from `translate3d(0, -26px, 0) rotateX(42deg) rotate(-2.5deg)`.
   - `stamp` presses the evaluation seal in from `scale(2) rotate(-30deg)` over 0.62s using the overshoot curve `cubic-bezier(0.3, 1.7, 0.5, 1)`.
 - **Flip grid:** After the visitor's own change only (month, week), calendar days and weekly photos turn over from rotateX(-85deg) at 900px perspective. Each takes 0.6s and they are staggered 11ms per index. The animation uses fill-mode `backwards` so the selected day's 1.04 scale survives once it finishes.
-- **Schedule magnifier:** On fine pointers, a `schedule-lens` glass lens (`lens` wide, `pane-strong`, tile bevel, white/35 ring) follows the pointer over the timetable at 2.2× zoom. It scales in from 0.6.
 - **Scroll parallax:** Only when the browser supports `animation-timeline: view()` and reduced motion is not requested:
   - The evidence course rises from +60px to -60px across the zone's view.
   - The evidence glow sinks from -30px to +30px.
@@ -510,7 +508,7 @@ The depth layer extends the same grammar. Everything below moves only by transfo
 
 **The One Overshoot Rule.** Everything eases out with `--ease-expo`. The single deliberate exception is the `stamp` reveal on the evaluation seal (`cubic-bezier(0.3, 1.7, 0.5, 1)`), because it is a physical stamp pressing down. No other element overshoots.
 
-**The Depth Is Earned Rule.** 3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, magnifier, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float and the pixel field's stepped twinkle.
+**The Depth Is Earned Rule.** 3D motion runs only on first assembly (facade, headline), on navigation (route wipe), on the visitor's own pointer or choice (tilt, holo, depth layer, flip grid, theme sweep), or tied to scroll (parallax, roadmap). Nothing loops except the portrait's 8px float and the pixel field's stepped twinkle.
 
 ## Do's and Don'ts
 

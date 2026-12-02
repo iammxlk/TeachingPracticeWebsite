@@ -52,13 +52,43 @@ export function WeekGrid() {
   );
 }
 
-/** /lesson-plans: the course code at display size, as it is printed on the plans. */
-export function CourseMark({ code, name }: { code: string; name: string }) {
+export interface CourseEntry {
+  code: string;
+  name: string;
+  semester: string;
+  status: string;
+  ready: boolean;
+}
+
+/** Anchor id for a course section on /lesson-plans. */
+export const courseAnchor = (code: string) => `course-${code}`;
+
+/** /lesson-plans: the register of courses taught, by code, as a school prints it. */
+export function CourseRegister({ courses }: { courses: readonly CourseEntry[] }) {
   return (
-    <div className="banner-plate lg:ml-auto lg:w-fit lg:text-right">
-      <p className="course-code tabular-nums">{code}</p>
-      <p className="mt-2 font-display text-lg font-semibold text-accent">{name}</p>
-    </div>
+    <nav aria-label="รายวิชาที่รับผิดชอบสอน" className="banner-plate !py-2">
+      <ol className="divide-y divide-hairline">
+        {courses.map((course) => (
+          <li key={course.code}>
+            <a href={`#${courseAnchor(course.code)}`} className="course-row group">
+              <span className="course-code-sm tabular-nums">{course.code}</span>
+              <span className="min-w-0">
+                <span className="block font-display text-sm font-semibold leading-snug text-ink group-hover:text-accent">
+                  {course.name}
+                </span>
+                <span className="mt-0.5 flex items-center gap-2 text-xs text-ink-2">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-[2px] ${course.ready ? 'bg-sky' : 'bg-gold'}`}
+                  />
+                  {course.semester} · {course.status}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }
 
@@ -68,7 +98,7 @@ const SPINE_HEIGHTS = [88, 76, 82, 72, 86, 78, 74, 84, 80];
 /** /lesson-plans: the set of plans as a shelf of glass spines, each one a jump link. */
 export function PlanShelf({ units, bundleLabel }: { units: readonly LessonPlanUnit[]; bundleLabel: string }) {
   return (
-    <nav aria-label="ไปยังแผนการสอนรายเล่ม" className="banner-plate w-full !pb-0 sm:w-fit">
+    <nav aria-label="ไปยังแผนการสอนรายเล่ม">
       <ol className="plan-shelf">
         <li>
           <a href="#plan-bundle" className="plan-spine plan-spine--bundle" style={{ '--spine-h': '96px' } as CSSProperties}>
