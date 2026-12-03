@@ -213,7 +213,7 @@ export function normalizeThaiDate(raw: string): NormalizedDate | null {
 
   const day = Number(match[1]);
   const month = Number(match[2]);
-  let rawYear = Number(match[3]);
+  const rawYear = Number(match[3]);
 
   if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(rawYear)) {
     return null;

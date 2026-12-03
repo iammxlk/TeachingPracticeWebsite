@@ -75,9 +75,12 @@ export function Navbar() {
   const logoSrc = getDriveThumbnailUrl(PORTFOLIO_DATA.school.logoId, 256);
   const { navRef, pill, animate } = useSlidingPill(pathname);
 
-  useEffect(() => {
+  // Close the drawer on navigation: reset during render, not in an effect
+  const [openedOn, setOpenedOn] = useState(pathname);
+  if (openedOn !== pathname) {
+    setOpenedOn(pathname);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!mobileOpen) return;

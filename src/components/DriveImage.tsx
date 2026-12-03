@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { getDriveThumbnailUrl } from '@/lib/google-drive';
 
@@ -23,10 +23,12 @@ export function DriveImage({
 }: DriveImageProps) {
   const resolvedSrc = src ?? (fileId ? getDriveThumbnailUrl(fileId, width) : '');
   const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
+  // A new source gets a fresh attempt: reset during render, not in an effect
+  const [shownSrc, setShownSrc] = useState(resolvedSrc);
+  if (shownSrc !== resolvedSrc) {
+    setShownSrc(resolvedSrc);
     setHasError(false);
-  }, [resolvedSrc]);
+  }
 
   if (!resolvedSrc || hasError) {
     return (
