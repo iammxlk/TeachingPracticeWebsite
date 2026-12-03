@@ -1,5 +1,5 @@
 /**
- * A soft glass-tap click, synthesised with Web Audio so no sound file ships.
+ * An 8-bit blip, synthesised with Web Audio so no sound file ships.
  * It only ever plays in response to the visitor's own click, and the visitor
  * can turn it off; the choice is remembered in localStorage.
  */
@@ -42,33 +42,39 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
-/** Partials of the tap: a bright fundamental and a quieter glassy overtone. */
-const PARTIALS = [
-  { freq: 1760, gain: 1 },
-  { freq: 2637, gain: 0.45 },
+/**
+ * The blip is two notes a fourth apart (B5 then E6), stepped rather than slid,
+ * the way an 8-bit sound chip changes pitch: a menu-select sound.
+ */
+const BLIP_STEPS = [
+  { freq: 987.77, at: 0 },
+  { freq: 1318.51, at: 0.035 },
 ];
+const BLIP_LENGTH = 0.085;
 
-/** Play one tap. `pitch` shifts it slightly so a toggle can answer on/off. */
-export function playClick(pitch = 1, volume = 0.045) {
+/** Play one blip. The pitch argument shifts it so a toggle can answer on/off. */
+export function playClick(pitch = 1, volume = 0.03) {
   const ac = audio();
   if (!ac) return;
   const t = ac.currentTime;
-  const master = ac.createGain();
-  master.gain.setValueAtTime(0.0001, t);
-  master.gain.exponentialRampToValueAtTime(volume, t + 0.004);
-  master.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-  master.connect(ac.destination);
 
-  for (const p of PARTIALS) {
-    const osc = ac.createOscillator();
-    const g = ac.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(p.freq * pitch, t);
-    // A slight downward bend reads as a tap on glass rather than a beep
-    osc.frequency.exponentialRampToValueAtTime(p.freq * pitch * 0.82, t + 0.08);
-    g.gain.value = p.gain;
-    osc.connect(g).connect(master);
-    osc.start(t);
-    osc.stop(t + 0.1);
-  }
+  // Square wave through a low-pass: chiptune bite without the harsh top end
+  const osc = ac.createOscillator();
+  osc.type = 'square';
+  for (const step of BLIP_STEPS) osc.frequency.setValueAtTime(step.freq * pitch, t + step.at);
+
+  const tone = ac.createBiquadFilter();
+  tone.type = 'lowpass';
+  tone.frequency.value = 4200;
+
+  // Flat volume with hard edges, like a sound chip; 3ms ramps only stop clicks
+  const gain = ac.createGain();
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(volume, t + 0.003);
+  gain.gain.setValueAtTime(volume, t + BLIP_LENGTH - 0.003);
+  gain.gain.linearRampToValueAtTime(0, t + BLIP_LENGTH);
+
+  osc.connect(tone).connect(gain).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + BLIP_LENGTH + 0.01);
 }

@@ -432,8 +432,8 @@ A `subtle` variant for in-page panels keeps only the colour glow and an 11rem ru
 `glass-pane`, `glass-pane-quiet` and `banner-plate` carry a 1.5px gradient rim just inside the border (`--pane-rim`): cobalt at the top-left fading to gold at the bottom-right, like the edge of thick glass. It is opacity 0.8, 0.45 on quiet panes, and 1 on hover of `glass-pane-interactive`. Dashed `plan-draft` slots hide it. `--shadow-pane` adds a long cobalt-tinted drop under each pane.
 
 ### Click sound (`ClickSound`)
-A soft glass tap synthesised with Web Audio (`src/lib/click-sound.ts`), with no audio file.
-- **Sound:** sine partials at 1760 and 2637 Hz, bending down 18% over 80ms, peak gain 0.045.
+An 8-bit menu blip synthesised with Web Audio (`src/lib/click-sound.ts`), with no audio file. It matches the pixel field.
+- **Sound:** a square wave that steps from B5 (988 Hz) to E6 (1319 Hz) after 35ms, with no slide. A 4.2kHz low-pass takes off the harsh top. Volume is flat at 0.03 for 85ms, with hard edges like a sound chip. The toggle plays the same blip pitched up 25%.
 - **When it plays:** only when the visitor activates a link, button or control. It never plays on load or on a timer.
 - **Off switch:** `SoundToggle` sits in the navbar, and in the drawer on phones. The choice is stored as `cdti-sound`. `data-no-click-sound` opts an element out.
 
